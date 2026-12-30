@@ -10,7 +10,7 @@
 
 ## In progress / next
 
-- **Agent community and shared virtual world**: multi-user shared world/identity, cross-user collaborative orders, community co-created entities/SOPs and task collaboration.
+- **Agent community and shared virtual world**: multi-user shared world/identity, cross-user collaborative orders, community co-created entities/SOPs and task collaboration; custom town import and a world MCP server.
 - **Cross-harness plugins**: adapters and one-click onboarding for more agent harnesses.
 - **Embodied capabilities**: expand `phone-use` scenarios and behavior evals; add more hardware devices (serial/boards/sensors) as reusable hardware skills.
 - **Niji App experience**: multimodal chat, Live2D/3D character, demo videos and more real-device demos.

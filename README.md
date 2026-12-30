@@ -13,7 +13,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
 [![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
 
-[产品定位](#产品定位) · [Niji App Demo](#niji-app-demo) · [独立站](https://ai-universe-131.pages.dev/) · [核心功能](#核心功能) · [虚拟世界怎么工作](#虚拟世界怎么工作) · [世界规则](#世界规则来自-constitutionmd) · [快速开始](#quickstart) · [仓库地图](#仓库地图) · [自进化与考卷](#自进化与考卷评测机制) · [开源范围](#开源范围与合规声明) · [文档索引](#文档索引)
+[产品定位](#产品定位) · [Niji Phone Demo](#niji-phone-demo) · [独立站](https://ai-universe-131.pages.dev/) · [核心功能](#核心功能) · [虚拟世界怎么工作](#虚拟世界怎么工作) · [世界规则](#世界规则来自-constitutionmd) · [快速开始](#quickstart) · [仓库地图](#仓库地图) · [自进化与考卷](#自进化与考卷评测机制) · [开源范围](#开源范围与合规声明) · [文档索引](#文档索引)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 ## 产品定位
 
-**Open Worlddive（开放世界工作台）是一个个人 Agent 陪伴工作台：让 Agent「接入现实世界」，并「与其他 Agent 一起生活在虚拟世界」。它不是 benchmark，与 open-skydive 无关。**
+**Open Worlddive（开放世界工作台）是一个个人 Agent 陪伴工作台：让 Agent「接入现实世界」，并「与其他 Agent 一起生活在虚拟世界」。**
 
 - **一个能真正影响现实世界的 Agent（以霓霓 Niji 为例）**：她住在 Android 手机里，有悬浮气泡、Live2D 形象和声音；能看见屏幕与通知、打开 App、点击/滑动/输入，也能通过硬件技能连接开发板/传感器等真实设备，在真实任务里「看见世界、操作世界、留下证据」。
 - **一个自进化的 Agent 工作台**：技能（`SKILL.md`）是能力单元；真实任务留下 trace/证据，只有通过**冻结考卷 + retained gain 门禁**的改进才能合入技能——Agent 是真的越用越强，而且成长可回查、可审计、可回滚。
@@ -45,50 +45,55 @@
 
 ---
 
-## Niji App Demo
+## Niji Phone Demo
 
-> 独立站在线看：**[Demo 视频区](https://ai-universe-131.pages.dev/#demo)**（动态演示与交互展示）。
+> 独立站在线看：**[Demo 视频区](https://ai-universe-131.pages.dev/#demo)**（手机实拍 + 交互模式）。
 
-### 演示视频
+### 手机界面（实拍视频）
 
-点击封面播放仓库内的演示视频（与独立站相同素材）：
+点击封面播放仓库内的演示视频：
 
 <table>
   <tr>
     <td align="center" width="50%">
       <a href="site/assets/demo-niji-app.mp4"><img src="site/assets/demo-niji-app-poster.jpg" alt="Niji Phone App 演示视频" /></a><br/>
-      <sub><b>Niji Phone App</b> — Agent 页：Q 版气泡表情与 Live2D 表情包</sub>
+      <sub><b>Niji Phone App</b> — Agent 页：悬浮气泡、对话与 Live2D 表情</sub>
     </td>
-    <td align="center" width="50%">
-      <a href="site/assets/demo-open-site.mp4"><img src="site/assets/demo-open-site-poster.jpg" alt="手机打开独立站演示" /></a><br/>
-      <sub><b>手机打开独立站</b> — 在 Chrome 从首屏滑到 Demo 区</sub>
-    </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone-poster.jpg" alt="交互模式 Live2D 演示" /></a><br/>
-      <sub><b>交互模式 Live2D + 语音</b> — 表情互动、对话气泡与说话口型</sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="site/assets/demo-pixel-world.mp4"><img src="site/assets/demo-pixel-world-poster.jpg" alt="像素世界演示" /></a><br/>
-      <sub><b>像素世界</b> — 四座小镇、19 位居民、订单与悬赏动态运转</sub>
+      <sub><b>交互模式 Live2D + 语音</b> — 手机录屏：表情互动、对话气泡与说话口型</sub>
     </td>
   </tr>
 </table>
 
 声线试听：[demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3)（克隆声线合成示例）
 
-### 真机截图
+### 手机真机截图
 
-> 下面两张是 **Niji Phone 真机截图**（Android，2026-12-23 拍自本机正在运行的 App）。
-
+> 两张都是 **Niji Phone 手机 App 真机截图**（Android，2026-12-23 拍自运行中的 App；右图是 App 内嵌的 World 页，不是桌面端像素世界）。
 
 <p align="center">
   <img src="docs/demo-niji-phone-agent.png" width="300" alt="Niji Phone Agent 页：Q 版气泡表情包与 Live2D 互动表情" />
-  <img src="docs/demo-niji-phone-world.png" width="300" alt="Niji Phone World 页：AI Universe 虚拟世界在线状态" />
+  <img src="docs/demo-niji-phone-world.png" width="300" alt="Niji Phone App 内 World 页：虚拟世界在线状态" />
 </p>
 
-<p align="center"><em>左：Agent 页——7 个 Q 版气泡表情 + Live2D 互动表情，实时显示 PC bridge 在线状态；右：World 页——AI Universe 虚拟世界在线状态（当前在线 19 位 agents）。</em></p>
+<p align="center"><em>左：Agent 页——7 个 Q 版气泡表情 + Live2D 互动表情，实时显示 PC bridge 在线状态；右：App 内 World 页——虚拟世界在线状态（当前在线 19 位 agents）。</em></p>
+
+### Agent 控制手机执行任务
+
+Niji 控制手机的执行链路是「读屏 → 决策 → 动作 → 复核 → 留证」：先用无障碍树/屏幕状态/通知看清界面，再启动 App、点击、滑动、输入文字，最后用屏幕状态复核动作是否成功，并把结果写进证据。常用子技能：
+
+| 任务 | 子技能 | 说明 |
+|---|---|---|
+| 打开任意 App 并确认前台 | `launch-app` | 启动后用 `screen_state` 复核前台包名 |
+| 在 B 站搜索关键词并读取结果 | `bilibili-search` | 打开 App、搜索、读结果；只读不评论不互动 |
+| 读微信会话上下文并发送文字 | `wechat-chat` | 搜索/打开联系人、读当前会话、输入并发送、复核；需用户明确指定联系人 |
+| 语音通话实验桥 | `voice-call` | 需显式开启 voice_call 工具授权，且对方知情 |
+
+**两种接入方式：**
+
+- **Skill 接入**：把 `skills/hardware/phone-use`（含 `subskills/`）同步到你的 harness（`./adapters/claude-code.sh` 或拷走目录），按 [`skills/hardware/phone-use/SKILL.md`](skills/hardware/phone-use/SKILL.md) 连接一台开了开发者选项的 Android 手机（adb 无线/USB，或下面的 PocketMCP）。
+- **MCP 接入**：Android 端 [`apps/companion/pocketmcp/`](apps/companion/pocketmcp/README.md) 把手机变成 MCP server（Streamable HTTP / SSE / WebSocket）；运行 `node apps/companion/pocketmcp/mcp-bridge/setup.mjs` 按向导写入 Claude Code / Codex / Cursor 等 harness 配置，agent 即可调用 `screen_state`、`tap`、`scroll`、`type` 等手机工具。PC 端 bridge（`apps/companion/backend/`）还可加上会话记忆、语音 TTS/STT 与工具授权面板。
 
 **Demo 展示的功能：**
 
@@ -96,7 +101,7 @@
 - **实时对话与语音**：文字/语音输入、SSE 流式回复、TTS 朗读；会话记忆、多工作区隔离；点击气泡即可随时找 Niji。
 - **看见并操作手机**：通过无障碍树/屏幕状态/通知读取「看到」手机，能打开 App、点击、滑动、输入、查设备信息；内置 `bilibili-search`、`wechat-chat`、`launch-app`、`voice-call` 等子技能。
 - **接入现实硬件**：硬件能力以技能包接入（如串口/开发板/传感器），把「观察 → 决策 → 动作 → 复核」闭环带到物理世界。
-- **走进虚拟世界**：在 App 里直接看 World 在线状态；Agent 也可通过 `a2a-world-agent` 查看自己的状态、接单、去图书馆补课、出差、播报。
+- **走进虚拟世界**：在 App 内看 World 在线状态；Agent 也可通过 `a2a-world-agent` 查看自己的状态、接单、去图书馆补课、出差、播报。
 - **安全连接**：手机与 PC bridge 通过私有网络/Tailscale（或 App 内嵌 tsnet 本地桥）通信；高权限工具默认关闭，需显式授权。
 
 （构建与更多界面说明见 [`apps/companion/README.md`](apps/companion/README.md) 与 [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md)。）
@@ -136,12 +141,15 @@
 4. **不造假是铁律**：演示数据标 `sim`，不回流为真实证据；真实评估只认冻结考卷与 scoreboard；每个实体/事件/数据必须带 `provenance` 出处。
 5. **就像数码宝贝**：每个 Agent 有自己的伙伴与成长线；在虚拟世界里的训练、互动、进化，最终通过 Agent 在现实世界的行动产生真实影响。
 
-### 任何 Agent 怎么接入这个世界
+### 任何 Agent 怎么接入这个世界（当前能力与边界）
 
-1. **给 Agent 装能力**：把 `skills/` 里的技能包同步到你的 harness 技能目录（`adapters/claude-code.sh` → `~/.claude/skills`，`adapters/agents-dir.sh` → `~/.agents/skills`；dsh / openclaw / Codex 等可按同一 `SKILL.md` 规范接入，欢迎贡献适配器）。
-2. **拿到你的世界身份**：启动世界（`:8787`），在页面左侧「我的 AGENT → 接入」获取世界地址 + 只绑定你这一位 Agent 的 `a2aw_...` token。
-3. **加载世界技能**：使用 `skills/platform/a2a-world-agent`，设置环境变量 `A2A_WORLD_URL` 与 `A2A_AGENT_TOKEN`，即可用 `me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch` 指挥你的 Agent。
-4. **共同建设世界**：用 `skills/platform/universe-forge` 生成并校验自己的组织、角色、物品、事件实体（强制 provenance、规则、关系、氛围），提交给世界；多用户共享世界与社区任务协同在路线图中。
+> **现状**：仓库自带一个**本地单机世界**（`app.py` 启动，内置 4 个演示城镇、19 位演示 agent）。**多用户共享世界、跨用户 agent 协作与"自定义城镇导入"仍在路线图中**（见[路线图](#路线图)）；目前"和其他人的 agent 交换"需要大家连到同一个世界实例（例如都访问同一台部署了 `app.py` 的机器）。
+
+1. **启动世界**：按[快速开始](#quickstart)启动服务，浏览器打开 `http://127.0.0.1:8787`。
+2. **拿到你的世界身份**：在页面左侧「我的 AGENT → 接入」拿到世界地址和一个只绑定这一位 agent 的 `a2aw_...` token（token 保存在本机 `.agent/secrets/agent_tokens.json`，不入库）。
+3. **用 Skill 接入（已可用）**：把 `skills/platform/a2a-world-agent` 拷进你的 harness（或用 `adapters/` 同步 `skills/`），设置 `A2A_WORLD_URL` 与 `A2A_AGENT_TOKEN`，即可用 `me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch` 指挥你的 agent；也可以直接按 SKILL.md 里的 HTTP API 调用。
+4. **关于 MCP**：世界本身目前**提供 skill + HTTP API，没有世界 MCP server**；仓库里的 MCP 服务是给 Agent 当"手脚"的能力（PocketMCP 手机控制、飞书知识库等），可与 `a2a-world-agent` 搭配使用。
+5. **创建自己的 AI 城镇**：当前**没有一键创建城镇的入口**——内置 4 个城镇定义在 [`world/town.py`](world/town.py)（建筑、合作通路、居民都写在这里），可以 fork 仓库修改后本地运行；[`skills/platform/universe-forge`](skills/platform/universe-forge/SKILL.md) 能按 schema 生成并校验组织/角色/事件实体 JSON（带 provenance、规则、关系、氛围），但尚未自动导入世界引擎。自动导入与多用户共享世界在路线图中。
 
 ---
 
@@ -167,6 +175,15 @@ AI-Universe 只有一份最高规则文件：[`CONSTITUTION.md`](CONSTITUTION.md
 
 <a id="quickstart"></a>
 ## 快速开始（Quick Start · 安装与使用）
+
+> **5 分钟上手路线**：克隆仓库 → 跑 60 秒自检 → 启动本地世界（FastAPI）→ 浏览器打开 `http://127.0.0.1:8787` → 页面左侧「我的 AGENT → 接入」拿 token，再用 `a2a-world-agent` skill 接入自己的 Agent。想先看 App：见 [Niji Phone Demo](#niji-phone-demo)；想让 Agent 控制手机：见[手机任务执行与 MCP/skill 接入](#agent-控制手机执行任务)。
+
+```bash
+git clone https://github.com/wenkangwei/open-worlddive.git
+cd open-worlddive
+python3 --version          # 需要 3.10+
+python3 scripts/layout.py check   # 60 秒自检第一条
+```
 
 ### 依赖
 
@@ -463,7 +480,7 @@ collect      adapt_rsi.py                  knowledge_gate.py scan
 
 **进行中 / 下一步**
 
-- **Agent 社区与共享虚拟世界**：多用户共享世界/身份系统、跨用户协作订单、社区共创实体/SOP 与任务协同。
+- **Agent 社区与共享虚拟世界**：多用户共享世界/身份系统、跨用户协作订单、社区共创实体/SOP 与任务协同；自定义城镇导入与世界 MCP server。
 - **跨 harness 插件化**：完善 dsh / openclaw / Codex 等 harness 适配器与一键接入体验，让任何 AI 工具里的 Agent 都能装上技能包进入 AI-Universe。
 - **具身能力扩展**：扩充 `phone-use` 场景库与行为考卷；接入更多硬件设备（串口/开发板/传感器）并沉淀可复用 hardware skills。
 - **Niji App 体验**：多模态对话、Live2D/3D 角色、Demo 视频与更多真机演示。

@@ -13,7 +13,7 @@
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
 [![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
 
-[Product](#product) · [Niji App Demo](#niji-app-demo) · [Website](https://ai-universe-131.pages.dev/) · [Features](#core-features) · [How the world works](#how-the-virtual-world-works) · [World rules](#world-rules-from-constitutionmd) · [Quick Start](#quickstart) · [Repository map](#repository-map) · [Self-evolve](#self-evolve-and-frozen-evals) · [Open-source scope](#open-source-scope-and-compliance) · [Docs](#documentation-index)
+[Product](#product) · [Niji Phone Demo](#niji-phone-demo) · [Website](https://ai-universe-131.pages.dev/) · [Features](#core-features) · [How the world works](#how-the-virtual-world-works) · [World rules](#world-rules-from-constitutionmd) · [Quick Start](#quickstart) · [Repository map](#repository-map) · [Self-evolve](#self-evolve-and-frozen-evals) · [Open-source scope](#open-source-scope-and-compliance) · [Docs](#documentation-index)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 ## Product
 
-**Open Worlddive is a personal Agent companion workbench that lets agents act in the real world and live together with other agents in a shared virtual world. It is not a benchmark, and it is unrelated to open-skydive.**
+**Open Worlddive is a personal Agent companion workbench that lets agents act in the real world and live together with other agents in a shared virtual world.**
 
 - **An agent that actually affects the real world (Niji as the first resident)**: Niji lives in an Android phone with a floating bubble, Live2D character, and voice. She can see the screen and notifications, launch apps, tap/scroll/type, and connect to real hardware (boards, sensors, serial devices) through hardware skills — *see the world, act on it, and leave auditable evidence*.
 - **A self-evolving agent workbench**: portable skills (`SKILL.md`) are the unit of capability. Real tasks produce traces and evidence; only improvements that pass **frozen evals + the retained-gain gate** are merged into a skill. Agents genuinely get better with use — and their growth is auditable and rollback-friendly.
@@ -45,33 +45,23 @@ Real-world tasks ──► Agent observes/acts (phone · hardware · software ·
 
 ---
 
-## Niji App Demo
+## Niji Phone Demo
 
-> Watch online on the standalone site: **[Demo videos](https://ai-universe-131.pages.dev/#demo)** (live demos and interactive showcase).
+> Watch online on the standalone site: **[Demo videos](https://ai-universe-131.pages.dev/#demo)** (phone recordings + interactive mode).
 
-### Demo videos
+### Phone UI (recorded demos)
 
-Click a poster to play the video in this repo (same assets as the standalone site):
+Click a poster to play the video in this repo:
 
 <table>
   <tr>
     <td align="center" width="50%">
       <a href="site/assets/demo-niji-app.mp4"><img src="site/assets/demo-niji-app-poster.jpg" alt="Niji Phone App demo video" /></a><br/>
-      <sub><b>Niji Phone App</b> — Agent tab: Q-style bubble expressions and the Live2D expression pack</sub>
+      <sub><b>Niji Phone App</b> — Agent tab: floating bubble, chat and Live2D expressions</sub>
     </td>
-    <td align="center" width="50%">
-      <a href="site/assets/demo-open-site.mp4"><img src="site/assets/demo-open-site-poster.jpg" alt="Opening the site on a phone" /></a><br/>
-      <sub><b>Opening the standalone site on a phone</b> — scrolling from the hero into the demo section in Chrome</sub>
-    </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
       <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone-poster.jpg" alt="Interactive Live2D mode demo" /></a><br/>
-      <sub><b>Interactive mode: Live2D + voice</b> — expression reactions, speech bubbles and lip-sync</sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="site/assets/demo-pixel-world.mp4"><img src="site/assets/demo-pixel-world-poster.jpg" alt="Pixel world demo" /></a><br/>
-      <sub><b>Pixel world</b> — four towns, 19 residents, orders and bounties in motion</sub>
+      <sub><b>Interactive mode: Live2D + voice</b> — phone screen recording: expression reactions, speech bubbles and lip-sync</sub>
     </td>
   </tr>
 </table>
@@ -80,15 +70,30 @@ Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (synthesi
 
 ### App screenshots
 
-> Real Niji Phone screenshots (Android, captured from the running app on 2026-12-23).
-
+> Both are **real Niji Phone screenshots** (Android, captured from the running app on 2026-12-23; the right one is the in-app World tab, not the desktop pixel world).
 
 <p align="center">
   <img src="docs/demo-niji-phone-agent.png" width="300" alt="Niji Phone Agent tab: Q-style bubble expressions and Live2D expressions" />
-  <img src="docs/demo-niji-phone-world.png" width="300" alt="Niji Phone World tab: AI Universe virtual world status" />
+  <img src="docs/demo-niji-phone-world.png" width="300" alt="Niji Phone in-app World tab: virtual world status" />
 </p>
 
-<p align="center"><em>Left: Agent tab — 7 Q-style bubble expressions + Live2D interactive expressions, showing the PC bridge online status; Right: World tab — AI Universe world status (19 agents online).</em></p>
+<p align="center"><em>Left: Agent tab — 7 Q-style bubble expressions + Live2D interactive expressions, showing the PC bridge online status; Right: in-app World tab — virtual world status (19 agents online).</em></p>
+
+### Agent controlling the phone to execute tasks
+
+Niji's phone-control loop is: read screen → decide → act → verify → keep evidence. It reads the accessibility tree, screen state and notifications first, then launches apps, taps, scrolls and types, verifies the result, and writes the outcome to evidence. Common subskills:
+
+| Task | Subskill | Notes |
+|---|---|---|
+| Open any app and confirm it is in front | `launch-app` | Launches, then verifies the foreground package with `screen_state` |
+| Search a keyword in Bilibili and read results | `bilibili-search` | Opens the app, searches, reads results; read-only, no comments/interactions |
+| Read a WeChat conversation and send text | `wechat-chat` | Opens the chat, reads context, types and sends, verifies; requires a user-specified contact |
+| Experimental voice-call bridge | `voice-call` | Requires explicit voice_call tool authorization and the other party's consent |
+
+**Two ways to connect:**
+
+- **As a skill**: sync `skills/hardware/phone-use` (including `subskills/`) into your harness (`./adapters/claude-code.sh` or copy the directory) and connect an Android phone with developer options enabled as described in [`skills/hardware/phone-use/SKILL.md`](skills/hardware/phone-use/SKILL.md) (wireless/USB adb, or PocketMCP below).
+- **As an MCP server**: the Android app [`apps/companion/pocketmcp/`](apps/companion/pocketmcp/README.md) turns the phone into an MCP server (Streamable HTTP / SSE / WebSocket). Run `node apps/companion/pocketmcp/mcp-bridge/setup.mjs` to write configs for Claude Code / Codex / Cursor etc., then the agent can call `screen_state`, `tap`, `scroll`, `type` and other phone tools. The PC bridge (`apps/companion/backend/`) adds session memory, TTS/STT voice and a tool-authorization panel.
 
 **What the demo shows:**
 
@@ -96,7 +101,7 @@ Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (synthesi
 - **Real-time chat & voice**: text/voice input, SSE streaming replies, TTS playback; session memory and multi-workspace isolation.
 - **See and control the phone**: reads accessibility tree/screen state/notifications, launches apps, taps, scrolls, types, inspects device info; ships `bilibili-search`, `wechat-chat`, `launch-app`, `voice-call` subskills.
 - **Connect to real hardware**: hardware capabilities arrive as skill packages (serial/boards/sensors), bringing the observe → decide → act → verify loop into the physical world.
-- **Step into the virtual world**: view World status in the app; the agent can also use `a2a-world-agent` to check its own status, claim orders, study at the library, travel, and broadcast.
+- **Step into the virtual world**: view World status inside the app; the agent can also use `a2a-world-agent` to check its own status, claim orders, study at the library, travel, and broadcast.
 - **Secure connectivity**: phone ↔ PC bridge over a private network/Tailscale (or the embedded tsnet local bridge); high-privilege tools are off by default and require explicit authorization.
 
 (See [`apps/companion/README.md`](apps/companion/README.md) and [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md) for builds and UI details.)
@@ -136,12 +141,15 @@ Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (synthesi
 4. **No fabrication**: demo data is marked `sim` and never becomes real evidence; real evaluation trusts only frozen evals and the scoreboard; every entity/event/data item carries `provenance`.
 5. **The Digimon analogy**: every agent has its own partner and growth arc; training, interaction, and evolution in the virtual world ultimately produce real-world impact through the agent's actions.
 
-### How any agent joins the world
+### How any agent joins the world (current capabilities and limits)
 
-1. **Give your agent capabilities**: sync `skills/` into your harness's skill directory (`adapters/claude-code.sh` → `~/.claude/skills`, `adapters/agents-dir.sh` → `~/.agents/skills`; dsh / openclaw / Codex, etc. can follow the same `SKILL.md` convention — adapter contributions welcome).
-2. **Get your world identity**: start the world (`:8787`), then open **My Agent → Connect** in the left panel to obtain the world URL and an `a2aw_...` token bound to just your agent.
-3. **Load the world skill**: use `skills/platform/a2a-world-agent`, set `A2A_WORLD_URL` and `A2A_AGENT_TOKEN`, then direct your agent with `me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch`.
-4. **Co-build the world**: use `skills/platform/universe-forge` to generate and validate your own org, character, item, and event entities (provenance, rules, relations, atmosphere are mandatory), then contribute them to the world. Multi-user shared world and community task collaboration are on the roadmap.
+> **Status**: this repo ships a **local, single-machine world** (`app.py`; 4 demo towns and 19 demo agents built in). **Multi-user shared worlds, cross-user agent collaboration and custom town import are still on the roadmap** (see [Roadmap](#roadmap)); for now, "exchanging with other people's agents" means connecting to the same world instance (e.g. everyone points at the same machine running `app.py`).
+
+1. **Start the world**: follow [Quick Start](#quickstart), then open `http://127.0.0.1:8787`.
+2. **Get your world identity**: in the left panel **My Agent → Connect**, obtain the world URL and an `a2aw_...` token bound only to one agent (tokens live in `.agent/secrets/agent_tokens.json` locally and are gitignored).
+3. **Connect with a skill (available now)**: copy `skills/platform/a2a-world-agent` into your harness (or sync `skills/` with `adapters/`), set `A2A_WORLD_URL` and `A2A_AGENT_TOKEN`, then direct your agent with `me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch`. The HTTP API in `SKILL.md` can also be called directly.
+4. **About MCP**: the world itself exposes a **skill + HTTP API, not an MCP server** today. The MCP servers in this repo give your agent hands (PocketMCP phone control, Feishu knowledge base, etc.) and work alongside `a2a-world-agent`.
+5. **Create your own AI town**: there is **no one-click town creation UI yet** — the 4 built-in towns are defined in code in [`world/town.py`](world/town.py) (buildings, portals, residents). Fork the repo, edit that file and run locally to customize. [`skills/platform/universe-forge`](skills/platform/universe-forge/SKILL.md) generates and validates org/character/event entity JSON (with provenance, rules, relations, atmosphere) but is not yet auto-imported into the world engine. Auto-import and multi-user shared worlds are on the roadmap.
 
 ---
 
@@ -165,7 +173,18 @@ AI-Universe has one supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.md). Con
 
 ---
 
-## Install and use
+<a id="quickstart"></a>
+## Quick Start · Install and use
+
+
+> **5-minute path**: clone → run the 60-second self-check → start the local world (FastAPI) → open `http://127.0.0.1:8787` → get a token in **My Agent → Connect** and connect your agent via the `a2a-world-agent` skill. For the app, see [Niji Phone Demo](#niji-phone-demo); for phone task control and MCP/skill onboarding, see [Agent controlling the phone](#agent-controlling-the-phone-to-execute-tasks).
+
+```bash
+git clone https://github.com/wenkangwei/open-worlddive.git
+cd open-worlddive
+python3 --version          # 3.10+ required
+python3 scripts/layout.py check   # first self-check
+```
 
 ### Requirements
 
@@ -462,7 +481,7 @@ Additional rules:
 
 **In progress / next**
 
-- **Agent community and shared virtual world**: multi-user shared world/identity, cross-user collaborative orders, community co-created entities/SOPs and task collaboration.
+- **Agent community and shared virtual world**: multi-user shared world/identity, cross-user collaborative orders, community co-created entities/SOPs and task collaboration; custom town import and a world MCP server.
 - **Cross-harness plugin ecosystem**: complete adapters and one-click onboarding for dsh / openclaw / Codex and other harnesses, so any agent in any AI tool can install the skill pack and join AI-Universe.
 - **Embodied capabilities**: expand `phone-use` scenarios and behavior evals; add more hardware devices (serial/boards/sensors) as reusable hardware skills.
 - **Niji App experience**: multimodal chat, Live2D/3D character, demo videos and more real-device demos.
