@@ -8,4 +8,4 @@ vllm==0.11.2
 transformers==4.57.1
 numpy==2.5.5
 onnxruntime==1.27.0
-diffusers==0.35.2
+diffusers==0.38.0
