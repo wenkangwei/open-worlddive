@@ -11,8 +11,9 @@
 [![Docs](https://img.shields.io/badge/Docs-%E4%B8%AD%E6%96%87%20%7C%20English-0b7285)](docs/README.md)
 [![Skills](https://img.shields.io/badge/Skills-20%20portable%20skills-6f42c1)](skills/README.md)
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
+[![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
 
-[产品定位](#产品定位) · [Niji App Demo](#niji-app-demo) · [核心功能](#核心功能) · [虚拟世界怎么工作](#虚拟世界怎么工作) · [世界规则](#世界规则来自-constitutionmd) · [安装与使用](#安装与使用) · [仓库地图](#仓库地图) · [自进化与考卷](#自进化与考卷评测机制) · [开源范围](#开源范围与合规声明) · [文档索引](#文档索引)
+[产品定位](#产品定位) · [Niji App Demo](#niji-app-demo) · [独立站](https://ai-universe-131.pages.dev/) · [核心功能](#核心功能) · [虚拟世界怎么工作](#虚拟世界怎么工作) · [世界规则](#世界规则来自-constitutionmd) · [快速开始](#quickstart) · [仓库地图](#仓库地图) · [自进化与考卷](#自进化与考卷评测机制) · [开源范围](#开源范围与合规声明) · [文档索引](#文档索引)
 
 </div>
 
@@ -46,7 +47,41 @@
 
 ## Niji App Demo
 
+> 独立站在线看：**[Demo 视频区](https://ai-universe-131.pages.dev/#demo)**（动态演示与交互展示）。
+
+### 演示视频
+
+点击封面播放仓库内的演示视频（与独立站相同素材）：
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-niji-app.mp4"><img src="site/assets/demo-niji-app-poster.jpg" alt="Niji Phone App 演示视频" /></a><br/>
+      <sub><b>Niji Phone App</b> — Agent 页：Q 版气泡表情与 Live2D 表情包</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-open-site.mp4"><img src="site/assets/demo-open-site-poster.jpg" alt="手机打开独立站演示" /></a><br/>
+      <sub><b>手机打开独立站</b> — 在 Chrome 从首屏滑到 Demo 区</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone-poster.jpg" alt="交互模式 Live2D 演示" /></a><br/>
+      <sub><b>交互模式 Live2D + 语音</b> — 表情互动、对话气泡与说话口型</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-pixel-world.mp4"><img src="site/assets/demo-pixel-world-poster.jpg" alt="像素世界演示" /></a><br/>
+      <sub><b>像素世界</b> — 四座小镇、19 位居民、订单与悬赏动态运转</sub>
+    </td>
+  </tr>
+</table>
+
+声线试听：[demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3)（克隆声线合成示例）
+
+### 真机截图
+
 > 下面两张是 **Niji Phone 真机截图**（Android，2026-12-23 拍自本机正在运行的 App）。
+
 
 <p align="center">
   <img src="docs/demo-niji-phone-agent.png" width="300" alt="Niji Phone Agent 页：Q 版气泡表情包与 Live2D 互动表情" />
@@ -130,7 +165,8 @@ AI-Universe 只有一份最高规则文件：[`CONSTITUTION.md`](CONSTITUTION.md
 
 ---
 
-## 安装与使用
+<a id="quickstart"></a>
+## 快速开始（Quick Start · 安装与使用）
 
 ### 依赖
 
@@ -153,7 +189,7 @@ python3 scripts/knowledge_gate.py selftest
 python3 skills/hardware/phone-use/scripts/phone_kb.py selftest
 ```
 
-预期：`layout: 0 errors, 0 warnings, 20 skills`；技能与 SOP 校验 0 错误；`self-evolve self-check: PASS`；两个 selftest 输出 `PASS`。
+预期：`layout: 0 errors, 0 warnings, 19 skills`；技能与 SOP 校验 0 错误；`self-evolve self-check: PASS`；两个 selftest 输出 `PASS`。
 
 ### 扩展自检（可选）
 

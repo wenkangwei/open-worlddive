@@ -11,8 +11,9 @@
 [![Docs](https://img.shields.io/badge/Docs-English%20%7C%20%E4%B8%AD%E6%96%87-0b7285)](docs/README.md)
 [![Skills](https://img.shields.io/badge/Skills-20%20portable%20skills-6f42c1)](skills/README.md)
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
+[![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
 
-[Product](#product) · [Niji App Demo](#niji-app-demo) · [Features](#core-features) · [How the world works](#how-the-virtual-world-works) · [World rules](#world-rules-from-constitutionmd) · [Install & use](#install-and-use) · [Repository map](#repository-map) · [Self-evolve](#self-evolve-and-frozen-evals) · [Open-source scope](#open-source-scope-and-compliance) · [Docs](#documentation-index)
+[Product](#product) · [Niji App Demo](#niji-app-demo) · [Website](https://ai-universe-131.pages.dev/) · [Features](#core-features) · [How the world works](#how-the-virtual-world-works) · [World rules](#world-rules-from-constitutionmd) · [Quick Start](#quickstart) · [Repository map](#repository-map) · [Self-evolve](#self-evolve-and-frozen-evals) · [Open-source scope](#open-source-scope-and-compliance) · [Docs](#documentation-index)
 
 </div>
 
@@ -46,7 +47,41 @@ Real-world tasks ──► Agent observes/acts (phone · hardware · software ·
 
 ## Niji App Demo
 
+> Watch online on the standalone site: **[Demo videos](https://ai-universe-131.pages.dev/#demo)** (live demos and interactive showcase).
+
+### Demo videos
+
+Click a poster to play the video in this repo (same assets as the standalone site):
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-niji-app.mp4"><img src="site/assets/demo-niji-app-poster.jpg" alt="Niji Phone App demo video" /></a><br/>
+      <sub><b>Niji Phone App</b> — Agent tab: Q-style bubble expressions and the Live2D expression pack</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-open-site.mp4"><img src="site/assets/demo-open-site-poster.jpg" alt="Opening the site on a phone" /></a><br/>
+      <sub><b>Opening the standalone site on a phone</b> — scrolling from the hero into the demo section in Chrome</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone-poster.jpg" alt="Interactive Live2D mode demo" /></a><br/>
+      <sub><b>Interactive mode: Live2D + voice</b> — expression reactions, speech bubbles and lip-sync</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="site/assets/demo-pixel-world.mp4"><img src="site/assets/demo-pixel-world-poster.jpg" alt="Pixel world demo" /></a><br/>
+      <sub><b>Pixel world</b> — four towns, 19 residents, orders and bounties in motion</sub>
+    </td>
+  </tr>
+</table>
+
+Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (synthesized with the cloned Niji voice pipeline)
+
+### App screenshots
+
 > Real Niji Phone screenshots (Android, captured from the running app on 2026-12-23).
+
 
 <p align="center">
   <img src="docs/demo-niji-phone-agent.png" width="300" alt="Niji Phone Agent tab: Q-style bubble expressions and Live2D expressions" />
@@ -153,7 +188,7 @@ python3 scripts/knowledge_gate.py selftest
 python3 skills/hardware/phone-use/scripts/phone_kb.py selftest
 ```
 
-Expected: `layout: 0 errors, 0 warnings, 20 skills`; skill and SOP validation report 0 errors; `self-evolve self-check: PASS`; both selftests print `PASS`.
+Expected: `layout: 0 errors, 0 warnings, 19 skills`; skill and SOP validation report 0 errors; `self-evolve self-check: PASS`; both selftests print `PASS`.
 
 ### Extended checks (optional)
 
