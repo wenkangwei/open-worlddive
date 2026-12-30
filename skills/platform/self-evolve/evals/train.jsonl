@@ -1,0 +1,2 @@
+{"id":"T-001","input":{"scenario":"collect 幂等（校准用）"},"expect":{"entries":2,"rerun_new":0},"timeout_s":120}
+{"id":"T-005","input":{"scenario":"正 retained gain 全链路合入（校准用）"},"expect":{"exit_zero":true,"gene":"G-001"},"timeout_s":120}

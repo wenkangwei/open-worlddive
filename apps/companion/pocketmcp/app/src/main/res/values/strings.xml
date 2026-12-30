@@ -1,0 +1,150 @@
+<resources>
+    <string name="app_name">Niji Phone</string>
+    <string name="header_subtitle">Mobile MCP Dashboard</string>
+    <string name="header_alerts">Alerts</string>
+    <string name="avatar_initials">PM</string>
+
+    <string name="server_running_channel">PocketMCP Service</string>
+    <string name="server_starting_notification">Starting PocketMCP on port %1$d</string>
+    <string name="server_running_notification">PocketMCP running on port %1$d</string>
+    <string name="keepalive_needs_auth">Background keep-alive needs microphone permission — open PocketMCP to authorize</string>
+
+    <string name="server_status_label">Server Status</string>
+    <string name="server_status_running">Active</string>
+    <string name="server_status_stopped">Offline</string>
+    <string name="server_status_starting">Starting...</string>
+    <string name="server_status_stopping">Stopping...</string>
+    <string name="server_status_failed">Error</string>
+    <string name="server_switch_label">Server</string>
+    <string name="status_listening">Listening for requests</string>
+    <string name="status_idle">Waiting for start</string>
+    <string name="status_error">Error: %1$s</string>
+
+    <string name="local_ip_label">Local IP</string>
+    <string name="auth_label">Auth</string>
+    <string name="auth_enabled">Enabled</string>
+    <string name="auth_disabled">Disabled</string>
+
+    <string name="mcp_endpoint_label">MCP endpoint</string>
+    <string name="copy_endpoint">Copy endpoint</string>
+
+    <string name="server_config_title">Network Config</string>
+    <string name="server_config_subtitle">Set port and API key for secure access.</string>
+    <string name="port_hint">Port (1-65535)</string>
+    <string name="api_key_hint">API key (recommended)</string>
+    <string name="generate_api_key">Generate API Key</string>
+    <string name="start_server">Start Server</string>
+    <string name="stop_server">Stop Server</string>
+    <string name="security_hint">Keep API key protection enabled when using shell, contacts, location, camera, microphone, and file tools.</string>
+
+    <string name="permissions_title">System Permissions</string>
+    <string name="request_permissions">Request missing permissions</string>
+    <string name="permission_location">Location</string>
+    <string name="permission_contacts">Contacts</string>
+    <string name="permission_camera">Camera</string>
+    <string name="permission_microphone">Microphone</string>
+    <string name="permission_audio_files">Audio files</string>
+    <string name="permission_accessibility">Accessibility automation</string>
+    <string name="permission_enabled_in_settings">Enabled in settings</string>
+    <string name="permission_missing_in_settings">Enable in settings</string>
+    <string name="permission_notifications">Notifications</string>
+    <string name="permission_granted">Granted</string>
+    <string name="permission_missing">Missing</string>
+    <string name="permission_not_required">Not required on this Android version</string>
+
+    <string name="quick_connect_title">MCP Server Copy</string>
+    <string name="quick_connect_subtitle">One tap to copy this block into your MCP client.</string>
+    <string name="copy_config">Copy MCP server config</string>
+
+    <string name="killer_use_cases_title">Recent Activity</string>
+    <string name="killer_use_cases_body">- get_location called by Desktop-Main (2m ago)\n- read_sms_latest called by Claude-Web (3m ago)\n- list_installed_apps called by Cursor-IDE (5m ago)</string>
+
+    <string name="security_state_enabled">Listening for requests</string>
+    <string name="security_state_disabled">Server idle</string>
+    <string name="security_warning_no_key">No API key is set. Anyone on your network can access tools.</string>
+    <string name="last_error_prefix">Last error:</string>
+
+    <string name="api_key_generated">API key generated</string>
+    <string name="endpoint_copied">Endpoint copied</string>
+    <string name="config_copied">Config copied</string>
+    <string name="invalid_port">Port must be between 1 and 65535</string>
+    <string name="ip_unknown">unknown-ip</string>
+    <string name="accessibility_service_description">Allows PocketMCP to perform requested global actions and gestures.</string>
+    <string name="accessibility_service_summary">Used for MCP actions like home/back/scroll/lock screen.</string>
+
+    <string name="nav_server">Server</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="setup_guide_row_title">Setup Guide</string>
+    <string name="setup_guide_row_subtitle">Step-by-step permission setup</string>
+
+    <string name="setup_choice_title">Set up PocketMCP</string>
+    <string name="setup_choice_body">Choose how to grant the permissions PocketMCP needs. You can reopen this guide later from Settings.</string>
+    <string name="setup_choice_adb">Use ADB on computer (one-time)</string>
+    <string name="setup_choice_manual">Manual setup on phone</string>
+    <string name="setup_choice_later">Later</string>
+
+    <string name="setup_adb_title">ADB one-time setup</string>
+    <string name="setup_adb_body">Connect the phone with USB or wireless debugging. On your computer, open the phone-control skill folder and run:\n\nIt installs the APK and grants overlay, accessibility, notification access and battery whitelist. It also tries the Honor startup switches.\n\nWhen it finishes, come back here to complete the remaining steps.</string>
+    <string name="setup_adb_command">bash scripts/provision-phone.sh</string>
+    <string name="setup_adb_continue">I finished ADB setup</string>
+    <string name="setup_adb_back">Back</string>
+
+    <string name="setup_guide_title">Setup Guide</string>
+    <string name="setup_step_of">Step %1$d of %2$d</string>
+    <string name="setup_status_done">Done</string>
+    <string name="setup_status_pending">Needs action</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_review">Review again</string>
+    <string name="setup_manual_confirm">I’ve completed this step</string>
+    <string name="setup_close">Close</string>
+    <string name="setup_summary_title">Setup complete</string>
+    <string name="setup_summary_body">PocketMCP has the permissions it needs. You can reopen this guide anytime from Settings.</string>
+    <string name="setup_summary_pending">Some steps are still incomplete. You can finish them later from Settings → Setup Guide.</string>
+
+    <string name="setup_step_overlay_title">Display over other apps</string>
+    <string name="setup_step_overlay_desc">Shows the floating bubble and keeps the chat panel above other apps.</string>
+    <string name="setup_step_overlay_action">Open settings</string>
+
+    <string name="setup_step_accessibility_title">Accessibility service</string>
+    <string name="setup_step_accessibility_desc">Required for tap, screen reading, scrolling and search. Find PocketMCP under downloaded services and turn it on.</string>
+    <string name="setup_step_accessibility_action">Open settings</string>
+    <string name="setup_step_accessibility_action_fast">Enable now</string>
+
+    <string name="setup_step_notification_title">Notification access</string>
+    <string name="setup_step_notification_desc">Lets PocketMCP read and manage the notification stream. Allow PocketMCP on the notification access page.</string>
+    <string name="setup_step_notification_action">Open settings</string>
+
+    <string name="setup_step_mic_title">Microphone</string>
+    <string name="setup_step_mic_desc">Used for hold-to-talk and the silent keep-alive session. Audio is never saved.</string>
+    <string name="setup_step_mic_action">Allow microphone</string>
+
+    <string name="setup_step_notification_perm_title">Notification permission</string>
+    <string name="setup_step_notification_perm_desc">Shows the foreground-service notification while the MCP server is running.</string>
+    <string name="setup_step_notification_perm_action">Allow notifications</string>
+
+    <string name="setup_step_battery_title">Battery: allow background</string>
+    <string name="setup_step_battery_desc">Tap the button and allow Niji to ignore battery optimization. This prevents the system from cutting the connection while the screen is off.</string>
+    <string name="setup_step_battery_action">Allow background</string>
+    <string name="setup_step_honor_title">Honor startup manager</string>
+    <string name="setup_step_honor_desc">Turn off Automatic management, then enable Allow auto-launch, Allow secondary launch and Allow background activity. Tap OK. These switches are protected by Honor and cannot be changed by the app.</string>
+    <string name="setup_step_honor_action">Open startup manager</string>
+    <string name="setup_step_honor_skip">Not required on this device</string>
+
+    <string name="setup_step_keepalive_title">Background keep-alive</string>
+    <string name="setup_step_keepalive_desc">Keeps the MCP server alive when the screen is off. It runs a silent microphone session; no audio is stored.</string>
+    <string name="setup_step_keepalive_action">Enable keep-alive</string>
+
+    <string name="setup_step_bubble_title">Floating bubble</string>
+    <string name="setup_step_bubble_desc">Adds the on-screen chat bubble. Requires the display-over-other-apps permission.</string>
+    <string name="setup_step_bubble_action">Enable bubble</string>
+
+    <string name="setup_step_server_title">Start the MCP server</string>
+    <string name="setup_step_server_desc">Starts the local server on port 8080. Keep the phone and computer on the same Wi-Fi.</string>
+    <string name="setup_step_server_action">Start server</string>
+</resources>

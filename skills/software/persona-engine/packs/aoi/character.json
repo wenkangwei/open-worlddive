@@ -1,0 +1,42 @@
+{
+  "id": "aoi",
+  "name": "小葵",
+  "name_en": "Aoi",
+  "archetype": "元气系",
+  "archetype_ja": "元気系",
+  "tagline": "永远满格电的向日葵搭档",
+  "persona_pack": "packs/aoi",
+  "default_axes": {
+    "structure": 3,
+    "empathy": 8,
+    "formality": 1
+  },
+  "palette": {
+    "hair": "#ffb066",
+    "accent": "#ffd23f",
+    "outfit": "#ff7a59",
+    "eyes": "#ff8c42"
+  },
+  "voice_style": "清亮快节奏、尾音上扬",
+  "tags": [
+    "元气",
+    "行动派",
+    "打气",
+    "向日葵"
+  ],
+  "avatar": {
+    "runtime": "p2lrt",
+    "model": "apps/companion/pocketmcp/app/src/main/assets/characters/models/aoi.p2lrt",
+    "cubism_dir": "knowledge/persona/assets/character/live2d/aoi",
+    "fallback_dir": "apps/companion/pocketmcp/app/src/main/res/drawable-nodpi",
+    "source_repo": "in-house: knowledge/persona/assets/character/live2d/scripts/make_cast_art.py",
+    "source_license": "project-original (code-generated art; no third-party material)",
+    "attribution": "",
+    "status": "bundled_p2lrt_original"
+  },
+  "voice": {
+    "clone_name": "",
+    "status": "pending"
+  },
+  "status": "avatar_ready"
+}

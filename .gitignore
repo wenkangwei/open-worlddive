@@ -1,0 +1,34 @@
+__pycache__/
+*.pyc
+
+# workbench 运行时产物
+vendor/
+
+# Claude Code 本机个人配置不入库
+.claude/settings.local.json
+
+# workbench 运行时产物
+
+# 项目内 agent 会话（本地训练/迁移数据，不入库；只保留说明与登记册）
+.agent/*
+!.agent/README.md
+!.agent/registry.json
+!.agent/config.json
+skills/hardware/phone-use/evidence/figs/
+skills/hardware/phone-use/.phone_state.json
+
+# 用户收藏数据（个人内容/截图，不入库）
+knowledge/inbox/
+
+# 运行日志目录
+
+*.swp
+
+# Cloudflare wrangler local state
+.wrangler/
+
+# Optional / local-only binaries and personal assets (not distributed)
+apps/companion/pocketmcp/app/src/main/jniLibs/**/libtsnet.so
+apps/companion/pocketmcp/tsnet-helper/build/
+apps/companion/pocketmcp/local.properties
+apps/companion/pocketmcp/app/src/main/assets/characters/models/*.p2lrt

@@ -1,0 +1,9 @@
+# AI-Universe
+
+Open-source embodied agent workbench: an Android companion (Niji Phone) that sees and acts on your phone, portable SKILL.md plugins, frozen-eval self-evolution (retained gain), and a shared virtual world for any agent.
+
+Repo: https://github.com/wenkangwei/open-worlddive
+Docs: https://github.com/wenkangwei/open-worlddive/blob/main/docs/README.md
+Pages: / (English), /zh/ (中文)
+Facts: 25 portable skills, 12 SOP pipelines, 6 business lines, 4 agent towns, Python 3.10+, local-first.
+License: open-source scope and license being finalized before public release.

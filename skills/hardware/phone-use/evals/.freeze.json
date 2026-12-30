@@ -1,0 +1,8 @@
+{
+  "frozen_at": "2026-12-07T00:27:36+08:00",
+  "files": {
+    "fake_adb.py": "9e4cc3bb746277d96a23a82a306bf5c5c97de1d564f525b1b2cf78faaacb574f",
+    "runner.py": "9ea45b8db32f26781dc01db745d33ef531eb8df8a75115418b5cc836150ffcec",
+    "test.jsonl": "94374d4bfb66c0d3a482367f85a96ac7ddac0807fa405df9c19a847e170948cd"
+  }
+}

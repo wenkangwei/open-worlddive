@@ -1,0 +1,46 @@
+{
+  "name": "character-studio",
+  "version": "0.1.0",
+  "kind": "sop",
+  "domain": "software",
+  "requires": {
+    "tools": [
+      "python3",
+      "Pillow",
+      "numpy",
+      "scipy"
+    ],
+    "mcp": [
+      "mcp__figma__generate_image (optional)",
+      "PSD2Live MCP (optional)"
+    ],
+    "devices": [],
+    "env": [
+      "ARK_API_KEY (optional, seedream fallback)",
+      "dreamina login session (optional)"
+    ],
+    "optional": [
+      "psd_tools",
+      "PSD2Live (3.15+)",
+      "Blender (headless, optional)",
+      "dreamina CLI / Figma MCP generate_image / seedream API"
+    ]
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": [
+    "character-parts-sop",
+    "character-sheet-assembly",
+    "layered-psd-build",
+    "live2d-psd2live-rig",
+    "expression-emoji-pack",
+    "q-puppet-pack",
+    "blender-paper-puppet",
+    "character-qa-gate"
+  ],
+  "domains": [
+    "niji-studio"
+  ]
+}

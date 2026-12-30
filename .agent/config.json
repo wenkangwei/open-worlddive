@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updated": "2026-12-13",
+  "workspace_root": ".agent",
+  "data_dir": ".agent/data",
+  "sessions_dir": ".agent/sessions",
+  "workspace_dir": ".agent/workspace",
+  "logs_dir": ".agent/data/logs",
+  "media_dir": ".agent/data/media",
+  "cache_dir": ".agent/data/cache",
+  "exports_dir": ".agent/data/exports",
+  "secrets_dir": ".agent/secrets",
+  "backup_dir": ".agent/backups",
+  "retention_days": 90,
+  "retention": {
+    "logs_days": 30,
+    "cache_days": 7,
+    "backups_days": 30,
+    "exports_days": 180,
+    "raw_days": 150
+  },
+  "export_format": "chatml",
+  "export_dir": ".agent/data/exports",
+  "max_session_size_mb": 200,
+  "redact_secrets": true
+}

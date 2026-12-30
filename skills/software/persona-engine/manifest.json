@@ -1,0 +1,23 @@
+{
+  "name": "persona-engine",
+  "version": "1.3.0",
+  "requires": {
+    "tools": [
+      "python3"
+    ],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": [
+    "render-persona",
+    "scene-router",
+    "scene-presets",
+    "slider-overrides"
+  ],
+  "domains": []
+}

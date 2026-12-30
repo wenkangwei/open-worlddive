@@ -1,0 +1,34 @@
+# Extra Python packages needed by CosyVoice2 on top of requirements-base.txt
+# (or on top of an existing env that already has torch/vllm/transformers/numpy/onnxruntime/diffusers).
+# Verified in ~/.local/share/cosyvoice/venv_vllm (Python 3.13.9, --system-site-packages over llm_study).
+antlr4-python3-runtime==4.9.3
+anyascii==0.3.3
+conformer==0.3.2
+contractions==0.1.73
+gdown==7.0.0
+hydra-core==1.3.8
+HyperPyYAML==1.2.3
+inflect==7.6.0
+jaraco.functools==4.6.0
+kaldifst==1.9.2
+lazy-loader==0.6
+librosa==1.1.0
+lightning==2.6.6
+lightning-utilities==0.15.3
+llvmlite==0.50.0
+more-itertools==11.2.1
+numba==0.68.1
+omegaconf==2.3.1
+pooch==1.9.0
+pyahocorasick==2.3.1
+pytorch-lightning==2.6.6
+pyworld==0.3.5
+ruamel.yaml==0.18.17
+ruamel.yaml.clib==0.2.15
+soundfile==0.14.0
+soxr==1.2.0
+textsearch==0.20.24
+torchmetrics==1.9.0
+wetext==0.2.1
+# Optional: local STT fallback when --text is not provided (run with system python3)
+# sherpa-onnx==2.0.3

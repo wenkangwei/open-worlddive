@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# wb —— 工作台统一 CLI 包装（等价于 PYTHONPATH=runtime/src python3 -m workbench.cli）
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$ROOT/runtime/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "${PYTHON:-python3}" -m workbench.cli "$@"

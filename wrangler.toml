@@ -1,0 +1,9 @@
+# Cloudflare Pages project config for the standalone landing site.
+name = "ai-universe"
+compatibility_date = "2026-12-30"
+pages_build_output_dir = "site"
+
+# Visit counter backing store used by site/_worker.js (GET/POST /api/visits).
+[[kv_namespaces]]
+binding = "VISITS"
+id = "299143030df24c04ba26982573ec1e70"

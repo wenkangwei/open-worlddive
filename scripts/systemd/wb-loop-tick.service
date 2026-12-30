@@ -1,0 +1,7 @@
+[Unit]
+Description=workbench self-evolve loop tick (collect + distill)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/workspace/open-worlddive
+ExecStart=%h/workspace/open-worlddive/scripts/wb loop tick

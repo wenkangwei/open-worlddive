@@ -1,0 +1,42 @@
+{
+  "canvas": [1024, 1024],
+  "pivots": {
+    "root": [512, 1018], "torso": [512, 745], "head": [520, 495],
+    "arm_l": [385, 505], "arm_r": [625, 525],
+    "hand_l": [292, 485], "hand_r": [742, 752],
+    "leg_l": [440, 760], "leg_r": [565, 765]
+  },
+  "nodes": [
+    ["Root", null, "root"],
+    ["Body", "Root", "torso"],
+    ["Head", "Body", "head"],
+    ["Arm_L", "Body", "arm_l"],
+    ["Hand_L", "Arm_L", "hand_l"],
+    ["Arm_R", "Body", "arm_r"],
+    ["Hand_R", "Arm_R", "hand_r"],
+    ["Leg_L", "Body", "leg_l"],
+    ["Leg_R", "Body", "leg_r"]
+  ],
+  "planes": [
+    ["Leg_L_Mesh", "leg_l", "leg_l", 0.03, "Leg_L"],
+    ["Leg_R_Mesh", "leg_r", "leg_r", 0.03, "Leg_R"],
+    ["Torso_Mesh", "torso", "torso", 0.0, "Body"],
+    ["HeadFace", "face_default", "head", -0.004, "Head"],
+    ["HeadHair", "hair", "head", -0.008, "Head"],
+    ["Arm_L_Mesh", "arm_l", "arm_l", -0.012, "Arm_L"],
+    ["Arm_R_Mesh", "arm_r", "arm_r", -0.012, "Arm_R"],
+    ["Hand_L_Mesh", "hand_l", "hand_l", -0.016, "Hand_L"],
+    ["Hand_R_Mesh", "hand_r", "hand_r", -0.016, "Hand_R"]
+  ],
+  "parts": {
+    "torso": {"file": "parts/torso.png", "x0": 306, "y0": 445, "x1": 761, "y1": 831},
+    "hair": {"file": "parts/hair.png", "x0": 100, "y0": 12, "x1": 927, "y1": 844},
+    "face_default": {"file": "parts/face_default.png", "x0": 330, "y0": 220, "x1": 720, "y1": 560},
+    "arm_l": {"file": "parts/arm_l.png", "x0": 274, "y0": 479, "x1": 400, "y1": 647},
+    "arm_r": {"file": "parts/arm_r.png", "x0": 599, "y0": 479, "x1": 743, "y1": 765},
+    "hand_l": {"file": "parts/hand_l.png", "x0": 249, "y0": 443, "x1": 337, "y1": 531},
+    "hand_r": {"file": "parts/hand_r.png", "x0": 694, "y0": 725, "x1": 762, "y1": 779},
+    "leg_l": {"file": "parts/leg_l.png", "x0": 394, "y0": 742, "x1": 510, "y1": 1015},
+    "leg_r": {"file": "parts/leg_r.png", "x0": 499, "y0": 761, "x1": 649, "y1": 1011}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "priority": ["agent", "external", "local"],
+  "agent": {
+    "enabled": true,
+    "capable": null
+  },
+  "providers": [
+    {
+      "name": "selfhost_paddle",
+      "type": "http",
+      "url": "http://127.0.0.1:8866/ocr",
+      "enabled": false,
+      "timeout": 30,
+      "api_key_env": "POCKETMCP_OCR_KEY",
+      "auth_header": "Authorization",
+      "auth_prefix": "Bearer ",
+      "request": {
+        "image_field": "image_base64",
+        "image_encoding": "base64",
+        "format_field": "format",
+        "width_field": "width",
+        "height_field": "height"
+      },
+      "response": {
+        "elements_path": "elements",
+        "text_path": "text",
+        "bbox_path": "bbox",
+        "bbox_format": "ltrb",
+        "confidence_path": "confidence"
+      }
+    },
+    {
+      "name": "dashscope_qwen_vl",
+      "type": "openai_vision",
+      "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "model": "qwen-vl-max",
+      "enabled": false,
+      "timeout": 120,
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "auth_header": "Authorization",
+      "auth_prefix": "Bearer ",
+      "detail": "high",
+      "response_format": true
+    },
+    {
+      "name": "openai_vision",
+      "type": "openai_vision",
+      "url": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-4o-mini",
+      "enabled": false,
+      "timeout": 120,
+      "api_key_env": "OPENAI_API_KEY"
+    },
+    {
+      "name": "local_ollama_vl",
+      "type": "openai_vision",
+      "url": "http://127.0.0.1:11434/v1/chat/completions",
+      "model": "qwen2.5vl:7b",
+      "enabled": false,
+      "timeout": 180,
+      "response_format": false
+    }
+  ],
+  "local": {
+    "enabled": true,
+    "engine": "ocr",
+    "languages": ["zh-Hans", "en-US"],
+    "merge_lines": true
+  }
+}

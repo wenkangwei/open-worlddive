@@ -1,0 +1,29 @@
+{
+  "name": "remote-ops",
+  "version": "0.3.0",
+  "kind": "native",
+  "domain": "platform",
+  "requires": {
+    "tools": [
+      "python3"
+    ],
+    "mcp": [],
+    "devices": [],
+    "env": [
+      "NIJI_OPS_CHAT_ID?",
+      "NIJI_OPS_OPEN_ID?"
+    ]
+  },
+  "check": {
+    "cmd": "python3 scripts/repo_ops.py selftest",
+    "timeout": 30
+  },
+  "provides": [
+    "remote-ops-status",
+    "remote-ops-evolve-trigger",
+    "remote-ops-code-change-request",
+    "remote-ops-revert",
+    "remote-ops-mcp-bridge"
+  ],
+  "domains": []
+}

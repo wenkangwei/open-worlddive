@@ -1,0 +1,16 @@
+{
+  "name": "agent-workspace",
+  "version": "0.1.0",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": ["AGENT_WS_DIR?"]
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": ["session-log", "claude-transcript-normalize", "training-export"],
+  "domains": []
+}

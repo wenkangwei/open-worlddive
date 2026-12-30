@@ -1,0 +1,12 @@
+{
+  "title": "彩排测试（占位台词，非正式直播）",
+  "intro_pause": 0.8,
+  "gap": 0.45,
+  "outro_pause": 1.2,
+  "outro_mood": "happy",
+  "bgm": {"file": "bgm_placeholder.wav", "gain": 0.08, "fade_out": 1.5},
+  "lines": [
+    {"mood": "happy", "text": "诶嘿，小电池们晚上好，这里是霓霓。"},
+    {"mood": "default", "text": "今天的打工日记试播彩排，现在开始啦。"}
+  ]
+}

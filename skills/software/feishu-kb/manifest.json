@@ -1,0 +1,27 @@
+{
+  "name": "feishu-kb",
+  "version": "1.0.0",
+  "kind": "native",
+  "domain": "software",
+  "requires": {
+    "tools": [
+      "python3"
+    ],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/feishu_kb.py self-check",
+    "timeout": 60
+  },
+  "provides": [
+    "feishu-wiki-list",
+    "feishu-wiki-read",
+    "feishu-wiki-search",
+    "feishu-wiki-create",
+    "feishu-wiki-append",
+    "feishu-wiki-mcp-bridge"
+  ],
+  "domains": []
+}

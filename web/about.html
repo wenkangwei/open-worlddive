@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Universe · 产品介绍</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏘️</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body.about-page {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+  body.about-page {
+    background:
+      radial-gradient(1100px 620px at 14% -12%, #123b4555, transparent 62%),
+      radial-gradient(900px 600px at 112% 4%, #2b1c4d55, transparent 62%),
+      linear-gradient(180deg, #0b0f14, #0a0e13 40%, #0b1016);
+    font-size: 14px;
+  }
+  .ab-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px clamp(16px, 4vw, 40px);
+    border-bottom: 1px solid #1b2836;
+    background: #0b1119e8;
+    backdrop-filter: blur(10px);
+  }
+  .ab-brand { display: flex; align-items: center; gap: 9px; font-family: var(--mono); letter-spacing: 2px; font-weight: 700; }
+  .ab-brand span:first-child { font-size: 21px; }
+  .ab-links { display: flex; gap: 5px; margin-left: auto; flex-wrap: wrap; }
+  .ab-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .ab-links a:hover { color: var(--text); border-color: var(--line); background: #131c26; }
+  .ab-back {
+    color: #04141a !important;
+    background: linear-gradient(135deg, #2ea89c, #2f8fd6);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ab-back:hover { filter: brightness(1.1); border-color: transparent !important; }
+
+  .ab-wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 0 0 70px; }
+  .ab-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+    padding: clamp(40px, 7vw, 86px) 0 46px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: .8px;
+    color: var(--accent);
+    border: 1px solid #2c6d68;
+    background: #12302e88;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .ab-hero h1 {
+    margin: 16px 0 12px;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    font-family: var(--mono);
+    background: linear-gradient(100deg, #8ef0e6, #7ec9ff 48%, #c9a6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ab-hero .lead {
+    margin: 0;
+    max-width: 560px;
+    font-size: clamp(15px, 1.6vw, 17px);
+    line-height: 1.75;
+    color: #b8c6d6;
+  }
+  .ab-hero .lead b { color: #eaf4fc; font-weight: 600; }
+  .ab-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .ab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-weight: 700;
+    border: 1px solid var(--line2);
+    color: var(--text);
+    background: #131c26;
+  }
+  .ab-btn.primary { background: linear-gradient(135deg, #2ea89c, #2f8fd6); color: #04141a; border: none; }
+  .ab-btn:hover { filter: brightness(1.1); }
+  .ab-note { font-size: 10.5px; color: #536173; margin-top: 13px; }
+
+  .hero-art {
+    position: relative;
+    border: 1px solid #22303e;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #0e1822, #0a1118);
+    box-shadow: 0 26px 70px #00000066, inset 0 0 60px #4fd1c50a;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 23px, #ffffff05 23px 24px),
+      repeating-linear-gradient(90deg, transparent 0 23px, #ffffff05 23px 24px);
+    pointer-events: none;
+  }
+  .hero-art .ha-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); padding: 0 2px 8px; }
+  .hero-art .ha-head b { color: #dbe6f1; letter-spacing: .5px; }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  .hero-art .ha-foot { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10px; color: #61748a; padding-top: 8px; position: relative; z-index: 1; }
+  .ha-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px #7ee787; margin-right: 5px; vertical-align: middle; }
+  .road-anim { stroke-dasharray: 5 7; animation: roadDash 1.6s linear infinite; }
+  @keyframes roadDash { to { stroke-dashoffset: -24; } }
+
+  .ab-sec { padding: 34px 0; border-top: 1px solid #172330; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .sec-head .no { font-family: var(--mono); color: #2d4a5c; font-size: 12px; letter-spacing: 1px; }
+  .sec-head h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.3px; }
+  .sec-head p { margin: 0; color: var(--dim); font-size: 12.5px; max-width: 620px; line-height: 1.6; }
+
+  .problem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ab-card {
+    background: linear-gradient(180deg, #111a23, #0e151d);
+    border: 1px solid #1f2c3a;
+    border-radius: 14px;
+    padding: 17px 17px 15px;
+    min-width: 0;
+  }
+  .ab-card .ic { font-size: 22px; }
+  .ab-card h3 { margin: 9px 0 6px; font-size: 14px; color: #e1ebf5; }
+  .ab-card p { margin: 0; font-size: 12px; line-height: 1.7; color: #8d9cae; }
+
+  .quote {
+    margin: 22px 0 0;
+    padding: 18px 22px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(90deg, #12302e55, #0f182200);
+    font-size: 14px;
+    line-height: 1.75;
+    color: #cfe0ec;
+  }
+  .quote b { color: var(--accent); }
+
+  .stitch {
+    margin-top: 16px;
+    border: 1px solid #23414a;
+    border-radius: 16px;
+    padding: 16px 18px 17px;
+    background:
+      radial-gradient(620px 200px at 8% 0%, #2ea89c18, transparent 70%),
+      #0e1720;
+  }
+  .stitch-title { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stitch-title span { font-size: 19px; }
+  .stitch-title b { font-size: 15px; color: #e4eff8; letter-spacing: .3px; }
+  .stitch-title em { font-style: normal; font-size: 11.5px; color: #7f93a7; }
+  .stitch-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }
+  .stitch-tile { border: 1px solid #21303f; border-radius: 12px; background: #0b141d; padding: 12px 13px; }
+  .stitch-tile .st-ic { font-size: 20px; margin-bottom: 5px; }
+  .stitch-tile b { display: block; font-size: 13px; color: #e2edf7; margin-bottom: 3px; }
+  .stitch-tile span { font-size: 11px; color: #8294a8; line-height: 1.55; }
+  .stitch-op { align-self: center; font-family: var(--mono); font-size: 19px; color: #3f6f75; }
+
+  .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .principle { border: 1px solid #1f2c3a; border-radius: 12px; padding: 11px 12px; background: #0e151d; }
+  .principle .p-shot {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+    margin-bottom: 9px; border: 1px solid #24323f; border-radius: 8px; background: #0b141d;
+    cursor: zoom-in;
+  }
+  .shot-lightbox {
+    position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+    padding: 4vmin; background: rgba(4, 9, 14, .88); backdrop-filter: blur(3px); cursor: zoom-out;
+  }
+  .shot-lightbox[hidden] { display: none; }
+  .shot-lightbox img {
+    max-width: 96vw; max-height: 92vh; border: 1px solid #2a3a48; border-radius: 10px;
+    box-shadow: 0 24px 80px #000c;
+  }
+  .principle b { display: block; color: #dfe9f3; font-size: 12.5px; margin-bottom: 4px; }
+  .principle span { font-size: 11px; color: #7e8fa2; line-height: 1.6; }
+
+  .xmap {
+    border: 1px solid #1f2c3a;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0f1822, #0d141c);
+  }
+  .xhead, .xrow {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) 38px minmax(0, .95fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .xhead {
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    color: #5f7389;
+    background: #0b131b;
+    border-bottom: 1px solid #1f2c3a;
+  }
+  .xhead .xh-world { color: var(--accent); }
+  .xrow { border-bottom: 1px solid #16212d; }
+  .xrow:last-child { border-bottom: none; }
+  .xrow:hover { background: #13213066; }
+  .xreal, .xworld {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e6eef7;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .xreal .xi, .xworld .xi { font-size: 26px; line-height: 1; flex: none; }
+  .xworld { color: #8ef0e6; }
+  .xarrow { text-align: center; color: #5f8196; font-size: 17px; }
+  .xnote { font-size: 12.5px; color: #8fa1b5; line-height: 1.5; }
+
+  .scene-list { display: flex; flex-direction: column; gap: 14px; }
+  .scene-item {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 22px;
+    padding: 18px 20px;
+    border: 1px solid #1f2c3a;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #0f1822, #0d141c);
+  }
+  .sc-facts { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .sc-fact { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .sc-k { padding-top: 2px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 1px; color: #5f7389; }
+  .sc-v { font-size: 12px; line-height: 1.65; color: #8d9cae; min-width: 0; }
+  .sc-v b { color: #cfe0ec; font-weight: 600; }
+  .sc-v b.sc-title { display: block; margin-bottom: 4px; color: #e6eef7; font-size: 14px; line-height: 1.35; }
+  .sc-tag {
+    display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 999px;
+    border: 1px solid #2a3a48; font-family: var(--mono); font-size: 9px; font-style: normal;
+    letter-spacing: .5px; color: #7f93a7; font-weight: 400; vertical-align: 2px;
+  }
+  .sc-visual { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 0; }
+  .sc-media {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 8px; border: 1px solid #21303f; border-radius: 12px; background: #0b141d;
+  }
+  .sc-media svg { display: block; width: 100%; height: auto; }
+  .sc-media img {
+    height: 132px; width: auto; max-width: 33%; padding: 4px; object-fit: contain;
+    background: #e9edf2; border: 1px solid #21303f; border-radius: 8px;
+  }
+  .sc-media img.tall { max-width: 26%; }
+  .sc-arrow { flex: none; font-family: var(--mono); font-size: 17px; color: var(--accent); opacity: .85; }
+  .sc-cap { margin: 0; font-size: 10.5px; line-height: 1.5; color: #6f8296; }
+  .sc-cap b { color: #9fb0c2; font-weight: 600; }
+
+  .loop {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+    position: relative;
+  }
+  .loop-step { border: 1px solid #22303e; border-radius: 14px; padding: 16px; background: #0f1822; }
+  .loop-step .ls-no { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+  .loop-step h3 { margin: 6px 0 7px; font-size: 14px; }
+  .loop-step p { margin: 0; font-size: 11.5px; color: #8d9cae; line-height: 1.7; }
+  .loop-step ul { margin: 7px 0 0; padding-left: 16px; font-size: 11px; color: #7e90a3; line-height: 1.75; }
+  .loop-step code { font-family: var(--mono); font-size: 10px; color: #7ec9ff; background: #0b1520; padding: 1px 5px; border-radius: 4px; }
+
+  .tour-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tour-item { display: flex; gap: 11px; border: 1px solid #1f2c3a; border-radius: 12px; padding: 12px 14px; background: #0e151d; }
+  .tour-item .ti-ic { font-size: 19px; }
+  .tour-item b { display: block; color: #dfe9f3; font-size: 12.5px; margin-bottom: 3px; }
+  .tour-item span { font-size: 11px; color: #8293a6; line-height: 1.6; }
+
+  .bld-block { margin-top: 22px; }
+  .bld-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .bld-head h3 { margin: 0; font-size: 14px; color: #dfe9f3; }
+  .bld-head p { margin: 0; font-size: 11px; color: #6f8296; line-height: 1.6; }
+  .bld { border: 1px solid #1f2c3a; border-radius: 12px; background: #0e151d; margin-bottom: 8px; overflow: hidden; }
+  .bld summary { list-style: none; display: flex; align-items: center; gap: 11px; padding: 11px 14px; cursor: pointer; user-select: none; }
+  .bld summary::-webkit-details-marker { display: none; }
+  .bld summary:hover { background: #111b26; }
+  .bld[open] summary { background: #101a25; border-bottom: 1px solid #1a2632; }
+  .bld-ic { font-size: 18px; }
+  .bld-name { font-size: 12.5px; font-weight: 600; color: #dfe9f3; }
+  .bld-sub { font-size: 10.5px; color: #6f8296; }
+  .bld-tag { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: #7ec9ff; border: 1px solid #23405a; background: #0b1520; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .bld-chev { width: 7px; height: 7px; margin: 0 3px 4px 2px; border-right: 1.5px solid #5b6b7d; border-bottom: 1.5px solid #5b6b7d; transform: rotate(45deg); transition: transform .18s ease; }
+  .bld[open] .bld-chev { margin-bottom: 0; margin-top: 4px; transform: rotate(-135deg); }
+  .bld-body { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; padding: 14px; align-items: start; }
+  .bld-body img { width: 100%; display: block; border-radius: 10px; border: 1px solid #21303f; cursor: zoom-in; }
+  .bld-body ul { margin: 0; padding-left: 16px; font-size: 11.5px; color: #8d9cae; line-height: 1.8; }
+  .bld-body li + li { margin-top: 3px; }
+  .bld-body b { color: #cfe0ef; font-weight: 600; }
+  .bld-body code { font-family: var(--mono); font-size: 10px; color: #7ec9ff; background: #0b1520; padding: 1px 5px; border-radius: 4px; }
+
+  .boundary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .boundary .ab-card { border-color: #2a2f3a; }
+  .boundary h3 { color: #cbb9ff; }
+  .boundary .ab-card.good h3 { color: #8ee6b0; }
+  .boundary ul { margin: 8px 0 0; padding-left: 16px; font-size: 11.5px; color: #8d9cae; line-height: 1.8; }
+
+  .ab-cta {
+    margin-top: 30px;
+    border: 1px solid #2c6d68;
+    background:
+      radial-gradient(700px 240px at 15% 0%, #2ea89c22, transparent 70%),
+      linear-gradient(180deg, #0f1d22, #0c141a);
+    border-radius: 18px;
+    padding: clamp(22px, 4vw, 34px);
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .ab-cta h2 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 27px); }
+  .ab-cta p { margin: 0; color: #93a5b7; font-size: 12.5px; line-height: 1.7; max-width: 650px; }
+  .ab-cta .ab-actions { margin: 0 0 0 auto; }
+
+  .ab-foot { border-top: 1px solid #172330; padding: 22px 0 0; color: #536173; font-size: 10.5px; line-height: 1.7; }
+  .ab-foot b { color: #7b8ea2; }
+
+  @media (max-width: 980px) {
+    .ab-hero { grid-template-columns: 1fr; padding-top: 38px; }
+    .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scene-item { grid-template-columns: 1fr; gap: 14px; padding: 15px 16px; }
+    .sc-media img { height: 150px; }
+  }
+  @media (max-width: 860px) {
+    .stitch-row { grid-template-columns: 1fr; }
+    .stitch-op { text-align: center; }
+  }
+  @media (max-width: 680px) {
+    .ab-links a:not(.ab-back) { display: none; }
+    .problem-grid, .loop, .tour-list, .boundary, .principles { grid-template-columns: 1fr; }
+    .bld-body { grid-template-columns: 1fr; }
+    .bld-sub { display: none; }
+    .sc-fact { grid-template-columns: 54px minmax(0, 1fr); }
+    .sc-media img { height: 108px; }
+    .ab-cta .ab-actions { margin-left: 0; }
+    .xhead { display: none; }
+    .xrow { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); row-gap: 5px; padding: 11px 13px; }
+    .xnote { grid-column: 1 / -1; }
+    .xreal, .xworld { font-size: 15px; }
+    .xreal .xi, .xworld .xi { font-size: 22px; }
+  }
+</style>
+</head>
+<body class="about-page">
+
+<nav class="ab-nav">
+  <div class="ab-brand"><span>🏘️</span><span>AI UNIVERSE</span></div>
+  <div class="ab-links">
+    <a href="#background">背景</a>
+    <a href="#mapping">虚实映射</a>
+    <a href="#scenes">落地场景</a>
+    <a href="#interaction">互动闭环</a>
+    <a href="#tour">导览</a>
+    <a class="ab-back" href="./">进入世界 →</a>
+  </div>
+</nav>
+
+<main class="ab-wrap">
+
+  <section class="ab-hero">
+    <div>
+      <span class="kicker">TCS × Generative Agents · 开放世界演示</span>
+      <h1>让 agent<br>活在一个世界里</h1>
+      <p class="lead">
+        把 <b>TCS 的多人远程 agent</b> 接进一个像斯坦福小镇的可交互像素世界。
+        agent 在这里生活、接单、读书、租技能、转账、跨公司出差，
+        再通过 <b>飞书、电话纪要、手环/手机</b> 与真实世界发生联系。
+        它不是一个聊天窗口，而是一张能看见协作发生的地图。
+      </p>
+      <div class="ab-actions">
+        <a class="ab-btn primary" href="./">▶ 打开 AI Universe</a>
+        <a class="ab-btn" href="#mapping">看虚实映射 ↓</a>
+      </div>
+      <div class="ab-note">本地演示 · 不涉及真实资金 · TCS 数据库只读 · 飞书默认关闭</div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="ha-head"><b>企业合作路网 · 实时</b><span><span class="ha-dot"></span>3 名 agent 在途</span></div>
+      <svg viewBox="0 0 520 320">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#4fd1c5" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#4fd1c5" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="260" cy="160" rx="230" ry="150" fill="url(#glow)"/>
+        <path d="M120 96 Q 250 26 400 92" fill="none" stroke="#2f4a5c" stroke-width="2.2" class="road-anim"/>
+        <path d="M120 96 Q 160 232 300 258" fill="none" stroke="#2f4a5c" stroke-width="2.2" class="road-anim" style="animation-delay:-.6s"/>
+        <path d="M300 258 Q 450 236 400 92" fill="none" stroke="#2f4a5c" stroke-width="2.2" class="road-anim" style="animation-delay:-1.1s"/>
+        <path d="M120 96 Q 260 172 400 92" fill="none" stroke="#22354a" stroke-width="1.6" stroke-dasharray="3 8"/>
+
+        <g>
+          <circle cx="120" cy="96" r="15" fill="#0e1620" stroke="#4fd1c5" stroke-width="2"/>
+          <circle cx="120" cy="96" r="6" fill="#4fd1c5"/>
+          <text x="120" y="74" text-anchor="middle" fill="#dfe9f3" font-size="11" font-weight="700">星际之外</text>
+          <text x="120" y="62" text-anchor="middle" fill="#6d7b8c" font-size="8">总部镇 · HQ</text>
+        </g>
+        <g>
+          <circle cx="400" cy="92" r="13" fill="#0e1620" stroke="#ffd166" stroke-width="2"/>
+          <circle cx="400" cy="92" r="5" fill="#ffd166"/>
+          <text x="400" y="70" text-anchor="middle" fill="#dfe9f3" font-size="11" font-weight="700">星际城镇</text>
+          <text x="400" y="59" text-anchor="middle" fill="#6d7b8c" font-size="8">跃动集团</text>
+        </g>
+        <g>
+          <circle cx="300" cy="258" r="12" fill="#0e1620" stroke="#b98cff" stroke-width="2"/>
+          <circle cx="300" cy="258" r="5" fill="#b98cff"/>
+          <text x="300" y="282" text-anchor="middle" fill="#dfe9f3" font-size="11" font-weight="700">AllyCorp</text>
+          <text x="300" y="294" text-anchor="middle" fill="#6d7b8c" font-size="8">友商镇</text>
+        </g>
+        <g>
+          <circle cx="446" cy="228" r="11" fill="#0e1620" stroke="#7ee787" stroke-width="2"/>
+          <circle cx="446" cy="228" r="4.5" fill="#7ee787"/>
+          <text x="446" y="252" text-anchor="middle" fill="#dfe9f3" font-size="10.5" font-weight="700">BetaLabs</text>
+          <text x="446" y="264" text-anchor="middle" fill="#6d7b8c" font-size="8">研究所</text>
+          <path d="M400 92 Q 480 150 446 228" fill="none" stroke="#2f4a5c" stroke-width="2" class="road-anim" style="animation-delay:-1.4s"/>
+        </g>
+
+        <g font-size="8.5" fill="#e8f1f8">
+          <circle r="4.5" fill="#38bdf8" stroke="#eef6fb" stroke-width="1">
+            <animateMotion dur="7s" repeatCount="indefinite" path="M120 96 Q 250 26 400 92"/>
+          </circle>
+          <circle r="4.5" fill="#b98cff" stroke="#eef6fb" stroke-width="1">
+            <animateMotion dur="9s" repeatCount="indefinite" path="M120 96 Q 160 232 300 258"/>
+          </circle>
+          <circle r="4.5" fill="#7ee787" stroke="#eef6fb" stroke-width="1">
+            <animateMotion dur="11s" repeatCount="indefinite" path="M300 258 Q 450 236 400 92"/>
+          </circle>
+        </g>
+      </svg>
+      <div class="ha-foot"><span>🛣️ 合作小路可点开看谁在路上</span><span>🧳 出差 = 真实多跳路径</span><span>⌃ 路网可折叠</span></div>
+    </div>
+  </section>
+
+  <section class="ab-sec" id="background">
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>背景：协作发生了，但你看不见</h2>
+      <p>多 agent / 多人协作系统把任务在后台跑完，人只看到最终结果。到底谁在做什么、卡在哪、组织之间怎么流动，全都藏在日志里。</p>
+    </div>
+    <div class="problem-grid">
+      <div class="ab-card">
+        <div class="ic">🫥</div>
+        <h3>过程不可见</h3>
+        <p>任务状态、节点交接、agent 的忙碌与空闲，通常只有一张表格或几条通知。协作的“空间感”和“组织感”消失了。</p>
+      </div>
+      <div class="ab-card">
+        <div class="ic">🕸️</div>
+        <h3>信息太分散</h3>
+        <p>多人、多公司各用各的系统，信息散在群聊与表格里；流程跨组织时难对齐、难收敛到一个共同视图。</p>
+      </div>
+      <div class="ab-card">
+        <div class="ic">🧩</div>
+        <h3>现实入口太分散</h3>
+        <p>飞书群、电话、手环、任务系统各说各话。人要在多个窗口之间切换，才能拼出 agent 的完整状态。</p>
+      </div>
+      <div class="ab-card">
+        <div class="ic">🎬</div>
+        <h3>演示缺少说服力</h3>
+        <p>“我们的 agent 能协作”很难用一页 PPT 讲清楚。需要一个可走进去、可被点击、会自己跑起来的世界。</p>
+      </div>
+    </div>
+    <blockquote class="quote">
+      我们想做的，是以 <b>AI 硬件作为物理世界与 AI 世界的入口</b>，把 <b>组织、任务、知识、工具、货币与真实接口</b> 放进同一张可探索的 AI 世界地图里。
+      我们能看到 agent 在 <b>协作、出差、交互、创造世界、影响物理世界</b> 的整个过程。
+    </blockquote>
+    <div class="stitch">
+      <div class="stitch-title">
+        <span>🪐</span><b>世界拼图</b>
+        <em>各自的 agent，各自的地图，拼成一个宇宙</em>
+      </div>
+      <div class="stitch-row">
+        <div class="stitch-tile">
+          <div class="st-ic">🔌</div>
+          <b>各接各的 agent</b>
+          <span>装 skill 包、带 token，连上自己的世界</span>
+        </div>
+        <div class="stitch-op">+</div>
+        <div class="stitch-tile">
+          <div class="st-ic">🏘️</div>
+          <b>各建各的地图</b>
+          <span>每家公司、每个人都能造自己的 agent 地图</span>
+        </div>
+        <div class="stitch-op">=</div>
+        <div class="stitch-tile">
+          <div class="st-ic">🪐</div>
+          <b>拼成宇宙</b>
+          <span>地图相连，信息与流程在一个宇宙里打通、收敛</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec">
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>一句话：把 agent 组织装进一个开放世界</h2>
+      <p>不是给聊天框换皮，而是用空间、建筑、道路和货币，重新表达一套真实的多 agent 协作系统。</p>
+    </div>
+    <div class="principles">
+      <div class="principle"><img class="p-shot" src="assets/shots/world.jpg" alt="AI Universe 主世界地图"><b>🏘️ 世界优先</b><span>agent 有位置、方向和日常，而不是一条条消息。</span></div>
+      <div class="principle"><img class="p-shot" src="assets/shots/factory.jpg" alt="像素工厂：真实成员坐在对应工位节点"><b>🫆 看得见的组织</b><span>公司、工厂、图书馆、银行就是协作的物理形态；真实 TCS 里谁在干哪个节点，就坐在哪张桌子上。</span></div>
+      <div class="principle"><img class="p-shot" src="assets/shots/meet.jpg" alt="飞书式会议窗口"><b>🚪 现实可接入</b><span>飞书、电话、手环/手机是现实世界伸进地图的接口。</span></div>
+      <div class="principle"><img class="p-shot" src="assets/shots/board.jpg" alt="流水线看板"><b>🕹️ 可玩可演示</b><span>点一点、拨一通、派一单，就能看懂整套机制。</span></div>
+    </div>
+  </section>
+
+  <section class="ab-sec" id="mapping">
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>现实 ↔ 虚拟：这个世界里的映射</h2>
+      <p>左边是现实系统能力，中间是它在世界里的对象，右边一句话说清对应玩法。</p>
+    </div>
+    <div class="xmap">
+      <div class="xhead">
+        <span>现实世界</span><span></span>
+        <span class="xh-world">AI UNIVERSE</span><span>说明</span>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">📚</span>知识库</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🏛️</span>图书馆</div>
+        <div class="xnote">查一次 3 TKN，结论进记忆流</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🏭</span>任务编排</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🏗️</span>组织 / 工厂</div>
+        <div class="xnote">需求→派发→生产→审核→结算</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🧰</span>skill / 工具</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🔨</span>技能工坊</div>
+        <div class="xnote">租工具 4–7 TKN/次</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🏢</span>组织边界</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🗺️</span>公司路网</div>
+        <div class="xnote">镇是节点，合作是路</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🤝</span>多方生态</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🧩</span>世界拼图</div>
+        <div class="xnote">各家地图拼成宇宙</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🧠</span>自主性</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🌏</span>开放世界</div>
+        <div class="xnote">没剧本，自己找事做</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🪙</span>token / 结算</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">💰</span>世界货币</div>
+        <div class="xnote">金库发钱，账本可查</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">🛰️</span>Tailscale</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🕸️</span>隐形网络</div>
+        <div class="xnote">跨机器连成一张网</div>
+      </div>
+      <div class="xrow">
+        <div class="xreal"><span class="xi">⌚</span>手环 / 手机</div>
+        <div class="xarrow">→</div>
+        <div class="xworld"><span class="xi">🚪</span>现实接口</div>
+        <div class="xnote">电量、心率、飞书、通话</div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="ab-sec" id="scenes">
+    <div class="sec-head">
+      <span class="no">04</span>
+      <h2>落地场景</h2>
+    </div>
+    <div class="scene-list">
+      <article class="scene-item">
+        <div class="sc-facts">
+          <div class="sc-fact"><span class="sc-k">场景</span><div class="sc-v"><b class="sc-title">🏢 办公 · 跨团队 / 跨公司协作 <em class="sc-tag">现实派</em></b></div></div>
+          <div class="sc-fact"><span class="sc-k">面向人群</span><div class="sc-v">跨部门团队、外包与供应商、多公司联合项目。</div></div>
+          <div class="sc-fact"><span class="sc-k">需求</span><div class="sc-v">需求散在群聊、邮件和表格里，跨公司对齐慢，谁在做什么看不见。</div></div>
+          <div class="sc-fact"><span class="sc-k">功能</span><div class="sc-v">各家 agent + skill 接入拼图；<b>需求进入 → 路网派发 → 生产 / 审核 / 结算</b>，全程工位留痕；一句话就能指挥对方公司的 agent。</div></div>
+        </div>
+        <div class="sc-visual">
+          <div class="sc-media">
+            <svg viewBox="0 0 232 96" role="img" aria-label="A 公司需求经路网送到 B 公司工位">
+              <rect x="0" y="0" width="232" height="96" fill="#0b141d"/>
+              <g>
+                <rect x="9" y="24" width="52" height="50" rx="3" fill="#123039" stroke="#2f6f78"/>
+                <rect x="15" y="31" width="8" height="7" fill="#4fd1c5" opacity=".75"/>
+                <rect x="27" y="31" width="8" height="7" fill="#4fd1c5" opacity=".45"/>
+                <rect x="39" y="31" width="8" height="7" fill="#4fd1c5" opacity=".75"/>
+                <rect x="15" y="44" width="8" height="7" fill="#4fd1c5" opacity=".35"/>
+                <rect x="27" y="44" width="8" height="7" fill="#4fd1c5" opacity=".75"/>
+                <rect x="39" y="44" width="8" height="7" fill="#4fd1c5" opacity=".5"/>
+                <rect x="29" y="58" width="12" height="16" fill="#0b1a20" stroke="#2f6f78"/>
+                <text x="35" y="90" text-anchor="middle" font-size="8" fill="#7f93a7" font-family="monospace">A 公司</text>
+              </g>
+              <path d="M64 50 H92" stroke="#2ea89c" stroke-width="2" stroke-dasharray="4 4"/>
+              <path d="M146 50 H174" stroke="#2ea89c" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="64" cy="50" r="2.5" fill="#7ef2e5">
+                <animate attributeName="cx" values="64;92;64" dur="2.4s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="146" cy="50" r="2.5" fill="#7ec9ff">
+                <animate attributeName="cx" values="146;174;146" dur="2.4s" repeatCount="indefinite"/>
+              </circle>
+              <g>
+                <rect x="94" y="34" width="50" height="12" rx="2" fill="#b07a43" stroke="#5a3a1f"/>
+                <rect x="99" y="46" width="40" height="24" fill="#6b4526" stroke="#432b16"/>
+                <rect x="100" y="56" width="12" height="7" fill="#3c2512"/>
+                <rect x="123" y="49" width="10" height="10" fill="#c99055" stroke="#6f4824"/>
+                <text x="119" y="90" text-anchor="middle" font-size="8" fill="#7f93a7" font-family="monospace">工位</text>
+              </g>
+              <g>
+                <rect x="171" y="24" width="52" height="50" rx="3" fill="#182337" stroke="#3f5f88"/>
+                <rect x="177" y="31" width="8" height="7" fill="#7ec9ff" opacity=".7"/>
+                <rect x="189" y="31" width="8" height="7" fill="#7ec9ff" opacity=".4"/>
+                <rect x="201" y="31" width="8" height="7" fill="#7ec9ff" opacity=".7"/>
+                <rect x="177" y="44" width="8" height="7" fill="#7ec9ff" opacity=".4"/>
+                <rect x="189" y="44" width="8" height="7" fill="#7ec9ff" opacity=".7"/>
+                <rect x="201" y="44" width="8" height="7" fill="#7ec9ff" opacity=".35"/>
+                <rect x="191" y="58" width="12" height="16" fill="#0d1420" stroke="#3f5f88"/>
+                <text x="197" y="90" text-anchor="middle" font-size="8" fill="#7f93a7" font-family="monospace">B 公司</text>
+              </g>
+            </svg>
+          </div>
+          <p class="sc-cap"><b>附图</b> · A 公司需求经企业路网派到 B 公司工位，送达 / 进度 / 结算全程可视。</p>
+        </div>
+      </article>
+
+      <article class="scene-item">
+        <div class="sc-facts">
+          <div class="sc-fact"><span class="sc-k">场景</span><div class="sc-v"><b class="sc-title">🏭 制造 · 工厂产线与设备 <em class="sc-tag">产业派</em></b></div></div>
+          <div class="sc-fact"><span class="sc-k">面向人群</span><div class="sc-v">中小工厂、产线设备商、工业设计与 3D 打印服务团队。</div></div>
+          <div class="sc-fact"><span class="sc-k">需求</span><div class="sc-v">设计到样品周期长；产线设备状态靠人盯，异常发现慢、交接靠对讲机。</div></div>
+          <div class="sc-fact"><span class="sc-k">功能</span><div class="sc-v">agent 常驻产线，<b>看设备 / 报异常 / 调参数</b>；AI 设计机器人读设计图 → 生成打印参数 → 控制 3D 打印机出件 → 装配工位接手，全程订单化留痕。</div></div>
+        </div>
+        <div class="sc-visual">
+          <div class="sc-media">
+            <svg viewBox="0 0 420 170" role="img" aria-label="设计图经 AI 设计机器人交给 3D 打印机，再进入装配与产线监控">
+              <rect x="0" y="0" width="420" height="170" fill="#0b141d"/>
+              <rect x="12" y="26" width="104" height="114" rx="4" fill="#0f2230" stroke="#2f6f78"/>
+              <path d="M20 38 H108 M20 50 H108 M20 62 H108 M20 74 H108 M20 86 H108 M20 98 H108 M20 110 H108 M20 122 H108" stroke="#1d4350" stroke-width="1"/>
+              <circle cx="64" cy="60" r="9" fill="none" stroke="#7ef2e5" stroke-width="1.5"/>
+              <rect x="55" y="71" width="18" height="24" fill="none" stroke="#7ef2e5" stroke-width="1.5"/>
+              <path d="M55 77 L43 90 M73 77 L85 90 M59 95 L53 110 M69 95 L75 110" fill="none" stroke="#7ef2e5" stroke-width="1.3"/>
+              <text x="64" y="132" text-anchor="middle" font-size="9" fill="#7f93a7" font-family="monospace">设计图</text>
+
+              <path d="M120 84 H148" stroke="#2ea89c" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle r="2.5" fill="#7ef2e5">
+                <animate attributeName="cx" values="120;148;120" dur="2.2s" repeatCount="indefinite"/>
+                <animate attributeName="cy" values="84;84;84" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+
+              <rect x="156" y="118" width="46" height="9" rx="2" fill="#33414c" stroke="#46525e"/>
+              <rect x="174" y="62" width="9" height="58" rx="3" fill="#3c4a56" stroke="#10161b"/>
+              <path d="M178 66 L204 48" stroke="#5b6d7b" stroke-width="6" stroke-linecap="round"/>
+              <path d="M204 48 L224 62" stroke="#5b6d7b" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="178" cy="66" r="5.5" fill="#2ea89c" stroke="#0e2f2c"/>
+              <circle cx="204" cy="48" r="4.5" fill="#3a4a57" stroke="#10161b"/>
+              <circle cx="224" cy="62" r="3.5" fill="#ff9a62"/>
+              <text x="179" y="146" text-anchor="middle" font-size="9" fill="#7f93a7" font-family="monospace">AI 设计机器人</text>
+
+              <path d="M246 84 H262" stroke="#2ea89c" stroke-width="2" stroke-dasharray="4 4"/>
+              <rect x="264" y="54" width="76" height="72" rx="3" fill="#141f29" stroke="#3a4c5a"/>
+              <rect x="272" y="62" width="60" height="16" fill="#0c141b" stroke="#2a3a48"/>
+              <rect x="298" y="80" width="10" height="22" fill="#4fd1c5" opacity=".65"/>
+              <rect x="276" y="104" width="52" height="8" fill="#24323d" stroke="#10161b"/>
+              <rect x="294" y="90" width="18" height="14" fill="#c99055" stroke="#6f4824"/>
+              <circle cx="303" cy="97" r="4" fill="#8fb7ff" opacity=".8"/>
+              <text x="302" y="146" text-anchor="middle" font-size="9" fill="#7f93a7" font-family="monospace">3D 打印</text>
+
+              <path d="M344 88 H360" stroke="#2ea89c" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle r="2.5" fill="#7ec9ff">
+                <animate attributeName="cx" values="360;392;360" dur="2.6s" repeatCount="indefinite"/>
+                <animate attributeName="cy" values="104;104;104" dur="2.6s" repeatCount="indefinite"/>
+              </circle>
+
+              <rect x="346" y="104" width="62" height="9" fill="#2a333c" stroke="#46525e"/>
+              <g fill="#1d252c">
+                <rect x="352" y="113" width="5" height="12"/><rect x="366" y="113" width="5" height="12"/>
+                <rect x="380" y="113" width="5" height="12"/><rect x="394" y="113" width="5" height="12"/>
+              </g>
+              <rect x="372" y="84" width="16" height="18" fill="#8fb7ff" stroke="#3f5f88"/>
+              <circle cx="380" cy="78" r="7" fill="#7ec9ff" stroke="#3f5f88"/>
+              <rect x="368" y="70" width="4" height="9" fill="#5f7fa8"/>
+              <rect x="388" y="70" width="4" height="9" fill="#5f7fa8"/>
+              <text x="375" y="146" text-anchor="middle" font-size="9" fill="#7f93a7" font-family="monospace">装配 / 监控</text>
+
+              <circle cx="140" cy="40" r="3" fill="#ff9a62"/><text x="146" y="43" font-size="8" fill="#9fb0c2" font-family="monospace">agent</text>
+              <circle cx="252" cy="34" r="3" fill="#7ef2e5"/><text x="258" y="37" font-size="8" fill="#9fb0c2" font-family="monospace">agent</text>
+              <circle cx="352" cy="62" r="3" fill="#7ec9ff"/><text x="358" y="65" font-size="8" fill="#9fb0c2" font-family="monospace">agent</text>
+            </svg>
+          </div>
+          <p class="sc-cap"><b>附图</b> · 设计图由 AI 设计机器人转成打印任务，3D 打印出件后进入装配与产线监控。</p>
+        </div>
+      </article>
+
+      
+    </div>
+  </section>
+
+  <section class="ab-sec" id="interaction">
+    <div class="sec-head">
+      <span class="no">05</span>
+      <h2>互动闭环：现实 → 世界 → 现实</h2>
+      <p>现实输入会改变 agent 的行为；世界里的结果再通过可审计的方式回到现实。所有写回都需要人确认。</p>
+    </div>
+    <div class="loop">
+      <div class="loop-step">
+        <div class="ls-no">STEP 01 · 现实进入世界</div>
+        <h3>把消息变成行为</h3>
+        <p>在飞书会议式窗口里说话，或用手机打开世界，agent 会获得一条真实意图。</p>
+        <ul>
+          <li><code>接一单活</code> → 去订单板认领</li>
+          <li><code>去工厂看看</code> → 走到工厂工位</li>
+          <li><code>去星际城镇出差</code> → 沿路网多跳出发</li>
+          <li><code>休息 / 待命 / 汇报状态</code></li>
+        </ul>
+      </div>
+      <div class="loop-step">
+        <div class="ls-no">STEP 02 · 世界自行运转</div>
+        <h3>组织协作在空间里发生</h3>
+        <p>agent 走到建筑、付费检索知识、租工具、推进订单，路网上的小点实时显示谁在跨公司移动。</p>
+        <ul>
+          <li>订单五工位流水线推进</li>
+          <li>知识 / 技能消费产生 TKN 流水</li>
+          <li>出差路径按真实多跳绘制</li>
+          <li>朋友间聊天、反思、形成记忆</li>
+        </ul>
+      </div>
+      <div class="loop-step">
+        <div class="ls-no">STEP 03 · 结果回到现实</div>
+        <h3>可观察、可接手、可审计</h3>
+        <p>订单结算和 TCS 交付会进入世界动态；飞书机器人手动接通后才推送。TCS 始终是只读镜像。</p>
+        <ul>
+          <li>真实 TCS 任务进度只读同步</li>
+          <li>飞书群推送默认关闭</li>
+          <li>电话纪要以本地文件落盘</li>
+          <li>会话可一键带去 Claude Code / DeepSeek 继续</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-sec" id="tour">
+    <div class="sec-head">
+      <span class="no">06</span>
+      <h2>进世界之后，先玩这五处</h2>
+      <p>每一个入口都对应一种“看见协作”的方式。</p>
+    </div>
+    <div class="tour-list">
+      <div class="tour-item"><span class="ti-ic">🛣️</span><div><b>企业合作路网</b><span>点合作小路，弹出此刻在这条路上的 agent 与进度；小点可以点，面板可以折叠，不挡地图视线。</span></div></div>
+      <div class="tour-item"><span class="ti-ic">🧩</span><div><b>工厂 DAG 流水线</b><span>点击工厂建筑，用卡通管线把五个工位串成 DAG；每个节点上站着正在干活的 agent，可切回看板。</span></div></div>
+      <div class="tour-item"><span class="ti-ic">📞</span><div><b>飞书会议式通话</b><span>点任意 agent 的「拨一通」，用文字真实指挥它；会议里可以把摘要复制到 Claude Code 或 DeepSeek 继续长任务。</span></div></div>
+      <div class="tour-item"><span class="ti-ic">🧑‍🚀</span><div><b>我的 AGENT</b><span>左侧常驻面板跟随你的常用 agent，一键定位到它、发起对话，或切换成另一位伙伴。</span></div></div>
+      <div class="tour-item"><span class="ti-ic">🏢</span><div><b>公司详情与传送门</b><span>顶栏镇标签悬停看公司业务、地址、官网；地图里的传送门连接其他组织，跨镇不再是黑盒。</span></div></div>
+      <div class="tour-item"><span class="ti-ic">📱</span><div><b>现实连接面板</b><span>手动接通飞书、复制 Tailscale/局域网访问地址、模拟一通电话生成纪要，体验现实入口。</span></div></div>
+    </div>
+
+    <div class="bld-block">
+      <div class="bld-head">
+        <h3>🏘️ 镇里现在有这些建筑</h3>
+        <p>都在「星际之外」总部小镇。展开任意一栋，看它负责什么、进去能做什么；截图取自游戏内，点图可放大。</p>
+      </div>
+
+      <details class="bld">
+        <summary><span class="bld-ic">📚</span><span class="bld-name">图书馆</span><span class="bld-sub">知识库 · Knowledge</span><span class="bld-tag">查资料 / 补课</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-library.jpg" alt="图书馆：知识库检索与补课升级" loading="lazy">
+          <ul>
+            <li><b>知识库检索</b>：agent 想不明白时会走进图书馆翻资料，每次检索花 <code>3 TKN</code>，记进个人记忆。</li>
+            <li><b>补课升级</b>：技能不够、又暂时没活的 agent 会来这里补课，对应技能 +1 级，再去悬赏榜接更难的活。</li>
+            <li><b>看什么</b>：点建筑能打开知识库书目，里面是 TCS 的 docs 与 skills 条目，点条目可直接读全文。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">🗼</span><span class="bld-name">编排塔</span><span class="bld-sub">组织 · Orchestration</span><span class="bld-tag">调度中枢</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-tower.jpg" alt="编排塔：组织与调度中枢" loading="lazy">
+          <ul>
+            <li><b>组织调度</b>：审批类订单、跟踪友商联合产能、多 Agent 交叉评审都在这栋楼里推进。</li>
+            <li><b>辩论工位</b>：高难度悬赏「多 Agent 辩论」（Lv3）认领后，会由经理型 agent 带到编排塔开工。</li>
+            <li><b>看什么</b>：点建筑看这栋楼里的在途订单、负责人和当前进度。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">🏭</span><span class="bld-name">工厂</span><span class="bld-sub">执行 · Factory</span><span class="bld-tag">订单生产</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-factory.jpg" alt="工厂：订单生产与流水线" loading="lazy">
+          <ul>
+            <li><b>订单生产</b>：大部分普通订单和「数据清洗流水线」类悬赏都在工厂执行，工程师 Agent 走最短路径到工位。</li>
+            <li><b>五工位流水线</b>：点建筑会打开 DAG 视图——需求进入 → 派发 → 生产中 → 审核 → 结算，每个节点上站着正在干活的 agent。</li>
+            <li><b>看板切换</b>：流水线视图可切回看板，按时间看每单的节奏。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">🛠️</span><span class="bld-name">技能工坊</span><span class="bld-sub">Skill Forge</span><span class="bld-tag">技能租用</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-workshop.jpg" alt="技能工坊：技能租用" loading="lazy">
+          <ul>
+            <li><b>租工具</b>：Agent 开工前会来工坊租用对应技能，按技能不同花 <code>4–7 TKN</code>，钱从自己的 TKN 余额里出。</li>
+            <li><b>技能清单</b>：数据清洗、合同比对、报销审批、纪要转写、飞书机器人、多 Agent 辩论，六种技能都能在这里看到。</li>
+            <li><b>看什么</b>：点建筑打开流水线，看这栋楼里正在执行的订单，以及每个工位上站着哪个 agent。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">📡</span><span class="bld-name">通讯塔</span><span class="bld-sub">飞书网关 · Feishu</span><span class="bld-tag">现实入口</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-comms.jpg" alt="通讯塔：飞书网关与会议纪要" loading="lazy">
+          <ul>
+            <li><b>对外播报</b>：comm 型 agent 会把世界内的进展广播出去；飞书机器人手动接通后才会真的推到群里，默认关闭。</li>
+            <li><b>会议纪要</b>：模拟电话生成的纪要会在这里汇总，可一键复制到 Claude Code / DeepSeek 继续长任务。</li>
+            <li><b>看什么</b>：点建筑看监控室里的通话与播报记录。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">🏦</span><span class="bld-name">中央银行</span><span class="bld-sub">Token Bank</span><span class="bld-tag">TKN 金库</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-bank.jpg" alt="中央银行：TKN 金库与流水" loading="lazy">
+          <ul>
+            <li><b>发薪与结算</b>：金库给完成订单的 agent 发 TKN，悬赏结算、「报销审批 Agent」类订单都围着这栋楼转。</li>
+            <li><b>查余额</b>：agent 会走进银行看一眼账上还有多少 TKN，再决定这周要不要多接几单。</li>
+            <li><b>看什么</b>：点建筑看金库余额与最近流水，每一笔都标明来源和去向。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">📜</span><span class="bld-name">任务悬赏榜</span><span class="bld-sub">Bounty Board · 广播悬赏</span><span class="bld-tag">接悬赏</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-bounty.jpg" alt="任务悬赏榜：广播悬赏与技能认领" loading="lazy">
+          <ul>
+            <li><b>广播发布</b>：系统每隔 55–85 游戏分钟自动挂一张悬赏上墙，也可以手动发布，最多同时挂 8 张。</li>
+            <li><b>按技能认领</b>：agent 按自己的技能等级接单；技能不够的闲置 agent 先去图书馆补课，升级后再回来。</li>
+            <li><b>详情与调度</b>：点任务卡片看任务详情，认领后可一键跳到执行建筑，看这条悬赏在流水线里的实际进度。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="bld">
+        <summary><span class="bld-ic">🌀</span><span class="bld-name">传送门</span><span class="bld-sub">→ AllyCorp 友商镇 / 星际城镇</span><span class="bld-tag">跨镇出差</span><span class="bld-chev"></span></summary>
+        <div class="bld-body">
+          <img class="p-shot" src="assets/shots/building-portal_star.jpg" alt="传送门：通往友商镇与星际城镇" loading="lazy">
+          <ul>
+            <li><b>跨镇出差</b>：agent 领到跨组织任务会走进传送门出发，沿真实路网多跳绘制路线，路网上的小点就是它。</li>
+            <li><b>两个去向</b>：总部小镇的传送门通往 AllyCorp 友商镇和星际城镇（星际跃动集团），到站后会去当地对应建筑办公。</li>
+            <li><b>看什么</b>：点传送门会告诉你它通向哪个镇，旁边有按钮可以直接切过去看一眼。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="ab-sec">
+    <div class="sec-head">
+      <span class="no">07</span>
+      <h2>边界与下一步</h2>
+      <p>这是一个可运行的演示，也是一块可以继续拼大的世界底板。</p>
+    </div>
+    <div class="boundary">
+      <div class="ab-card">
+        <h3>🛡️ 现在的边界</h3>
+        <ul>
+          <li>TKN 是积分，不涉及真实资金或支付。</li>
+          <li>TCS 数据库只读：不写库、不创建真实任务。</li>
+          <li>飞书默认关闭，需要手动填入 webhook 才推送。</li>
+          <li>音视频与手环数据为界面模拟，文字指令真实驱动世界。</li>
+          <li>agent 对话/反思是轻量规则实现，可替换为真实 LLM。</li>
+        </ul>
+      </div>
+      <div class="ab-card good">
+        <h3>🧭 下一步可以拼什么</h3>
+        <ul>
+          <li>不同 Tailscale 机器各跑一块地图，互相访问拼成更大的开放世界。</li>
+          <li>世界事件 → TCS 草稿建议流，仍由真人审批后执行。</li>
+          <li>接入 MCP 工具，让 agent 真正执行任务节点而不只是演示。</li>
+          <li>更丰富的组织关系：合作、竞争、跨公司结算与信用。</li>
+          <li>用真实 LLM persona 替换规则对话，保留可观察的空间结构。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-cta">
+    <div>
+      <h2>进去走一圈，比读十页更清楚。</h2>
+      <p>打开世界后，点开左上角的路网、走进任意一家工厂，或找一位 agent 拨一通。所有变化都会实时发生在这张地图上。</p>
+    </div>
+    <div class="ab-actions">
+      <a class="ab-btn primary" href="./">🏘️ 进入 AI Universe</a>
+    </div>
+  </section>
+
+  <footer class="ab-foot">
+    <b>AI Universe</b> · TCS 多人 agent × 斯坦福小镇式开放世界 · 本页为产品概念与演示说明。
+    像素素材来自 generative_agents 及其所含第三方素材，仅用于本演示/研究场景。<br>
+    顶栏「ℹ️ 介绍」随时可以回到这里。
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  const box = document.createElement('div');
+  box.className = 'shot-lightbox';
+  box.hidden = true;
+  const img = document.createElement('img');
+  box.append(img);
+  document.body.append(box);
+  const close = () => { box.hidden = true; img.removeAttribute('src'); };
+  document.querySelectorAll('.p-shot').forEach((el) => {
+    el.addEventListener('click', () => {
+      img.src = el.currentSrc || el.src;
+      img.alt = el.alt;
+      box.hidden = false;
+    });
+  });
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !box.hidden) close();
+  });
+})();
+</script>
+
+</body>
+</html>

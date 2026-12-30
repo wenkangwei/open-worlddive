@@ -1,0 +1,6 @@
+[Unit]
+Description=workbench agent data backup + retention prune
+
+[Service]
+Type=oneshot
+ExecStart=~/workspace/open-worlddive/scripts/agent-data-maint.sh

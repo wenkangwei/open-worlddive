@@ -1,0 +1,6 @@
+[Unit]
+Description=workbench trend-research daily tick (collect + prefilter)
+
+[Service]
+Type=oneshot
+ExecStart=~/workspace/open-worlddive/scripts/trend-daily-tick.sh

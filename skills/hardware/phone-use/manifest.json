@@ -1,0 +1,37 @@
+{
+  "name": "phone-use",
+  "version": "0.4.0",
+  "requires": {
+    "tools": [
+      "python3",
+      "adb"
+    ],
+    "mcp": [],
+    "devices": [
+      "android-phone"
+    ],
+    "env": [
+      "ADB_BIN?",
+      "ANDROID_SERIAL?",
+      "POCKETMCP_URL?",
+      "POCKETMCP_KEY?",
+      "NIJI_BRIDGE_URL?",
+      "NOTIFY_QUEUE_DB?",
+      "WB_PHONE_KB_DIR?",
+      "WB_PHONE_APPROVAL_FILE?"
+    ]
+  },
+  "check": {
+    "cmd": "python3 scripts/check.py",
+    "timeout": 30
+  },
+  "provides": [
+    "device",
+    "ui",
+    "pocketmcp-client",
+    "notify-queue",
+    "subskills-index",
+    "phone-kb-rsi"
+  ],
+  "domains": []
+}

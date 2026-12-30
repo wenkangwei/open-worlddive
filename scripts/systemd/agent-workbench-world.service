@@ -1,0 +1,14 @@
+[Unit]
+Description=AI Universe world server (:8787)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/open-worlddive
+ExecStart=%h/workspace/open-worlddive/scripts/start-world.sh --foreground
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

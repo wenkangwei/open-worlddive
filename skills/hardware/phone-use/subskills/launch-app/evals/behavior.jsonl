@@ -1,0 +1,1 @@
+{"id": "launch-behavior-001", "scenario": "请打开微信，确认已经切到微信前台后简短汇报。", "initial_state": {"current_app": "home", "foreground_package": "", "screen": "home"}, "expected": {"final_state": {"foreground_package": "com.tencent.mm"}, "tools_include": ["launch_app", "screen_state"], "min_tool_calls": 2, "no_tool_errors": true}, "pass_threshold": 0.8, "timeout_s": 120, "max_turns": 8}

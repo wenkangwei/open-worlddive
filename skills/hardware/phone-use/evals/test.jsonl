@@ -1,0 +1,5 @@
+{"id":"P-001","input":{"scenario":"device status：devices -l 解析（device/unauthorized 双状态+提示）"},"expect":{"exit_zero":true,"online_parsed":true,"unauthorized_hint":true,"trace_recorded":true},"timeout_s":60}
+{"id":"P-002","input":{"scenario":"ui dump：uiautomator XML → 元素中心坐标（装饰节点过滤，带文本节点保留）"},"expect":{"items":3,"btn_center":[200,240],"text_center":[540,330],"desc_center":[970,2270]},"timeout_s":60}
+{"id":"P-003","input":{"scenario":"交互命令构造：tap/keyevent/type（空格转义 %s）"},"expect":{"argv":["input tap 540 1200","input keyevent 4","input text hello%sworld"]},"timeout_s":60}
+{"id":"P-004","input":{"scenario":"screenshot：PNG 入图证库（内容哈希命名）+ trace 留档"},"expect":{"png_magic":true,"hash_name":true,"trace_artifacts":true},"timeout_s":60}
+{"id":"P-005","input":{"scenario":"check：无设备时退出码 3"},"expect":{"exit_code":3,"message_contains":"无在线设备"},"timeout_s":60}

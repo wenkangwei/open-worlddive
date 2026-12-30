@@ -1,0 +1,26 @@
+{
+  "name": "business-lines",
+  "version": "0.1.0",
+  "kind": "native",
+  "domain": "platform",
+  "requires": {
+    "tools": [
+      "python3"
+    ],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": [
+    "business-line-registry",
+    "business-line-validation",
+    "line-expert-brief",
+    "approval-gate-declaration",
+    "self-repair-summary"
+  ],
+  "domains": []
+}

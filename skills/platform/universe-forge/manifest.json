@@ -1,0 +1,16 @@
+{
+  "name": "universe-forge",
+  "version": "0.1.0",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": ["universe-schema", "org-forge", "character-forge", "world-validation", "asset-layouts"],
+  "domains": []
+}

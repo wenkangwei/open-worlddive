@@ -1,0 +1,68 @@
+avatar-bind self-check evidence · 2026-12-27
+============================================
+
+[1] persona-engine self_check
+{
+  "passed": true,
+  "packs": [
+    "aoi",
+    "mio",
+    "niji",
+    "rei",
+    "yuzu"
+  ],
+  "router": {
+    "cases": 40,
+    "passed": 40
+  },
+  "cast": {
+    "ok": true,
+    "checks": 54,
+    "errors": []
+  }
+}
+
+[2] verify_cast_player.py (headless Chromium, 5 models)
+niji: OK ready=True errors=[] cov={'default': 0.556, 'happy': 0.553, 'sleepy': 0.548, 'pout': 0.549, 'gloomy': 0.56} diff={'happy': 0.114, 'sleepy': 0.139, 'pout': 0.125, 'gloomy': 0.165}
+yuzu: OK ready=True errors=[] cov={'default': 0.494, 'happy': 0.489, 'sleepy': 0.488, 'pout': 0.496, 'gloomy': 0.495} diff={'happy': 0.072, 'sleepy': 0.083, 'pout': 0.075, 'gloomy': 0.124}
+aoi: OK ready=True errors=[] cov={'default': 0.487, 'happy': 0.486, 'sleepy': 0.484, 'pout': 0.488, 'gloomy': 0.483} diff={'happy': 0.065, 'sleepy': 0.077, 'pout': 0.079, 'gloomy': 0.109}
+mio: OK ready=True errors=[] cov={'default': 0.47, 'happy': 0.466, 'sleepy': 0.465, 'pout': 0.47, 'gloomy': 0.471} diff={'happy': 0.055, 'sleepy': 0.066, 'pout': 0.055, 'gloomy': 0.125}
+rei: OK ready=True errors=[] cov={'default': 0.448, 'happy': 0.445, 'sleepy': 0.443, 'pout': 0.447, 'gloomy': 0.447} diff={'happy': 0.035, 'sleepy': 0.049, 'pout': 0.05, 'gloomy': 0.081}
+
+[3] bridge_selftest
+PASS heartbeat+idle_timeout (1058ms)
+PASS lock_wait_heartbeat+timeout (1025ms)
+PASS busy streams+stalled+cancel (805ms)
+PASS persistent backend idle timeout (555ms)
+PASS topic rotation keeps recent+unanswered (2ms)
+PASS persistent rotation failure records turn (204ms)
+PASS persistent turn crash surfaces error (21ms)
+PASS claude -p backend idle timeout (304ms)
+PASS character persona switch (87ms)
+PASS watchdog check script (769ms)
+PASS disconnect resume+dedupe (2231ms)
+ALL PASS
+
+[4] APK build (./gradlew assembleDebug --offline)
+apk bytes: 83774604
+1455956 assets/characters/models/aoi.p2lrt
+1388644 assets/characters/models/mio.p2lrt
+14179828 assets/characters/models/niji.p2lrt
+1141412 assets/characters/models/rei.p2lrt
+1470052 assets/characters/models/yuzu.p2lrt
+46749 assets/characters/p2l.js
+889056 assets/characters/p2l_runtime.wasm
+7472 assets/characters/player.html
+
+[5] model exports (PSD2Live web report losses)
+yuzu: {"target":"web","compiler":"3.15.0","files":["index.html","p2l.js","p2l_runtime.wasm","yuzu.p2lrt"],"losses":[]}
+aoi: {"target":"web","compiler":"3.15.0","files":["index.html","p2l.js","p2l_runtime.wasm","aoi.p2lrt"],"losses":[]}
+mio: {"target":"web","compiler":"3.15.0","files":["index.html","p2l.js","p2l_runtime.wasm","mio.p2lrt"],"losses":[]}
+rei: {"target":"web","compiler":"3.15.0","files":["index.html","p2l.js","p2l_runtime.wasm","rei.p2lrt"],"losses":[]}
+
+[6] license verification sources (fetched 2026-12-27)
+- github.com/shuangbai0702/gemini-live2d: MODEL-USE.md (free commercial use; no LICENSE file; API license=null)
+- github.com/Developerprit/public_live2d: HTTP 404 (repo + API + user repos empty)
+- enraise.net/news/enrai_character_model_2510: credit required; 生成AIへの利用・学習 prohibited; corporate commercial separate license
+- booth.pm/ja/items/9304955: CC0 1.0, 23-layer PSD + PNG, 1024x1024
+- live2d.com/en/learn/sample/model-terms/: official samples cannot be redistributed

@@ -1,0 +1,16 @@
+{
+  "name": "project-lifecycle",
+  "version": "0.1.0",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": ["portfolio-registry", "stage-gates", "milestones", "risks", "health", "weekly-report"],
+  "domains": []
+}

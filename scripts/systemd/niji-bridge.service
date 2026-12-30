@@ -1,0 +1,19 @@
+[Unit]
+Description=Niji Phone bridge (:8791, Claude Code backend)
+# tailscaled 在 WSL 内部跑，手机经 tailnet 直达本服务
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/open-worlddive
+# bridge spawn `claude`（nvm 安装的 node），PATH 必须带 node bin
+Environment=PATH=~/.nvm/versions/node/v24.14.1/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+UnsetEnvironment=http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+ExecStart=%h/workspace/open-worlddive/apps/companion/backend/bridge.py --host 0.0.0.0 --port 8791
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

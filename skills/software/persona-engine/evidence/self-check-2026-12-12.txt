@@ -1,0 +1,1 @@
+{"passed": true, "scenes": {"work": {"passed": true, "chars": 2155}, "news": {"passed": true, "chars": 2148}, "chat": {"passed": true, "chars": 2145}, "comfort": {"passed": true, "chars": 2141}}, "router": {"cases": 8, "passed": 8, "failures": []}}

@@ -1,0 +1,5 @@
+# 技能目录内的本地运行数据（拷走技能时不应带这些）
+evidence/figs/
+.phone_state.json
+.agent/
+__pycache__/

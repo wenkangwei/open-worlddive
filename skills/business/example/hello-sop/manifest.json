@@ -1,0 +1,20 @@
+{
+  "name": "hello-sop",
+  "version": "0.1.0",
+  "kind": "sop",
+  "domain": "business/example",
+  "requires": {
+    "tools": [
+      "python3"
+    ],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/run.py --topic demo",
+    "timeout": 10
+  },
+  "provides": [],
+  "domains": []
+}

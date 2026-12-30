@@ -1,0 +1,24 @@
+{
+  "name": "live2d-agent",
+  "version": "0.1.0",
+  "kind": "native",
+  "domain": "software",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": ["click"]
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 90
+  },
+  "provides": [
+    "live2d-model-inspect",
+    "live2d-model-validate",
+    "live2d-model-pack",
+    "live2d-agent-demo",
+    "pseudo-live2d-character-pack"
+  ],
+  "domains": []
+}

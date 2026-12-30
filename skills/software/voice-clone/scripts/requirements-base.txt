@@ -1,0 +1,11 @@
+# Base GPU stack for CosyVoice2 vLLM path (Python 3.13.9, CUDA 12.8, WSL2)
+# Verified 2026-12-18 on RTX 5070 Laptop 8GB.
+# Install into a fresh env first (or reuse an existing env that already has these, e.g. llm_study).
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.0+cu128
+torchaudio==2.9.0+cu128
+vllm==0.11.2
+transformers==4.57.1
+numpy==2.5.5
+onnxruntime==1.27.0
+diffusers==0.35.2

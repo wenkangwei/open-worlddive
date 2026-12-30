@@ -1,0 +1,24 @@
+{
+  "name": "media-voice",
+  "version": "1.0.0",
+  "requires": {
+    "tools": [
+      "python3",
+      "ffmpeg"
+    ],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/media_voice.py self-check",
+    "timeout": 120
+  },
+  "provides": [
+    "media-audio-extract",
+    "local-transcribe",
+    "voice-clone-ref",
+    "stt-engine-library"
+  ],
+  "domains": []
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Agent Workbench gateway (:8790)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/open-worlddive
+ExecStart=%h/workspace/open-worlddive/scripts/start-gateway.sh --foreground
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

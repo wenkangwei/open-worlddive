@@ -1,0 +1,42 @@
+{
+  "id": "mio",
+  "name": "澪",
+  "name_en": "Mio",
+  "archetype": "御姐系",
+  "archetype_ja": "お姉さん系",
+  "tagline": "端着红茶的从容姐姐，毒舌但可靠",
+  "persona_pack": "packs/mio",
+  "default_axes": {
+    "structure": 6,
+    "empathy": 7,
+    "formality": 4
+  },
+  "palette": {
+    "hair": "#2b2530",
+    "accent": "#8e2f45",
+    "outfit": "#7a2438",
+    "eyes": "#6f4a8e"
+  },
+  "voice_style": "中低音、从容慢拍",
+  "tags": [
+    "御姐",
+    "从容",
+    "毒舌但可靠",
+    "红茶"
+  ],
+  "avatar": {
+    "runtime": "p2lrt",
+    "model": "apps/companion/pocketmcp/app/src/main/assets/characters/models/mio.p2lrt",
+    "cubism_dir": "knowledge/persona/assets/character/live2d/mio",
+    "fallback_dir": "apps/companion/pocketmcp/app/src/main/res/drawable-nodpi",
+    "source_repo": "in-house: knowledge/persona/assets/character/live2d/scripts/make_cast_art.py",
+    "source_license": "project-original (code-generated art; no third-party material)",
+    "attribution": "",
+    "status": "bundled_p2lrt_original"
+  },
+  "voice": {
+    "clone_name": "",
+    "status": "pending"
+  },
+  "status": "avatar_ready"
+}

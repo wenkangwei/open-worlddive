@@ -1,0 +1,49 @@
+{
+  "name": "voice-clone",
+  "version": "1.1.0",
+  "kind": "native",
+  "domain": "software",
+  "requires": {
+    "tools": [
+      "python3",
+      "ffmpeg",
+      "ffprobe",
+      "numpy"
+    ],
+    "optional_tools": [
+      "demucs (BGM/vocal separation, auto-detected)",
+      "sherpa-onnx >=2.0.3 (GTCRN denoise + SenseVoice STT)"
+    ],
+    "mcp": [],
+    "devices": [
+      "gpu"
+    ],
+    "env": [
+      "VLLM_ENABLE_V1_MULTIPROCESSING=0",
+      "VOICE_CLONE_SHERPA_PYTHON (optional)",
+      "VOICE_CLONE_DEMUCS_BIN (optional)"
+    ],
+    "models": [
+      "CosyVoice2-0.5B (vLLM)",
+      "SenseVoice-small (sherpa-onnx int8, optional)",
+      "GTCRN speech enhancement (sherpa-onnx, optional)"
+    ],
+    "python": ">=3.13 for vLLM path (legacy fallback: 3.10)",
+    "docs": "references/requirements.md"
+  },
+  "check": {
+    "cmd": "python3 scripts/voice_clone.py self-check",
+    "timeout": 30
+  },
+  "provides": [
+    "voice-clone-clean",
+    "voice-clone-ref-extract",
+    "voice-clone-service-start",
+    "voice-clone-preview",
+    "voice-clone-list",
+    "voice-clone-use",
+    "voice-clone-rename",
+    "voice-clone-delete"
+  ],
+  "domains": []
+}

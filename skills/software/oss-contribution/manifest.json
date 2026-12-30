@@ -1,0 +1,24 @@
+{
+  "name": "oss-contribution",
+  "version": "0.2.0",
+  "kind": "native",
+  "domain": "software",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": []
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": [
+    "oss-repo-selection",
+    "bug-reproduction",
+    "contribution-proposal-gate",
+    "community-task-gate",
+    "pr-body-render"
+  ],
+  "domains": []
+}

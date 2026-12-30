@@ -1,0 +1,10 @@
+[Unit]
+Description=workbench self-evolve loop tick hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=wb-loop-tick.service
+
+[Install]
+WantedBy=timers.target

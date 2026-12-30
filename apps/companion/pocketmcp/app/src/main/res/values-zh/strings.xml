@@ -1,0 +1,69 @@
+<resources>
+    <string name="setup_guide_row_title">配置向导</string>
+    <string name="setup_guide_row_subtitle">逐项完成权限配置</string>
+
+    <string name="setup_choice_title">设置 PocketMCP</string>
+    <string name="setup_choice_body">选择如何授予 PocketMCP 需要的权限。之后可随时从「设置」重新打开本向导。</string>
+    <string name="setup_choice_adb">使用电脑 ADB 一键配置（一次性）</string>
+    <string name="setup_choice_manual">在手机上手动配置</string>
+    <string name="setup_choice_later">稍后</string>
+
+    <string name="setup_adb_title">ADB 一键配置</string>
+    <string name="setup_adb_body">用数据线或无线调试连好手机。在电脑上进入 phone-control skill 目录，运行下面的命令：\n\n脚本会安装 APK，并自动授予悬浮窗、无障碍、通知使用权和电池白名单，还会尝试打开荣耀启动管理三开关。\n\n完成后回到这里，继续剩余步骤。</string>
+    <string name="setup_adb_command">bash scripts/provision-phone.sh</string>
+    <string name="setup_adb_continue">我已完成 ADB 配置</string>
+    <string name="setup_adb_back">返回</string>
+
+    <string name="setup_guide_title">配置向导</string>
+    <string name="setup_step_of">第 %1$d / %2$d 步</string>
+    <string name="setup_status_done">已完成</string>
+    <string name="setup_status_pending">待处理</string>
+    <string name="setup_next">下一步</string>
+    <string name="setup_skip">跳过</string>
+    <string name="setup_back">上一步</string>
+    <string name="setup_finish">完成</string>
+    <string name="setup_review">重新查看</string>
+    <string name="setup_manual_confirm">我已完成这一步</string>
+    <string name="setup_close">关闭</string>
+    <string name="setup_summary_title">配置完成</string>
+    <string name="setup_summary_body">PocketMCP 已获得所需权限。之后可随时从「设置 → 配置向导」重新打开。</string>
+    <string name="setup_summary_pending">还有步骤未完成，之后可在「设置 → 配置向导」继续。</string>
+
+    <string name="setup_step_overlay_title">悬浮窗权限</string>
+    <string name="setup_step_overlay_desc">用于显示悬浮气泡和对话面板，让气泡浮在其他应用上方。</string>
+    <string name="setup_step_overlay_action">去开启</string>
+
+    <string name="setup_step_accessibility_title">无障碍服务</string>
+    <string name="setup_step_accessibility_desc">点击、读屏、滑动和搜索都依赖它。在「已下载的服务」里找到 PocketMCP 并打开。</string>
+    <string name="setup_step_accessibility_action">去开启</string>
+    <string name="setup_step_accessibility_action_fast">一键开启</string>
+
+    <string name="setup_step_notification_title">通知使用权</string>
+    <string name="setup_step_notification_desc">让 PocketMCP 读取和管理通知。在通知使用权页面允许 PocketMCP。</string>
+    <string name="setup_step_notification_action">去开启</string>
+
+    <string name="setup_step_mic_title">麦克风</string>
+    <string name="setup_step_mic_desc">用于按住说话和静音保活会话，不保存音频。</string>
+    <string name="setup_step_mic_action">允许麦克风</string>
+
+    <string name="setup_step_notification_perm_title">通知权限</string>
+    <string name="setup_step_notification_perm_desc">MCP 服务运行时显示前台服务通知。</string>
+    <string name="setup_step_notification_perm_action">允许通知</string>
+
+    <string name="setup_step_honor_title">荣耀应用启动管理</string>
+    <string name="setup_step_honor_desc">先关闭「自动管理」，再打开「允许自启动」「允许关联启动」「允许后台活动」，最后点「确定」。这些开关受荣耀签名权限保护，App 无法代开。</string>
+    <string name="setup_step_honor_action">打开启动管理</string>
+    <string name="setup_step_honor_skip">本设备不需要</string>
+
+    <string name="setup_step_keepalive_title">后台保活</string>
+    <string name="setup_step_keepalive_desc">熄屏后保持 MCP 服务在线。会运行静音麦克风会话，不保存音频。</string>
+    <string name="setup_step_keepalive_action">开启保活</string>
+
+    <string name="setup_step_bubble_title">悬浮气泡</string>
+    <string name="setup_step_bubble_desc">在屏幕上显示聊天气泡，需要悬浮窗权限。</string>
+    <string name="setup_step_bubble_action">开启气泡</string>
+
+    <string name="setup_step_server_title">启动 MCP 服务</string>
+    <string name="setup_step_server_desc">在 8080 端口启动本地服务。手机和电脑需连同一个 Wi-Fi。</string>
+    <string name="setup_step_server_action">启动服务</string>
+</resources>

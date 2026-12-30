@@ -1,0 +1,10 @@
+[Unit]
+Description=workbench agent data maintenance daily at 03:30
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+Unit=agent-data-maint.service
+
+[Install]
+WantedBy=timers.target

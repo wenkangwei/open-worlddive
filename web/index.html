@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Universe · 连接现实世界的 agent 小镇</title>
+<link rel="stylesheet" href="style.css?v=20261226-3">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">🏘️</span>
+    <div>
+      <h1>AI UNIVERSE</h1>
+      <p>TCS 多人 agent × 斯坦福小镇 · 连接现实世界</p>
+    </div>
+  </div>
+
+  <button id="paneToggle" class="pane-toggle" title="折叠 / 展开左侧栏">☰<span> 侧栏</span></button>
+  <button id="bizTab" class="biz-tab-btn" title="业务线 · 公司/工作流/步骤与进度">💼 业务线</button>
+
+  <nav id="districtTabs"></nav>
+
+  <div class="clockbox" title="世界时间：1 游戏分钟 = 1 实时秒（1× 速度）">
+    <div id="worldClock">09:00</div>
+    <div id="dayPhase">上午</div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPause" title="暂停/继续">⏸</button>
+    <button class="spd" data-speed="0.5">0.5×</button>
+    <button class="spd active" data-speed="1">1×</button>
+    <button class="spd" data-speed="2">2×</button>
+    <button class="spd" data-speed="4">4×</button>
+  </div>
+
+  <a class="badge about-badge top-about" href="about.html" target="_blank" rel="noopener" title="产品介绍：背景、虚实映射与互动关系">ℹ️ 介绍</a>
+
+  <div class="badges">
+    <span id="badgeTcs" class="badge" title="TCS 只读接入状态">🛰️ TCS</span>
+    <span id="badgeWb" class="badge wb-badge clickable" title="Workbench gateway · 点击打开 研究所/档案馆/悬赏卡/设备厂">🧪 Workbench</span>
+    <span id="badgeFeishu" class="badge" title="飞书群机器人推送">💬 飞书</span>
+    <span id="badgeToken" class="badge gold" title="世界金库余额（演示 token）">🪙 --</span>
+  </div>
+</header>
+<div id="drawerScrim" class="drawer-scrim"></div>
+
+<main id="layout">
+  <aside id="leftPane">
+    <section class="panel drawer-nav" id="drawerNav" hidden>
+      <header>🏙️ 城镇导航</header>
+      <div id="drawerNavTabs"></div>
+      <div class="drawer-nav-meta" id="drawerNavMeta"></div>
+    </section>
+
+    <section class="panel my-agent" id="myAgentPanel">
+      <header>🧑‍🚀 我的 AGENT
+        <button class="mini" id="myAgentAccess" title="把我的 agent 接入外部 harness">🔌 接入</button>
+        <button class="mini" id="myAgentSwitch" title="切换我的 agent">切换</button></header>
+      <div class="pad my-agent-body" id="myAgentBody"></div>
+    </section>
+
+    <section class="panel grow">
+      <header>👥 居民 <span id="agentCount" class="dim"></span></header>
+      <div id="agentList" class="scroll"></div>
+    </section>
+
+    <section class="panel">
+      <header>🌐 世界网络 <button class="mini" id="btnNetRefresh" title="刷新">↻</button></header>
+      <div id="netInfo" class="pad"></div>
+    </section>
+
+    <section class="panel">
+      <header>📱 现实连接</header>
+      <div class="pad reality">
+        <div class="row between">
+          <span><span class="dot" id="feishuDot"></span> 飞书通道 <span id="feishuStatus" class="dim">未接通</span></span>
+        </div>
+        <input id="feishuUrl" placeholder="飞书群机器人 webhook（可选）">
+        <div class="row">
+          <button id="btnFeishuOn" class="primary">接通飞书</button>
+          <button id="btnFeishuOff" class="ghost">断开</button>
+        </div>
+        <p class="hint">默认关闭。接通后，订单结算 / TCS 交付 / 播报会推送到该群。</p>
+
+        <div class="divider"></div>
+        <div class="small-label">手环 / 手机访问地址</div>
+        <div id="urls" class="urls"></div>
+
+        <div class="divider"></div>
+        <div class="row between">
+          <span class="small-label">📞 通话纪要</span>
+          <button id="btnCall" class="mini">模拟通话</button>
+        </div>
+        <div id="recList" class="scroll small-list"></div>
+      </div>
+    </section>
+  </aside>
+
+  <section id="stage">
+    <canvas id="world"></canvas>
+    <div id="loading">世界加载中…</div>
+
+    <div id="stageHint" class="overlay-hint">
+      <div class="hint-line">🖱️ 拖拽平移 · 滚轮缩放 · 点击居民/建筑</div>
+      <div class="hint-line dim">知识库=图书馆 · 编排=工厂/编排塔 · 技能=工坊 · 悬赏=任务榜 · 货币=TKN · 传送门=其他组织</div>
+    </div>
+
+    <div id="zoomCtl">
+      <button id="btnZoomIn">＋</button>
+      <button id="btnZoomOut">－</button>
+      <button id="btnFit" title="回到全镇">⟳</button>
+    </div>
+
+    <div id="netmap" class="netmap">
+      <header>
+        <span>🛣️ 企业合作路网</span>
+        <span class="dim">路上移动的是出差中的 agent</span>
+        <button id="netToggle" class="mini net-toggle" title="折叠 / 展开路网">⌃</button>
+      </header>
+      <div class="net-body">
+        <svg id="netSvg" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="net-hint">点合作小路看在途 agent · 点镇前往</div>
+      </div>
+    </div>
+
+    <div id="inspector" class="hidden">
+      <header>
+        <span id="inspDot" class="agent-dot"></span>
+        <div class="who">
+          <div id="inspName"></div>
+          <div id="inspRole" class="dim"></div>
+        </div>
+        <button id="inspClose">✕</button>
+      </header>
+      <div id="inspBody" class="insp-body"></div>
+      <div class="row insp-actions">
+        <button id="inspFollow">🎯 跟随</button>
+        <button id="inspCall" class="primary">📞 拨一通</button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="rightPane">
+    <section class="panel grow">
+      <header>📋 订单板 <span id="orderCount" class="dim"></span></header>
+      <div id="orderList" class="scroll"></div>
+    </section>
+
+    <section class="panel">
+      <header>🪙 Token 账本</header>
+      <div id="ledgerHead" class="pad ledger-head"></div>
+      <div id="ledgerList" class="scroll"></div>
+    </section>
+
+    <section class="panel">
+      <header>🛰️ 真实 TCS <span id="tcsMode" class="dim"></span></header>
+      <div id="tcsList" class="scroll" style="max-height:148px"></div>
+    </section>
+
+    <section class="panel grow">
+      <header>📡 世界动态</header>
+      <div class="pad broadcast">
+        <input id="broadcastText" placeholder="以通讯官身份向世界播报…" maxlength="120">
+        <button id="btnBroadcast">播报</button>
+      </div>
+      <div id="eventList" class="scroll"></div>
+    </section>
+  </aside>
+</main>
+
+<footer id="statusbar">
+  <span><span class="dot" id="connDot"></span> <span id="connText">连接中</span></span>
+  <span id="statsBar" class="dim"></span>
+  <span class="spacer"></span>
+  <span class="dim">演示数据：token 为积分，不涉及真实资金</span>
+</footer>
+
+<div id="modal" class="hidden">
+  <div class="modal-card">
+    <header>
+      <h2 id="modalTitle"></h2>
+      <button id="modalClose">✕</button>
+    </header>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="meet" class="hidden">
+  <div class="meet-card">
+    <header class="meet-head">
+      <div class="meet-logo">📹</div>
+      <div class="meet-title">
+        <div><span id="meetName">会议</span> <span class="chip" id="meetOrg"></span></div>
+        <div class="dim" id="meetSub">飞书会议 · 演示环境</div>
+      </div>
+      <div class="meet-timer" id="meetTimer">00:00</div>
+      <button id="meetClose">✕</button>
+    </header>
+    <div class="meet-main">
+      <section class="meet-video">
+        <div class="meet-stage">
+          <div class="meet-avatar">
+            <canvas id="meetCanvas" width="240" height="240"></canvas>
+            <div class="meet-avatar-name" id="meetAvatarName"></div>
+          </div>
+          <div class="meet-pip" id="meetPip">
+            <video id="meetCam" autoplay muted playsinline hidden></video>
+            <span id="meetPipLabel">🪞 你</span>
+          </div>
+          <div class="meet-wave" id="meetWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="meet-status" id="meetStatus">已接通</div>
+          <div class="meet-demo" id="meetDemo">语音：本地 STT/TTS · 摄像头仅本机预览 · 对话由世界规则引擎处理</div>
+        </div>
+        <div class="meet-faces" id="meetFaces" hidden></div>
+        <div class="meet-controls">
+          <button data-mt="mic" title="麦克风：点击开始/结束录音，语音输入">🎤<span>麦克风</span></button>
+          <button data-mt="voice" class="on" title="语音播报（本地 TTS）">🔊<span>语音</span></button>
+          <button data-mt="cam" title="摄像头（仅本机预览，不上传）">📷<span>摄像头</span></button>
+          <button data-mt="text" class="on" title="文字对话">⌨️<span>文字</span></button>
+          <button class="danger" id="meetHangup">📴<span>挂断</span></button>
+        </div>
+        <div class="meet-tools">
+          <span class="dim">带着这条会话去更长的任务：</span>
+          <button id="meetClaude" class="ext" title="复制会话摘要并打开 Claude Code">🤖 Claude Code ↗</button>
+          <button id="meetDeepseek" class="ext" title="复制会话摘要并打开 DeepSeek">🐋 DeepSeek ↗</button>
+        </div>
+      </section>
+      <aside class="meet-chat">
+        <div class="meet-chat-head">💬 对话与指挥 <span class="dim">直接给 agent 下指令</span></div>
+        <div id="meetLog" class="meet-log"></div>
+        <div id="meetChips" class="meet-chips"></div>
+        <div class="meet-input">
+          <input id="meetText" placeholder="说点什么，或输入：接一单活 / 去工厂看看 / 去星际城镇出差" maxlength="200">
+          <button id="meetSend" class="primary">发送</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div id="pipeline" class="hidden">
+  <div class="pipe-card">
+    <header class="pipe-head">
+      <div class="pipe-logo" id="pipeIcon">🏭</div>
+      <div>
+        <h2 id="pipeTitle">工作流水线</h2>
+        <div class="dim" id="pipeSub"></div>
+      </div>
+      <div class="pipe-view">
+        <button data-pv="dag" class="active" title="像素工厂视图">🏭 工厂</button>
+        <button data-pv="board" title="看板视图">📋 看板</button>
+      </div>
+      <div class="pipe-clock" id="pipeClock"></div>
+      <button id="pipeClose">✕</button>
+    </header>
+    <div class="pipe-body">
+      <div class="pipe-main">
+        <div id="pipeDag" class="pipe-dag"></div>
+        <div id="pipeStations" class="pipe-stations hidden"></div>
+      </div>
+      <aside class="pipe-side">
+        <section>
+          <h3>🛰️ 真实 TCS · 只读</h3>
+          <div id="pipeTcs" class="pipe-tcs"></div>
+        </section>
+        <section>
+          <h3>🧪 Workbench SOP · 只读</h3>
+          <div id="pipeSop" class="pipe-tcs"></div>
+        </section>
+        <section>
+          <h3>📜 流水线动态</h3>
+          <div id="pipeEvents" class="pipe-events"></div>
+        </section>
+        <button id="pipeDemo" class="primary">＋ 派一张演示订单</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div id="monitor" class="hidden">
+  <div class="mon-card">
+    <header class="mon-head">
+      <div class="mon-logo">📡</div>
+      <div class="mon-title">
+        <h2 id="monTitle">通讯塔 · 监控室</h2>
+        <div class="dim">COMMS TOWER · 观察人类的真实世界</div>
+      </div>
+      <div class="mon-live" id="monLive"><span class="dot"></span><span>待机</span></div>
+      <button id="monClose" title="离开监控室">✕</button>
+    </header>
+
+    <div class="mon-room" id="monRoom">
+      <div class="mon-wall">
+        <div class="mon-sign">SURVEILLANCE ROOM · 人类世界观测</div>
+        <div class="mon-lamp l1"></div>
+        <div class="mon-lamp l2"></div>
+      </div>
+      <div class="mon-floor"></div>
+
+      <div class="mon-screens" id="monScreens">
+        <div class="mon-screen side" data-cam="gray">
+          <video autoplay muted playsinline></video>
+          <div class="mon-static"><span>无信号</span></div>
+          <div class="mon-fx"></div>
+          <div class="mon-tag">CAM-02 · 侧机位</div>
+        </div>
+        <div class="mon-screen main" data-cam="main">
+          <video autoplay muted playsinline></video>
+          <div class="mon-static"><span>无信号</span></div>
+          <div class="mon-fx"></div>
+          <div class="mon-tag">CAM-01 · 主机位</div>
+        </div>
+        <div class="mon-screen side" data-cam="night">
+          <video autoplay muted playsinline></video>
+          <div class="mon-static"><span>无信号</span></div>
+          <div class="mon-fx"></div>
+          <div class="mon-tag">CAM-03 · 夜视</div>
+        </div>
+      </div>
+
+      <div class="mon-shots" id="monShots" aria-label="本机抓拍相册"></div>
+
+      <div class="mon-console">
+        <div class="mon-desk">
+          <div class="mon-desk-screen"></div>
+          <div class="mon-desk-lamp"></div>
+          <div class="mon-controls">
+            <button id="monCamBtn" class="mon-btn" title="开关电脑摄像头：画面仅在本机同步到这些屏幕，不上传">
+              <span class="mon-btn-led"></span>📷 接入摄像头
+            </button>
+            <button id="monFeishuBtn" class="mon-btn" title="打开通讯塔的飞书通道">
+              💬 飞书通道
+            </button>
+            <span class="mon-obs-chip" id="monObsChip">👁 观察中</span>
+          </div>
+          <div class="mon-agent-name" id="monAgentName"></div>
+        </div>
+
+        <div class="mon-seat">
+          <div class="mon-bubble" id="monBubble">让我看看人类的真实世界…</div>
+          <div class="mon-sprite" id="monSprite"></div>
+          <div class="mon-chair"></div>
+        </div>
+
+        <div class="mon-log" id="monLog"></div>
+      </div>
+
+      <div class="mon-feishu" id="monFeishu" hidden>
+        <header>
+          <span>💬 飞书通道</span>
+          <span id="monFeishuStatus" class="dim">未接通</span>
+          <button id="monFeishuClose" title="收起">✕</button>
+        </header>
+        <p class="dim">世界事件可以推送到飞书群机器人；通话会自动生成纪要存到 data/recordings/。</p>
+        <input id="monFeishuUrl" placeholder="飞书群机器人 webhook（可选）">
+        <div class="row">
+          <button id="monFeishuOn" class="primary">接通</button>
+          <button id="monFeishuOff" class="ghost">断开</button>
+        </div>
+        <p class="hint">默认关闭。接通后，订单结算 / TCS 交付 / 播报会推送到该群。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="wbPanel" class="hidden">
+  <div class="wb-card">
+    <header class="wb-head">
+      <div class="wb-logo">🧪</div>
+      <div class="wb-title">
+        <h2>Workbench · 研究所 / 档案馆 / 悬赏卡 / 设备厂</h2>
+        <div class="dim">gateway 只读投影 + agent 节点领卡 · 真实运行数据</div>
+      </div>
+      <div class="wb-tabs">
+        <button data-wt="lab" class="active">🔬 研究所</button>
+        <button data-wt="arch">🗄️ 档案馆</button>
+        <button data-wt="cards">🙋 悬赏卡</button>
+        <button data-wt="devices">🏭 设备厂</button>
+      </div>
+      <button id="wbClose">✕</button>
+    </header>
+    <div class="wb-body">
+      <section id="wbLab" class="wb-section">
+        <h3>记分板 · eval_run 曲线（每技能一条，retained gain 只认上行）</h3>
+        <div id="wbCurves" class="wb-curves"></div>
+        <h3>版本史 · skill_version</h3>
+        <div id="wbVersions" class="wb-versions"></div>
+      </section>
+      <section id="wbArch" class="wb-section hidden">
+        <h3>证据条目 · EV（图证为一等公民，反例字段强制）</h3>
+        <div id="wbEvidence" class="wb-evidence"></div>
+      </section>
+      <section id="wbCards" class="wb-section hidden">
+        <h3>停等 / 执行中的 agent 节点（领卡 → 干活 → 交付）</h3>
+        <div id="wbCardsList" class="wb-cards"></div>
+      </section>
+      <section id="wbDevices" class="wb-section hidden">
+        <h3>设备厂 · 硬件 / 设备类技能 manifest.check 状态（只读观察者）</h3>
+        <div id="wbDevicesList" class="wb-devices"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="bizPanel" class="hidden">
+  <div class="biz-card">
+    <header class="biz-head">
+      <div class="biz-logo">🏢</div>
+      <div class="biz-title-wrap">
+        <h2 id="bizTitle">业务线</h2>
+        <div class="dim" id="bizSub">公司 = 业务线 · 工作流 · 步骤与真实进度</div>
+      </div>
+      <button id="bizRefresh" class="mini" title="刷新进度">↻</button>
+      <button id="bizClose" title="关闭">✕</button>
+    </header>
+    <div class="biz-body" id="bizBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="app.js?v=20261230-1"></script>
+</body>
+</html>

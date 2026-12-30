@@ -1,0 +1,16 @@
+{
+  "name": "self-evolve",
+  "version": "0.1.0",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": ["WB_LLM_BASE_URL?", "WB_LLM_API_KEY?", "WB_LLM_MODEL?"]
+  },
+  "check": {
+    "cmd": "python3 scripts/self_check.py",
+    "timeout": 60
+  },
+  "provides": ["collect", "distill", "evaluate", "merge", "scoreboard"],
+  "domains": []
+}

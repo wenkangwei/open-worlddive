@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "count": 4,
+  "subskills": [
+    {
+      "name": "bilibili-search",
+      "dir": "bilibili-search",
+      "path": "subskills/bilibili-search/SKILL.md",
+      "description": "B站（哔哩哔哩）内搜索：打开 App、点搜索框、输入关键词、读取结果/推荐并汇报；只读不评论不互动。",
+      "apps": [
+        "bilibili",
+        "tv.danmaku.bili"
+      ],
+      "aliases": [
+        "B站",
+        "哔哩哔哩",
+        "搜索B站",
+        "找视频",
+        "搜电影"
+      ],
+      "triggers": [
+        "B站搜索",
+        "哔哩哔哩",
+        "找电影推荐",
+        "搜视频",
+        "UP主"
+      ],
+      "intent": [
+        "read",
+        "search"
+      ],
+      "risk": "read",
+      "knowledge_in": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/bilibili-search.json + common/facts.json",
+      "knowledge_out": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/bilibili-search.json（candidate）"
+    },
+    {
+      "name": "launch-app",
+      "dir": "launch-app",
+      "path": "subskills/launch-app/SKILL.md",
+      "description": "通用打开指定 App 并用 screen_state 复核前台包名；处理锁屏/无障碍不可用/匹配不到 App 的基础诊断。",
+      "apps": [
+        "*"
+      ],
+      "aliases": [
+        "打开App",
+        "启动应用",
+        "打开应用",
+        "launch"
+      ],
+      "triggers": [
+        "打开微信",
+        "打开B站",
+        "启动App",
+        "前台包名"
+      ],
+      "intent": [
+        "navigation"
+      ],
+      "risk": "safe",
+      "knowledge_in": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/launch-app.json + common/facts.json",
+      "knowledge_out": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/launch-app.json（candidate）"
+    },
+    {
+      "name": "voice-call",
+      "dir": "voice-call",
+      "path": "subskills/voice-call/SKILL.md",
+      "description": "实验性通话语音桥：用户明确要求时在微信语音/视频通话中开扬声器，循环录制对面声音→PC STT→Niji 生成回复→PC TTS 外放；需要用户开启 voice_call 工具授权，对方知情且不得静默录音。",
+      "apps": [
+        "wechat",
+        "com.tencent.mm"
+      ],
+      "aliases": [
+        "打电话",
+        "语音通话",
+        "微信电话",
+        "电话里说话",
+        "通话语音桥",
+        "call"
+      ],
+      "triggers": [
+        "打电话",
+        "语音通话",
+        "电话对话",
+        "微信电话",
+        "接电话",
+        "打电话给"
+      ],
+      "intent": [
+        "call",
+        "voice",
+        "read",
+        "send"
+      ],
+      "risk": "high",
+      "knowledge_in": "references/pocketmcp.md + ../wechat-chat/SKILL.md",
+      "knowledge_out": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/voice-call.json（candidate）"
+    },
+    {
+      "name": "wechat-chat",
+      "dir": "wechat-chat",
+      "path": "subskills/wechat-chat/SKILL.md",
+      "description": "微信聊天操作：读当前会话上下文、搜索/打开联系人会话、发送文字、发送相册图片、接受群邀请加入群聊并做树级/截图验证。",
+      "apps": [
+        "wechat",
+        "com.tencent.mm"
+      ],
+      "aliases": [
+        "微信",
+        "回微信",
+        "发微信",
+        "回消息",
+        "微信聊天",
+        "发图",
+        "加群",
+        "群聊"
+      ],
+      "triggers": [
+        "微信消息",
+        "回复联系人",
+        "发送图片",
+        "聊天记录",
+        "微信未读",
+        "加入群聊",
+        "群邀请",
+        "看群聊"
+      ],
+      "intent": [
+        "read",
+        "send"
+      ],
+      "risk": "send",
+      "knowledge_in": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/wechat-chat.json + common/facts.json",
+      "knowledge_out": ".agent/data/skills/hardware/phone-use/agents/<workspace_id>/<agent_id>/knowledge/task/wechat-chat.json（candidate）"
+    }
+  ]
+}

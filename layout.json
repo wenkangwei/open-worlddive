@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "updated": "2026-12-26",
+ "top_level": [
+  ".agent",
+  ".claude",
+  ".mcp.json",
+  "AGENTS.md",
+  "CHANGELOG.md",
+  "CONSTITUTION.md",
+  "CONTRIBUTING.md",
+  "DIRECTORY.md",
+  "LICENSE",
+  "LICENSE-docs",
+  "NOTICE",
+  "README.en.md",
+  "README.md",
+  "ROADMAP.md",
+  "SECURITY.md",
+  "THIRD_PARTY_NOTICES.md",
+  "a2a",
+  "adapters",
+  "app.py",
+  "apps",
+  "docs",
+  "knowledge",
+  "layout.json",
+  "run.sh",
+  "runtime",
+  "scripts",
+  "site",
+  "skills",
+  "tools",
+  "vendor",
+  "web",
+  "world",
+  "wrangler.toml"
+ ],
+ "skills": {
+  "domains": [
+   "business",
+   "platform",
+   "software",
+   "hardware"
+  ],
+  "one_level": [
+   "platform",
+   "software",
+   "hardware"
+  ],
+  "two_level": [
+   "business"
+  ],
+  "allowed_skill_entries": [
+   "SKILL.md",
+   "manifest.json",
+   "scripts",
+   "evals",
+   "evidence",
+   "references",
+   "packs",
+   "experience.md",
+   "subskills"
+  ],
+  "forbidden_skill_entries": [
+   "data",
+   "logs",
+   "sessions",
+   "runs"
+  ],
+  "flat_business_exceptions": [],
+  "skill_data_exceptions": []
+ },
+ "data": {
+  "mirror_root": ".agent/data/skills",
+  "runtime_dirs": [
+   ".agent/data/runtime",
+   ".agent/data/logs",
+   ".agent/data/media",
+   ".agent/data/index"
+  ]
+ },
+ "knowledge": {
+  "allowed_dirs": [
+   "demo"
+  ],
+  "legacy_dirs": [],
+  "allowed_root_files": [],
+  "legacy_files": []
+ }
+}

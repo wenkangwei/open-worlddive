@@ -1,0 +1,6 @@
+{"id":"T-001","input":{"scenario":"collect 幂等：两行 trace（done+fail）跑两遍"},"expect":{"entries":2,"fields":["verified: false","trace 挂钩","反例行","kind: badcase=1"],"rerun_new":0},"timeout_s":120}
+{"id":"T-002","input":{"scenario":"无评估记录时 merge 拒绝合入"},"expect":{"exit_nonzero":true,"message_contains":"只采集"},"timeout_s":60}
+{"id":"T-003","input":{"scenario":"负 retained gain（candidate 0.7 vs baseline 0.8）拒绝合入"},"expect":{"exit_nonzero":true,"message_contains":"retained gain","experience_not_touched":true},"timeout_s":60}
+{"id":"T-004","input":{"scenario":"考卷被篡改后 evaluate 拒绝运行"},"expect":{"exit_code":3,"message_contains":"冻结"},"timeout_s":60}
+{"id":"T-005","input":{"scenario":"正 retained gain + 候选评估时已预注入 gene → merge 去重合入"},"expect":{"exit_zero":true,"dedup":true,"gene_count":1,"version":"0.1.1","ev_verified":true,"scoreboard_rows":1},"timeout_s":120}
+{"id":"T-006","input":{"scenario":"无预注入：merge 自建 gene 追加合入"},"expect":{"exit_zero":true,"gene":"G-001","version":"0.1.1","ev_verified":true},"timeout_s":120}

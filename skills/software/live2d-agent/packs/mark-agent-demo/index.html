@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Live2D Agent Control · Local Mark</title>
+<style>
+  :root { color-scheme:dark; --panel:rgba(15,21,36,.88); --text:#f2f5ff; --muted:#8ea0c4; --accent:#7aa7ff; --accent2:#b77dff; --border:rgba(145,164,220,.22); --ok:#64d99a; --err:#ff7b8a; }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; overflow:hidden; }
+  body { background:radial-gradient(1100px 760px at 12% 0%,#17213d 0%,#080b16 60%,#04060d 100%); color:var(--text); font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  #app { display:grid; grid-template-columns:minmax(0,1fr) 430px; height:100vh; }
+  #stageWrap { position:relative; min-width:0; background:#05070f; overflow:hidden; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+  #top { position:absolute; left:18px; right:18px; top:18px; z-index:3; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; pointer-events:none; text-shadow:0 2px 14px #000; }
+  #top h1 { margin:0; font-size:18px; }
+  #top .sub { margin-top:6px; font-size:12px; color:#aebada; }
+  .badge { display:inline-block; margin-left:8px; padding:3px 8px; border-radius:999px; background:linear-gradient(135deg,#7aa7ff,#b77dff); color:white; font-size:10px; font-weight:750; vertical-align:2px; }
+  .pill { padding:6px 10px; border-radius:999px; background:rgba(10,14,26,.6); border:1px solid var(--border); font-size:11px; color:#bcd0ff; }
+  #bubble { position:absolute; left:50%; bottom:30px; transform:translateX(-50%); max-width:min(620px,78vw); padding:14px 18px; z-index:3; border-radius:18px; background:var(--panel); border:1px solid var(--border); backdrop-filter:blur(14px); font-size:14px; line-height:1.5; opacity:0; transition:opacity .22s,transform .22s; pointer-events:none; box-shadow:0 14px 36px rgba(0,0,0,.26); }
+  #bubble.show { opacity:1; transform:translateX(-50%) translateY(-8px); }
+  #loading { position:absolute; inset:0; z-index:4; display:grid; place-items:center; background:rgba(4,6,13,.72); backdrop-filter:blur(10px); transition:opacity .25s; }
+  #loading.hide { opacity:0; pointer-events:none; }
+  .loading-card { width:min(430px,88vw); padding:22px; border-radius:18px; background:rgba(17,24,43,.96); border:1px solid var(--border); text-align:center; }
+  .loading-title { font-size:17px; font-weight:750; }
+  .loading-sub { margin-top:9px; color:var(--muted); font-size:12px; line-height:1.6; }
+  .progress { height:7px; margin-top:17px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.08); }
+  .progress-bar { height:100%; width:35%; border-radius:999px; background:linear-gradient(90deg,#7aa7ff,#b77dff); animation:load 1.5s ease-in-out infinite; }
+  @keyframes load { 0% { transform:translateX(-110%);} 100% { transform:translateX(320%);} }
+  aside { position:relative; z-index:2; display:flex; flex-direction:column; min-width:0; background:linear-gradient(180deg,rgba(12,16,28,.92),rgba(8,11,20,.98)); border-left:1px solid var(--border); backdrop-filter:blur(16px); }
+  .panel-head { padding:18px 20px 14px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .panel-head h2 { margin:0; font-size:15px; }
+  .panel-head .tag { font-size:11px; color:var(--muted); }
+  .scroll { flex:1; overflow-y:auto; padding:16px 18px 20px; }
+  .scroll::-webkit-scrollbar { width:8px; }
+  .scroll::-webkit-scrollbar-thumb { background:rgba(145,164,220,.24); border-radius:999px; }
+  .section { margin:0 0 20px; }
+  .section-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; font-weight:750; letter-spacing:.5px; color:#cbd7f5; }
+  .section-title span { color:var(--muted); font-weight:500; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  button { font-family:inherit; border:0; outline:0; cursor:pointer; border-radius:999px; transition:transform .12s,background .15s,border-color .15s; }
+  button:active { transform:scale(.96); }
+  .chip { padding:8px 12px; font-size:12px; font-weight:650; color:#e9eeff; background:rgba(122,167,255,.13); border:1px solid rgba(122,167,255,.36); }
+  .chip:hover { background:rgba(122,167,255,.24); }
+  .chip.active { background:linear-gradient(135deg,#7aa7ff,#b77dff); border-color:transparent; }
+  .sliders { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 14px; }
+  .slider { display:block; }
+  .slider label { display:flex; justify-content:space-between; gap:8px; margin-bottom:5px; font-size:11px; color:#aab8d9; }
+  .slider label b { color:#dfe8ff; font-weight:650; }
+  input[type=range] { width:100%; height:4px; margin:0; appearance:none; -webkit-appearance:none; border-radius:999px; background:rgba(255,255,255,.14); outline:none; }
+  input[type=range]::-webkit-slider-thumb { width:15px; height:15px; border:0; border-radius:50%; background:linear-gradient(135deg,#8fb7ff,#b77dff); box-shadow:0 2px 8px rgba(0,0,0,.35); cursor:pointer; }
+  input[type=range]::-moz-range-thumb { width:15px; height:15px; border:0; border-radius:50%; background:linear-gradient(135deg,#8fb7ff,#b77dff); cursor:pointer; }
+  .agent { border-top:1px solid var(--border); padding:14px 18px 18px; background:rgba(7,10,19,.78); }
+  .agent-row { display:flex; gap:8px; }
+  #command { flex:1; height:44px; border-radius:999px; border:1px solid var(--border); background:rgba(255,255,255,.07); color:white; padding:0 18px; font-size:13px; outline:none; }
+  #command:focus { border-color:rgba(122,167,255,.75); box-shadow:0 0 0 3px rgba(122,167,255,.16); }
+  #send { width:44px; height:44px; border-radius:999px; color:white; font-size:16px; font-weight:800; background:linear-gradient(135deg,#7aa7ff,#b77dff); }
+  .hint { margin-top:9px; font-size:11px; color:var(--muted); line-height:1.55; }
+  code { color:#bcd0ff; font-family:ui-monospace,SFMono-Regular,monospace; }
+  pre { margin:10px 0 0; padding:10px 12px; overflow:auto; border-radius:10px; background:rgba(0,0,0,.24); border:1px solid rgba(255,255,255,.08); color:#c7d6ff; font-size:10.5px; line-height:1.55; }
+  .info-grid { display:grid; grid-template-columns:120px 1fr; gap:6px 10px; font-size:11.5px; color:var(--muted); }
+  .info-grid b { color:#dfe8ff; font-weight:650; }
+  .notice { margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(255,214,117,.08); border:1px solid rgba(255,214,117,.25); color:#ffe6ab; font-size:11px; line-height:1.55; }
+  .log { margin-top:9px; font-size:11px; color:#9db4dc; height:44px; overflow:hidden; line-height:1.5; }
+  .status { font-size:11px; color:var(--muted); }
+  .ok { color:var(--ok); } .err { color:var(--err); }
+  @media (max-width:1000px) { #app { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) minmax(0,54vh); } aside { border-left:0; border-top:1px solid var(--border); } .sliders { grid-template-columns:1fr; } }
+  @media (max-width:620px) { #top h1 { font-size:15px; } .scroll { padding:13px 15px 16px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="stageWrap">
+    <canvas id="stage"></canvas>
+    <div id="top">
+      <div><h1>Live2D Agent Control <span class="badge">LOCAL MARK</span></h1><div class="sub">Official Cubism Core CDN · Local PixiJS · Agent API</div></div>
+      <div class="pill" id="actionBadge">当前：待机</div>
+    </div>
+    <div id="loading"><div class="loading-card"><div class="loading-title">正在加载本地 Mark Live2D 模型</div><div class="loading-sub">models/Mark/Mark.model3.json</div><div class="progress"><div class="progress-bar"></div></div></div></div>
+    <div id="bubble">你好，我是本地加载的 Mark Live2D 模型。</div>
+  </main>
+  <aside>
+    <div class="panel-head"><div><h2>Agent Control</h2><div class="tag">window.avatar</div></div><div id="status" class="status">初始化中…</div></div>
+    <div class="scroll">
+      <section class="section"><div class="section-title">Agent 指令 <span>Actions</span></div><div class="chips" id="agentActions"></div></section>
+      <section class="section"><div class="section-title">内置动作 <span>Idle Motions</span></div><div class="chips" id="motionButtons"></div></section>
+      <section class="section"><div class="section-title">参数控制 <span>Parameters</span></div><div class="sliders" id="paramSliders"></div></section>
+      <section class="section"><div class="section-title">模型信息 <span>Local Runtime</span></div><div class="info-grid"><b>Model</b><span>Mark</span><b>Source</b><span>Live2D CubismWebSamples</span><b>Local path</b><span>models/Mark/Mark.model3.json</span><b>Runtime</b><span>PixiJS 6 + pixi-live2d-display</span><b>Core</b><span>Official Cubism Core CDN</span><b>Motions</b><span>Idle ×6</span><b>Parameters</b><span>19</span></div><div class="notice">这是官方 Mark 样例模型的本地 Agent 控制实验，不是从你 JPG 生成的官方模型。官方样例商用前请确认 Live2D Sample Data Terms。</div></section>
+      <section class="section"><div class="section-title">Agent API</div><pre>window.avatar.greet()
+window.avatar.wave()
+window.avatar.nod()
+window.avatar.look('left')
+window.avatar.setParam('ParamAngleX', 20)
+window.avatar.setParams({ParamMouthOpenY:.8})
+window.avatar.speak('你好')
+window.avatar.reset()
+window.avatar.state()</pre></section>
+    </div>
+    <div class="agent"><div class="agent-row"><input id="command" type="text" placeholder='输入：hello / wave / {"action":"happy"} / {"params":{"ParamAngleX":20}}' autocomplete="off"><button id="send" title="执行">↑</button></div><div class="hint">可输入自然语言或 JSON 命令。</div><div class="log" id="log">Agent log ready.</div></div>
+  </aside>
+</div>
+
+<script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+<script src="runtime/pixi.min.js"></script>
+<script src="runtime/pixi-live2d-display.cubism4.min.js"></script>
+<script>
+(() => {
+  const canvas = document.getElementById('stage');
+  const stageWrap = document.getElementById('stageWrap');
+  const loading = document.getElementById('loading');
+  const statusEl = document.getElementById('status');
+  const actionBadge = document.getElementById('actionBadge');
+  const bubble = document.getElementById('bubble');
+  const command = document.getElementById('command');
+  const send = document.getElementById('send');
+  const agentActionsEl = document.getElementById('agentActions');
+  const motionButtonsEl = document.getElementById('motionButtons');
+  const paramSlidersEl = document.getElementById('paramSliders');
+  const logEl = document.getElementById('log');
+
+  const app = new PIXI.Application({ view:canvas, resizeTo:stageWrap, backgroundColor:0x05070f, antialias:true, autoDensity:true, resolution:Math.min(devicePixelRatio||1,2) });
+  const modelUrl = 'models/Mark/Mark.model3.json';
+
+  const PARAMS = [
+    ['ParamAngleX','头 X',-30,30,0,1],
+    ['ParamAngleY','头 Y',-30,30,0,1],
+    ['ParamAngleZ','头 Z',-30,30,0,1],
+    ['ParamEyeLOpen','左眼',0,1,1,.01],
+    ['ParamEyeROpen','右眼',0,1,1,.01],
+    ['ParamEyeBallX','眼球 X',-1,1,0,.01],
+    ['ParamEyeBallY','眼球 Y',-1,1,0,.01],
+    ['ParamBrowLY','左眉',-1,1,0,.01],
+    ['ParamBrowRY','右眉',-1,1,0,.01],
+    ['ParamMouthOpenY','嘴巴',0,1,0,.01],
+    ['ParamArmL','左臂',-30,30,0,.5],
+    ['ParamArmR','右臂',-30,30,0,.5],
+    ['ParamLeftLeg','左腿',-30,30,0,.5],
+    ['ParamRightLeg','右腿',-30,30,0,.5],
+    ['ParamBodyAngleX','身体 X',-10,10,0,.1],
+    ['ParamBodyAngleZ','身体 Z',-10,10,0,.1],
+    ['ParamBreath','呼吸',0,1,0,.01],
+    ['ParamHairFront','前发',-1,1,0,.01],
+    ['ParamHairSide','侧发',-1,1,0,.01],
+    ['ParamHairBack','后发',-1,1,0,.01]
+  ];
+
+  const MANAGED_IDS = PARAMS.map(p => p[0]);
+  const defaults = {};
+  const manual = {};
+  let model = null;
+  let manualMode = false;
+  let agentAction = null;
+  let actionStart = 0;
+  let actionDuration = 0;
+  let speechTimer = null;
+  let lastLogTime = 0;
+
+  function log(text) {
+    const now = new Date();
+    const ts = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    logEl.textContent = `[${ts}] ${text}`;
+  }
+
+  function setStatus(text, type='normal') {
+    statusEl.textContent = text;
+    statusEl.className = 'status ' + (type === 'ok' ? 'ok' : type === 'err' ? 'err' : '');
+  }
+
+  function showBubble(text, ms=4600) {
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(showBubble._t);
+    showBubble._t = setTimeout(() => bubble.classList.remove('show'), ms);
+  }
+
+  function button(label, onClick, parent, cls='chip') {
+    const b = document.createElement('button');
+    b.className = cls;
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    parent.appendChild(b);
+    return b;
+  }
+
+  function fitModel() {
+    if (!model) return;
+    model.updateTransform();
+    const bounds = model.getBounds();
+    const sw = app.renderer.screen.width;
+    const sh = app.renderer.screen.height;
+    const scale = Math.min(sw / bounds.width, sh / bounds.height) * .88;
+    model.scale.set(scale);
+    model.updateTransform();
+    const b = model.getBounds();
+    model.x = (sw - b.width) / 2;
+    model.y = (sh - b.height) / 2;
+  }
+
+  function captureDefaults() {
+    if (!model?.internalModel?.coreModel) return;
+    const core = model.internalModel.coreModel;
+    MANAGED_IDS.forEach(id => {
+      try { defaults[id] = core.getParameterValueById(id); }
+      catch { defaults[id] = 0; }
+    });
+  }
+
+  function applyCoreParams(values) {
+    if (!model?.internalModel?.coreModel) return;
+    const core = model.internalModel.coreModel;
+    for (const [id, value] of Object.entries(values)) {
+      try { core.setParameterValueById(id, value); }
+      catch {}
+    }
+  }
+
+  function beginManual() {
+    if (!model) return;
+    const mm = model.internalModel.motionManager;
+    if (!manualMode) {
+      manualMode = true;
+      try { mm.groups.idle = '__manual__'; } catch {}
+      try { mm.stopAllMotions(); } catch {}
+      Object.keys(defaults).forEach(id => { manual[id] = defaults[id]; });
+    }
+  }
+
+  function endManual(returnIdle=true) {
+    if (!model) return;
+    manualMode = false;
+    agentAction = null;
+    try { model.internalModel.motionManager.groups.idle = 'Idle'; } catch {}
+    Object.keys(defaults).forEach(id => { manual[id] = defaults[id]; });
+    if (returnIdle) {
+      avatar.playMotion(0);
+    }
+  }
+
+  function setAction(name, duration) {
+    beginManual();
+    agentAction = name;
+    actionStart = performance.now();
+    actionDuration = duration;
+    actionBadge.textContent = `当前：${name}`;
+    setStatus(`Agent: ${name}`, 'ok');
+    log(`action=${name}`);
+  }
+
+  function collectOverrides() {
+    if (!manualMode) return {};
+    const t = (performance.now() - actionStart) / 1000;
+    const out = { ...defaults, ...manual };
+    if (agentAction) {
+      if (agentAction === 'greet') {
+        out.ParamAngleZ = Math.sin(t * 6) * 8;
+        out.ParamArmR = 25 + Math.sin(t * 7) * 8;
+        out.ParamMouthOpenY = .35 + Math.abs(Math.sin(t * 9)) * .45;
+      } else if (agentAction === 'wave') {
+        out.ParamArmR = 22 + Math.sin(t * 8) * 10;
+        out.ParamArmL = -10;
+        out.ParamAngleZ = Math.sin(t * 6) * 6;
+        out.ParamMouthOpenY = .2 + Math.abs(Math.sin(t * 7)) * .3;
+      } else if (agentAction === 'nod') {
+        out.ParamAngleY = Math.sin(t * 5.5) * 18;
+        out.ParamAngleX = Math.sin(t * 5.5 + 1.2) * 4;
+      } else if (agentAction === 'listen') {
+        out.ParamAngleZ = 8;
+        out.ParamAngleY = 4;
+        out.ParamEyeLOpen = 1;
+        out.ParamEyeROpen = 1;
+        out.ParamMouthOpenY = 0;
+        out.ParamBodyAngleZ = 2;
+      } else if (agentAction === 'think') {
+        out.ParamAngleY = 18;
+        out.ParamAngleX = 10;
+        out.ParamEyeBallY = .9;
+        out.ParamEyeBallX = .25;
+        out.ParamMouthOpenY = .08;
+      } else if (agentAction === 'happy') {
+        out.ParamAngleZ = 8 + Math.sin(t * 7) * 4;
+        out.ParamAngleY = -4;
+        out.ParamMouthOpenY = .65 + Math.abs(Math.sin(t * 7)) * .15;
+        out.ParamArmL = 8;
+        out.ParamArmR = 8;
+      } else if (agentAction === 'sad') {
+        out.ParamAngleY = -12;
+        out.ParamAngleZ = -4;
+        out.ParamEyeLOpen = .55;
+        out.ParamEyeROpen = .55;
+        out.ParamMouthOpenY = .05;
+        out.ParamBodyAngleZ = -3;
+      } else if (agentAction === 'lookLeft') {
+        out.ParamAngleX = -24;
+        out.ParamEyeBallX = -1;
+        out.ParamAngleZ = -4;
+      } else if (agentAction === 'lookRight') {
+        out.ParamAngleX = 24;
+        out.ParamEyeBallX = 1;
+        out.ParamAngleZ = 4;
+      } else if (agentAction === 'talk') {
+        out.ParamMouthOpenY = .18 + Math.abs(Math.sin(t * 11)) * .65;
+        out.ParamAngleY = Math.sin(t * 7) * 2.5;
+        out.ParamAngleZ = Math.sin(t * 5) * 2;
+      } else if (agentAction === 'sleep') {
+        out.ParamEyeLOpen = 0;
+        out.ParamEyeROpen = 0;
+        out.ParamAngleY = -10;
+        out.ParamBreath = .25 + .15 * Math.sin(t * 1.2);
+      } else if (agentAction === 'idleManual') {
+        out.ParamAngleX = Math.sin(t * .7) * 4;
+        out.ParamAngleY = Math.sin(t * .5) * 2;
+        out.ParamAngleZ = Math.sin(t * .4) * 1.5;
+        out.ParamBreath = .5 + .5 * Math.sin(t * 1.8);
+        out.ParamArmL = Math.sin(t * .9) * 9;
+        out.ParamArmR = Math.sin(t * .9 + Math.PI) * 9;
+      }
+    }
+    return out;
+  }
+
+  function tickManual() {
+    if (!model || !manualMode) return;
+    const out = collectOverrides();
+    applyCoreParams(out);
+    if (agentAction && actionDuration > 0 && performance.now() - actionStart > actionDuration) {
+      const finished = agentAction;
+      agentAction = null;
+      log(`${finished} finished · returning to idle`);
+      endManual(true);
+    }
+  }
+
+  function speech(text, keepAction=false) {
+    if (!text?.trim()) return;
+    showBubble(text, 6500);
+    if (!('speechSynthesis' in window)) {
+      if (!keepAction) setAction('talk', Math.max(1400, text.length * 130));
+      return;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 1.0;
+    u.pitch = 1.08;
+    if (!keepAction) setAction('talk', Math.max(1600, text.length * 150));
+    clearTimeout(speechTimer);
+    u.onend = () => {
+      if (!keepAction && agentAction === 'talk') endManual(true);
+    };
+    u.onerror = () => {
+      if (!keepAction && agentAction === 'talk') endManual(true);
+    };
+    speechSynthesis.speak(u);
+  }
+
+  const avatar = {
+    playMotion(index=0, priority=3) {
+      if (!model) return false;
+      manualMode = false;
+      agentAction = null;
+      try { model.internalModel.motionManager.groups.idle = 'Idle'; } catch {}
+      const p = model.motion('Idle', index, priority);
+      actionBadge.textContent = `当前：Idle ${index + 1}`;
+      setStatus(`Idle[${index}]`, 'ok');
+      log(`play Idle[${index}]`);
+      return p;
+    },
+    setParam(id, value) {
+      if (!model || !MANAGED_IDS.includes(id)) return false;
+      beginManual();
+      manual[id] = Number(value);
+      const row = PARAMS.find(p => p[0] === id);
+      if (row) {
+        const idx = PARAMS.indexOf(row);
+        const input = paramSlidersEl.querySelectorAll('input')[idx];
+        if (input) input.value = Number(value);
+      }
+      setStatus(`${id} = ${value}`, 'ok');
+      log(`param ${id}=${value}`);
+      return true;
+    },
+    setParams(values) {
+      Object.entries(values || {}).forEach(([id, value]) => this.setParam(id, Number(value)));
+      return true;
+    },
+    greet(text='你好，我是 Mark，一个 Live2D 样例角色。') {
+      setAction('greet', 3600);
+      speech(text, true);
+      return 'greet';
+    },
+    wave(text='你好，挥挥手。') {
+      setAction('wave', 3200);
+      speech(text, true);
+      return 'wave';
+    },
+    nod(text='好的，我明白。') {
+      setAction('nod', 2400);
+      speech(text, true);
+      return 'nod';
+    },
+    look(direction='left') {
+      const name = direction === 'right' ? 'lookRight' : 'lookLeft';
+      setAction(name, 2200);
+      return name;
+    },
+    listen() { setAction('listen', 4000); return 'listen'; },
+    think() { setAction('think', 4000); return 'think'; },
+    happy() { setAction('happy', 3400); return 'happy'; },
+    sad() { setAction('sad', 3400); return 'sad'; },
+    sleep() { setAction('sleep', 5200); return 'sleep'; },
+    speak(text) { speech(text, false); return 'speak'; },
+    manualIdle() { beginManual(); agentAction = 'idleManual'; actionStart = performance.now(); actionDuration = 0; actionBadge.textContent = '当前：手动待机'; setStatus('Manual idle', 'ok'); return 'manualIdle'; },
+    reset() { speechSynthesis?.cancel?.(); endManual(true); showBubble('已回到 Idle 待机。', 2200); log('reset → Idle'); return 'reset'; },
+    state() { return { manualMode, agentAction, manual:{...manual} }; }
+  };
+  window.avatar = avatar;
+
+  function buildUI() {
+    const actions = [
+      ['打招呼', ()=>avatar.greet()],
+      ['挥手', ()=>avatar.wave()],
+      ['点头', ()=>avatar.nod()],
+      ['听你说', ()=>avatar.listen()],
+      ['思考', ()=>avatar.think()],
+      ['开心', ()=>avatar.happy()],
+      ['难过', ()=>avatar.sad()],
+      ['看左', ()=>avatar.look('left')],
+      ['看右', ()=>avatar.look('right')],
+      ['睡觉', ()=>avatar.sleep()],
+      ['说话', ()=>avatar.speak('你好，我是由 Agent 控制的 Live2D 角色。')],
+      ['手动待机', ()=>avatar.manualIdle()],
+      ['重置', ()=>avatar.reset()]
+    ];
+    actions.forEach(([label, fn]) => button(label, fn, agentActionsEl));
+
+    for (let i = 0; i < 6; i++) {
+      button(`Idle ${i+1}`, ()=>avatar.playMotion(i), motionButtonsEl);
+    }
+
+    PARAMS.forEach(([id,label,min,max,def,step]) => {
+      const wrap = document.createElement('label');
+      wrap.className = 'slider';
+      wrap.innerHTML = `<span><b>${label}</b><i>${id}</i></span><input type="range" min="${min}" max="${max}" step="${step}" value="${def}">`;
+      const input = wrap.querySelector('input');
+      input.addEventListener('input', () => avatar.setParam(id, Number(input.value)));
+      paramSlidersEl.appendChild(wrap);
+    });
+  }
+
+  function handleCommand(raw) {
+    const text = raw.trim();
+    if (!text) return;
+    try {
+      const json = JSON.parse(text);
+      if (json.reset) return avatar.reset();
+      if (json.action) {
+        const a = json.action.toLowerCase();
+        if (a === 'greet' || a === 'hello') return avatar.greet(json.text);
+        if (a === 'wave') return avatar.wave(json.text);
+        if (a === 'nod') return avatar.nod(json.text);
+        if (a === 'listen') return avatar.listen();
+        if (a === 'think') return avatar.think();
+        if (a === 'happy') return avatar.happy();
+        if (a === 'sad') return avatar.sad();
+        if (a === 'sleep') return avatar.sleep();
+        if (a === 'talk') return avatar.speak(json.text || '我在听。');
+        if (a === 'look') return avatar.look(json.direction || 'left');
+      }
+      if (json.motion !== undefined) return avatar.playMotion(Number(json.motion));
+      if (json.params) return avatar.setParams(json.params);
+      if (json.text) return avatar.speak(json.text);
+      return;
+    } catch {}
+    const s = text.toLowerCase();
+    if (s === 'hello' || s === 'hi' || /你好|打招呼/.test(s)) return avatar.greet();
+    if (/挥手|wave/.test(s)) return avatar.wave();
+    if (/点头|nod/.test(s)) return avatar.nod();
+    if (/听|listen/.test(s)) return avatar.listen();
+    if (/思考|think/.test(s)) return avatar.think();
+    if (/开心|happy/.test(s)) return avatar.happy();
+    if (/难过|sad/.test(s)) return avatar.sad();
+    if (/左|left/.test(s)) return avatar.look('left');
+    if (/右|right/.test(s)) return avatar.look('right');
+    if (/睡|sleep/.test(s)) return avatar.sleep();
+    if (/重置|reset/.test(s)) return avatar.reset();
+    if (/说话|speak/.test(s)) return avatar.speak('你好，我是由 Agent 控制的 Live2D 角色。');
+    return avatar.speak(text);
+  }
+
+  send.addEventListener('click', () => { handleCommand(command.value); command.value=''; });
+  command.addEventListener('keydown', e => { if (e.key === 'Enter') { handleCommand(command.value); command.value=''; }});
+
+  window.addEventListener('resize', () => requestAnimationFrame(fitModel));
+
+  async function init() {
+    buildUI();
+    const Live2DModel = PIXI.live2d?.Live2DModel || window.Live2DModel;
+    if (!Live2DModel || !window.Live2DCubismCore) {
+      setStatus('运行时加载失败', 'err');
+      loading.querySelector('.loading-title').textContent = 'Live2D 运行时加载失败';
+      return;
+    }
+    try {
+      model = await Live2DModel.from(modelUrl, { autoInteract: true });
+      app.stage.addChild(model);
+      captureDefaults();
+      fitModel();
+      app.ticker.add(tickManual, null, PIXI.UPDATE_PRIORITY?.HIGH ?? 25);
+      model.on('hit', areas => {
+        log(`hit: ${areas.join(',')}`);
+        if (areas.includes('Body')) avatar.nod();
+      });
+      loading.classList.add('hide');
+      setStatus('模型已加载', 'ok');
+      avatar.playMotion(0);
+      showBubble('你好，我是本地加载的 Mark Live2D 模型。', 4200);
+    } catch (error) {
+      console.error(error);
+      setStatus('模型加载失败', 'err');
+      loading.querySelector('.loading-title').textContent = '模型加载失败';
+      loading.querySelector('.loading-sub').textContent = '请确认通过本地 HTTP 服务打开页面，而不是 file://。';
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

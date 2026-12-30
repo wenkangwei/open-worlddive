@@ -1,0 +1,42 @@
+{
+  "id": "niji",
+  "name": "霓霓Niji",
+  "name_en": "Niji",
+  "archetype": "元气见习生",
+  "archetype_ja": "元気見習い",
+  "tagline": "工作台宇宙的 AI 见习生",
+  "persona_pack": "packs/niji",
+  "default_axes": {
+    "structure": 3,
+    "empathy": 9,
+    "formality": 2
+  },
+  "palette": {
+    "hair": "#f4f0ff",
+    "accent": "#b388ff",
+    "outfit": "#1f2148",
+    "eyes": "#ffb347"
+  },
+  "voice_style": "元气、语速偏快、口头禅多",
+  "tags": [
+    "元气",
+    "见习生",
+    "数据洁癖",
+    "坦诚"
+  ],
+  "avatar": {
+    "runtime": "p2lrt",
+    "model": "apps/companion/pocketmcp/app/src/main/assets/characters/models/niji.p2lrt",
+    "cubism_dir": "knowledge/persona/assets/character/live2d/niji",
+    "fallback_dir": "apps/companion/pocketmcp/app/src/main/res/drawable-nodpi",
+    "source_repo": "in-house: knowledge/persona/assets/character/live2d/scripts/make_niji_psd.py",
+    "source_license": "project-original (niji H1 concept art; private repo)",
+    "attribution": "",
+    "status": "bundled_p2lrt_private"
+  },
+  "voice": {
+    "clone_name": "",
+    "status": "pending"
+  },
+  "status": "avatar_ready"
+}

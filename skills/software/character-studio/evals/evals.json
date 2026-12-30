@@ -1,0 +1,20 @@
+{
+  "skill_name": "character-studio",
+  "evals": [
+    {
+      "id": "new-character-pipeline",
+      "prompt": "帮我给一个新角色做一套完整资产：先逐部件生成角色图片，拼成分层角色，再导出 Live2D 模型和一套 512/128 表情包，还要能在视频里当 Q 版主持人。",
+      "expected_output": "按 character-studio SOP 先锁定 DNA、逐部件生成并验收、组装分层 PSD、再用 PSD2Live/表情包脚本/Q 木偶配置产出并 QA；不直接从单张整图抠件。"
+    },
+    {
+      "id": "rebuild-old-character",
+      "prompt": "之前的 Q 版角色细节太差了，我想重做这个角色形象，顺便补几套新表情，用即梦或者 Figma 生成图片都可以。",
+      "expected_output": "说明整图抠件的局限，改用 parts-first 流程：部件清单+逐件 prompt+chroma-key+check_parts+表情差分+emoji pack+QA。"
+    },
+    {
+      "id": "live2d-rig-only",
+      "prompt": "我已经有分层 PSD 了，帮我做 Live2D 模型、检查 model3 包，并看看 Blender 3D 纸片人方案怎么走。",
+      "expected_output": "给出 PSD2Live 绑定/导出与 qa_pack/live2d_cli 校验流程，并说明 Blender paper-puppet 脚本与已知限制。"
+    }
+  ]
+}

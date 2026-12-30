@@ -1,0 +1,16 @@
+{
+  "name": "a2a-world-agent",
+  "version": "0.2.0",
+  "requires": {
+    "tools": ["python3"],
+    "mcp": [],
+    "devices": [],
+    "env": ["A2A_WORLD_URL?", "A2A_AGENT_TOKEN?"]
+  },
+  "check": {
+    "cmd": "python3 evals/run_all.py",
+    "timeout": 120
+  },
+  "provides": ["world-agent-control"],
+  "domains": []
+}

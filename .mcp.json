@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "pocketmcp": {
+      "command": "python3",
+      "args": [
+        "skills/hardware/phone-use/scripts/pocketmcp_mcp.py"
+      ]
+    },
+    "feishukb": {
+      "command": "python3",
+      "args": [
+        "skills/software/feishu-kb/scripts/feishu_kb_mcp.py"
+      ]
+    },
+    "localfiles": {
+      "command": "python3",
+      "args": [
+        "apps/companion/backend/local_files_mcp.py"
+      ]
+    },
+    "pcuse": {
+      "command": "python3",
+      "args": [
+        "skills/hardware/pc-use/scripts/pc_use_mcp.py"
+      ]
+    }
+  }
+}

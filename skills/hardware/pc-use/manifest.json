@@ -1,0 +1,30 @@
+{
+  "name": "pc-use",
+  "version": "0.1.0",
+  "kind": "native",
+  "domain": "hardware",
+  "requires": {
+    "tools": [
+      "python3",
+      "powershell.exe"
+    ],
+    "mcp": [],
+    "devices": [
+      "windows-pc"
+    ],
+    "env": [
+      "PC_USE_SPOOL?",
+      "PC_USE_POWERSHELL?"
+    ]
+  },
+  "check": {
+    "cmd": "python3 scripts/check.py",
+    "timeout": 15
+  },
+  "provides": [
+    "pc-control",
+    "permission-gated-mcp",
+    "elevated-windows-agent"
+  ],
+  "domains": []
+}

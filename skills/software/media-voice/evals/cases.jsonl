@@ -1,0 +1,6 @@
+{"id": "E-001", "op": "extract", "expect": "16k/mono/PCM16，时长≈fixture 时长"}
+{"id": "E-002", "op": "extract --ss --t", "expect": "窗口裁剪时长正确"}
+{"id": "E-003", "op": "extract 不存在输入", "expect": "ok=false，退出码 2"}
+{"id": "E-004", "op": "voice-ref 超长段", "expect": ">30s 拒绝并提示裁剪"}
+{"id": "E-005", "op": "voice-ref 正常", "expect": "ref.wav+ref.txt 落盘且文稿一致"}
+{"id": "E-006", "op": "self-check", "expect": "ffmpeg=true 且输出含 ok 字段"}
