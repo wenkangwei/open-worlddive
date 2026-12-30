@@ -2,7 +2,7 @@
 # Verified 2026-12-18 on RTX 5070 Laptop 8GB.
 # Install into a fresh env first (or reuse an existing env that already has these, e.g. llm_study).
 --extra-index-url https://download.pytorch.org/whl/cu128
-torch==2.9.0+cu128
+torch==2.13.0
 torchaudio==2.9.0+cu128
 vllm==0.11.2
 transformers==4.57.1
