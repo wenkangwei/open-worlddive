@@ -5,7 +5,7 @@
 torch==2.9.0+cu128
 torchaudio==2.9.0+cu128
 vllm==0.11.2
-transformers==4.57.1
+transformers==5.25.0
 numpy==2.5.5
 onnxruntime==1.27.0
 diffusers==0.35.2
