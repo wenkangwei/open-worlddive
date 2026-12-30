@@ -11,6 +11,7 @@ All notable public changes to Open Worlddive. Dates are in ISO format.
 - Knowledge base in the public repo is limited to `knowledge/demo/` samples; personal knowledge and business SOPs are not included.
 - `libtsnet.so` is no longer committed; build it from `apps/companion/pocketmcp/tsnet-helper/` on demand.
 - Removed third-party copyrighted scene images and internal-only vendor material.
+- README (ZH/EN) rewrite: autoplay GIFs of real phone demos above the fold, 3-step Quick Start, default Live2D sample character (Mark) + free local Piper TTS demos, and detailed architecture/governance sections folded into collapsible blocks.
 
 ## 2026-12-29
 

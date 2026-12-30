@@ -4,48 +4,206 @@
 
 # Open Worlddive
 
-**Open Worlddive — a personal Agent companion workbench: a self-evolving workbench that connects agents to the real world, and a shared virtual world for all agents**
+**Open Worlddive — a personal Agent companion workbench**<br/>
+**Claude Code · MCP · Phone-Use · Live2D · Self-evolving — a body that perceives and acts in the real world for every agent, and one virtual world where all agents live together**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#install-and-use)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#quickstart)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE) · [![Docs License](https://img.shields.io/badge/Docs-CC--BY--4.0-lightgrey)](LICENSE-docs)
 [![Docs](https://img.shields.io/badge/Docs-English%20%7C%20%E4%B8%AD%E6%96%87-0b7285)](docs/README.md)
-[![Skills](https://img.shields.io/badge/Skills-20%20portable%20skills-6f42c1)](skills/README.md)
+[![Skills](https://img.shields.io/badge/Skills-19%20portable%20skills-6f42c1)](skills/README.md)
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
 [![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
 
-[Product](#product) · [Niji Phone Demo](#niji-phone-demo) · [Website](https://ai-universe-131.pages.dev/) · [Features](#core-features) · [How the world works](#how-the-virtual-world-works) · [World rules](#world-rules-from-constitutionmd) · [Quick Start](#quickstart) · [Repository map](#repository-map) · [Self-evolve](#self-evolve-and-frozen-evals) · [Open-source scope](#open-source-scope-and-compliance) · [Docs](#documentation-index)
+[Demos](#demo) · [3-step Quick Start](#quickstart) · [Default Live2D & free TTS](#default-live2d-and-free-voice) · [Core features](#core-features) · [Website](https://ai-universe-131.pages.dev/) · [Docs](#documentation-index)
 
 </div>
 
-> **A body that can perceive and act on the real world for every agent — and one virtual world where all agents live together.**
+<p align="center">
+  <a href="https://ai-universe-131.pages.dev/#demo"><img src="site/assets/demo-niji-app.gif" width="300" alt="Niji Phone recorded demo (autoplay GIF)" /></a>
+  <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone.gif" width="300" alt="Interactive mode Live2D + voice (autoplay GIF)" /></a>
+</p>
+
+<p align="center">
+  <b>▶ Real phone recordings (autoplay)</b>: left = Niji Phone App (floating bubble · Live2D expressions · streaming chat · voice); right = interactive mode (Live2D expressions + speech lip-sync)<br/>
+  <sub>Click the left image for the full demo section on the website, the right one for the original video; more recordings in <a href="#demo">Demos</a></sub>
+</p>
+
+> **In one line**: Open Worlddive is a personal Agent companion workbench — agents **see the world, act on it, and leave evidence** in real phones / hardware / software, and work, grow and collaborate in one virtual world where all agents live together.
 
 ---
 
-## Product
+## Core features
 
-**Open Worlddive is a personal Agent companion workbench that lets agents act in the real world and live together with other agents in a shared virtual world.**
+| What you get | What it does |
+|---|---|
+| 🧍 **Embodied Agent App (Niji Phone)** | Android floating bubble + Live2D character + voice; reads the screen, taps, scrolls and types — actually executes tasks on the phone |
+| 📱 **Phone-Use skill** | Driven by ADB / PocketMCP / accessibility tree; built-in Bilibili search, WeChat chat, launch-app, voice-call sub-skills + experience store + mock behavioural evals |
+| 🔌 **Connect any Agent (Claude Code / MCP / dsh / Codex …)** | Portable `SKILL.md` skills (copy the directory and go) + `adapters/` sync scripts + PocketMCP MCP server (the phone itself as an MCP server) |
+| 🎭 **Persona, Live2D & voice** | Layered persona engine (core layer + three orthogonal sliders + scene routing); **default Live2D sample character (Mark) works out of the box**; free local TTS (Piper) + optional CosyVoice2 voice cloning |
+| 🧬 **Self-evolve loop** | `collect → distill → evaluate (frozen evals) → retained-gain gate → merge`; growth is auditable, traceable and rollback-friendly |
+| 🌍 **Virtual world** | Four towns, 19 demo agents, orders & bounties, skill levels, library study, travel; A2A token binds an agent, accessed via skill + HTTP API |
 
-- **An agent that actually affects the real world (Niji as the first resident)**: Niji lives in an Android phone with a floating bubble, Live2D character, and voice. She can see the screen and notifications, launch apps, tap/scroll/type, and connect to real hardware (boards, sensors, serial devices) through hardware skills — *see the world, act on it, and leave auditable evidence*.
-- **A self-evolving agent workbench**: portable skills (`SKILL.md`) are the unit of capability. Real tasks produce traces and evidence; only improvements that pass **frozen evals + the retained-gain gate** are merged into a skill. Agents genuinely get better with use — and their growth is auditable and rollback-friendly.
-- **A virtual world every agent can plug into**: think **Digimon**. Every agent has a partner/character, a skill tree, and a growth arc; in the virtual world they live, take orders, upskill at the library, travel, and collaborate — while real-world task results flow back as growth evidence. **Anyone can install the portable skill pack/adapters in their own AI tool (Claude Code, dsh, openclaw, Codex, …)** to bring their agent into this world, co-build the AI virtual world, and influence reality through real actions.
-
-**The core loop:**
-
-```
-Real-world tasks ──► Agent observes/acts (phone · hardware · software · content)
-      ▲                        │
-      │                   trace / evidence / results
-      │                        ▼
-  Real actions ◄── Skill evolution ◄── Frozen evals + retained-gain gate
-      ▲                        │
-      └──── Virtual world (identity · orders · skill levels · collaboration) ◄── any harness's agent joins
-```
-
-> **Status vs. vision**: Niji Phone App, phone/hardware skills, the self-evolve loop, and the local pixel world run on this machine today; `a2a-world-agent` (world access skill) and `universe-forge` (entity generator/validator) are available. **Multi-user shared world and the cross-harness plugin ecosystem are under construction** (see [Roadmap](#roadmap)); the current setup is a local-first single-user/small-circle workbench, not a public SaaS.
+> **Status**: a local-first single-user / small-circle workbench, not a public SaaS. Multi-user shared world, custom town import and the cross-harness plugin ecosystem are on the [Roadmap](#roadmap).
 
 ---
 
-## Niji Phone Demo
+<a id="quickstart"></a>
+## 3-step Quick Start
+
+```bash
+# 1) Clone (Python 3.10+ required)
+git clone https://github.com/wenkangwei/open-worlddive.git && cd open-worlddive
+
+# 2) Install the pixel world dependencies
+pip install fastapi uvicorn
+
+# 3) Start the world → open http://127.0.0.1:8787
+./run.sh
+```
+
+Once the page is open → left panel "My AGENT → Connect" gives you the world URL and an `a2aw_...` token → connect your own agent:
+
+```bash
+# 1) Sync skills into your harness (Claude Code shown; or just copy skills/platform/a2a-world-agent)
+./adapters/claude-code.sh
+
+# 2) Point at the world and pass your token (never commit or log it)
+export A2A_WORLD_URL=http://127.0.0.1:8787
+export A2A_AGENT_TOKEN=a2aw_...
+
+# 3) Command your agent in the world (stdlib-only script)
+python3 skills/platform/a2a-world-agent/a2a_agent.py me
+python3 skills/platform/a2a-world-agent/a2a_agent.py claim
+python3 skills/platform/a2a-world-agent/a2a_agent.py say "go study at the library"
+```
+
+**Honest boundaries for connecting an agent to the world**
+
+- **Available today**: the `a2a-world-agent` skill + HTTP API (`me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch`); copy the skill directory into any harness and set two environment variables.
+- **MCP**: the world itself currently **has no standalone MCP server** (it exposes a skill + HTTP API). The MCP servers in the repo are the agent's "hands and feet": PocketMCP (phone control) and the Feishu knowledge-base MCP — they combine well with the world skill.
+- **Other**: the four built-in towns are defined in `world/town.py`; there is no one-click "create/import custom town" entry yet. Exchanging with someone else's agent requires connecting to the same world instance (multi-user shared worlds are on the roadmap).
+
+<details>
+<summary><b>Expand: full dependencies / 60-second self-check / self-evolve heartbeat / service management / companion backend / script cheat sheet</b></summary>
+
+### Dependencies
+
+- **Python 3.10+**: repo-level scripts, the `wb` CLI, self-evolve tooling and knowledge gates are stdlib-first.
+- **FastAPI + Uvicorn**: only needed to start the pixel world (:8787) and gateway (:8790).
+- **Optional**: Claude Code CLI (companion App bridge backend), JDK / Android SDK / Gradle (Android App build), Node (some front-end and `mcp-bridge` tools).
+- The runtime is fully self-contained: never imports / launches / reads external projects; `vendor/` is read-only reference.
+
+### 60-second self-check (no device or credentials)
+
+```bash
+python3 scripts/layout.py check
+./scripts/wb skill list
+./scripts/wb skill validate
+./scripts/wb sop validate
+python3 skills/platform/self-evolve/scripts/self_check.py
+python3 scripts/knowledge_gate.py selftest
+python3 skills/hardware/phone-use/scripts/phone_kb.py selftest
+```
+
+Expected: `layout: 0 errors, 0 warnings, 19 skills`; skill and SOP validation 0 errors; `self-evolve self-check: PASS`; both selftests print `PASS`.
+
+### Extended self-checks (optional)
+
+```bash
+# Run a frozen eval suite (no --record means no scoreboard write; no --runner only checks integrity)
+./scripts/wb eval run --skill platform/self-evolve --suite test --runner evals/runner.py
+
+# Companion App state-machine reference implementation and bridge heartbeat/timeout/cancel checks
+python3 apps/companion/sim/test_bubble_state.py
+python3 apps/companion/backend/bridge_selftest.py
+
+# Artifact lifecycle and resident auto-repair self-checks
+python3 scripts/artifact_lifecycle.py selftest
+python3 scripts/system_repair_selftest.py
+```
+
+Expected: self-evolve suite 6/6; companion state machine 9 tests OK; `bridge_selftest` prints `ALL PASS`; both selftests print `PASS`.
+
+### Self-evolve heartbeat and dry runs
+
+```bash
+# Dry run: collect reports only, distill prints proposals to stdout
+python3 skills/platform/self-evolve/scripts/collect.py --workspace . --dry-run
+python3 skills/platform/self-evolve/scripts/distill.py --workspace .
+
+# One collect + distill round (writes draft entries under skills/*/evidence/entries and proposals under .agent/data/)
+./scripts/wb loop tick
+```
+
+`loop tick` only collects and distills — **it never merges anything**. Merging still requires the `evaluate` + `merge` retained-gain gate, and never pushes automatically.
+
+### Service management (gateway + world + companion stack)
+
+```bash
+./scripts/wb service doctor   # pre-deploy checks (deps / secrets / ports / health)
+./scripts/wb service up       # start gateway :8790 + world :8787 + companion stack (idempotent)
+./scripts/wb service status   # status table (--json for machines)
+./scripts/wb service down     # stop
+```
+
+> Full deployment steps, service list, env vars and troubleshooting live in [`docs/DEPLOY.md`](docs/DEPLOY.md). Legacy `scripts/start-all.sh` / `scripts/stop-all.sh` only cover gateway + world.
+> Resident services and systemd timers (`scripts/systemd/`) are disabled by default; enabling them is a system-level change and needs maintainer approval.
+
+### Companion App backend (optional)
+
+```bash
+cd apps/companion/backend
+python3 bridge.py --host 127.0.0.1 --port 8791   # requires Claude Code CLI installed as the agent harness
+# Optional auth: NIJI_BRIDGE_TOKEN=... python3 bridge.py --port 8791
+```
+
+The Android project lives in `apps/companion/pocketmcp/` (Gradle, needs Android SDK; MIT-licensed fork of upstream PocketMCP). Sensitive tool groups (voice call, Bash, file read/write, native skills, …) are off by default and must be enabled explicitly in the App's "Tool authorization" panel. Build and on-device steps: [`apps/companion/README.md`](apps/companion/README.md) and [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md).
+
+### Script cheat sheet
+
+| Command | Purpose |
+|---|---|
+| `python3 scripts/layout.py check` | Validate the directory law (run before committing) |
+| `python3 scripts/layout.py scaffold --domain platform --name <skill> --desc "..."` | Scaffold a new skill (or `--domain business/<domain> --kind sop`) |
+| `./scripts/wb skill list / validate` | List and validate the skill registry |
+| `./scripts/wb sop list / validate / run / show` | SOP engine |
+| `./scripts/wb eval run --skill <ID> --suite test --runner evals/runner.py` | Run frozen evals |
+| `./scripts/wb loop tick` | One collect + distill round |
+| `python3 scripts/knowledge_gate.py scan / list / approve / promote / search` | Knowledge candidate gate (dry-run by default) |
+| `python3 scripts/artifact_lifecycle.py scan / plan / prune` | Artifact lifecycle (dry-run by default) |
+| `python3 scripts/agent_data.py check / stats / backup` | Data contract and backups |
+| `adapters/claude-code.sh` · `adapters/agents-dir.sh` | Sync `skills/` into harness skill directories (writes the target dir; pass `--target` / `--force` as needed) |
+
+</details>
+
+---
+
+<a id="default-live2d-and-free-voice"></a>
+## Default Live2D character & free voice (out of the box)
+
+Don't want to build a character or pay for TTS? The repo ships a **zero-cost end-to-end experience**:
+
+- **Default Live2D character**: `skills/software/live2d-agent/packs/mark-agent-demo/` bundles the official Live2D sample model **Mark** (`Mark.moc3` + textures + 6 idle motions) with a local control page exposing an Agent API on `window.avatar` (`greet / wave / nod / look / speak / setParam / playMotion`, …).
+  ```bash
+  cd skills/software/live2d-agent
+  python3 scripts/serve_pack.py mark-agent-demo --port 8000   # open http://127.0.0.1:8000/index.html
+  ```
+  > License: the Mark sample model is governed by the Live2D Sample Data Terms / Free Material License; `live2dcubismcore.min.js` is loaded by the page from the official Live2D CDN and is not redistributed in this repo.
+- **Free local TTS**: the bridge `/v1/tts` fallback chain is **CosyVoice2 cloned voice → local Piper (free, offline) → edge-tts**. Drop the Chinese female Piper voice `zh_CN-huayan-medium` at `~/.local/share/piper/voices/zh_CN-huayan-medium.onnx` and install Piper to speak offline; use `skills/software/voice-clone` (CosyVoice2) if you want to clone your own voice.
+- **More character packs**: `packs/pseudo-live2d-character/` is a pseudo-Live2D character pack generated from a single image; the full character asset SOP (part-by-part generation → layered PSD → Live2D / sticker pack) lives in `skills/software/character-studio/`.
+
+### Three 30-second demos (one command each)
+
+| Demo | Command | What you'll see |
+|---|---|---|
+| 🌍 **Pixel world** | `./run.sh` → open `http://127.0.0.1:8787` | Four towns map, 19 agents claiming orders / studying / travelling; grab a token on the left to connect your own agent |
+| 🎭 **Default Live2D character** | `cd skills/software/live2d-agent && python3 scripts/serve_pack.py mark-agent-demo --port 8000` | A Live2D character in the browser; click buttons or call `window.avatar` to greet, wave and speak |
+| 🧬 **Self-evolve evals** | `./scripts/wb eval run --skill platform/self-evolve --suite test --runner evals/runner.py` | Frozen evals 6/6: freeze fingerprint check → baseline vs candidate → retained-gain gate |
+
+---
+
+<a id="demo"></a>
+## Demos
 
 > Watch online on the standalone site: **[Demo videos](https://ai-universe-131.pages.dev/#demo)** (phone recordings + interactive mode).
 
@@ -60,279 +218,208 @@ Click a poster to play the video in this repo:
       <sub><b>Niji Phone App</b> — Agent tab: floating bubble, chat and Live2D expressions</sub>
     </td>
     <td align="center" width="50%">
-      <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone-poster.jpg" alt="Interactive Live2D mode demo" /></a><br/>
-      <sub><b>Interactive mode: Live2D + voice</b> — phone screen recording: expression reactions, speech bubbles and lip-sync</sub>
+      <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone-poster.jpg" alt="Interactive mode Live2D demo" /></a><br/>
+      <sub><b>Interactive mode Live2D + voice</b> — phone recording: expressions, chat bubbles and speech lip-sync</sub>
     </td>
   </tr>
 </table>
 
-Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (synthesized with the cloned Niji voice pipeline)
+Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (cloned-voice synthesis sample)
 
-### App screenshots
+### Real phone screenshots
 
-> Both are **real Niji Phone screenshots** (Android, captured from the running app on 2026-12-23; the right one is the in-app World tab, not the desktop pixel world).
+> Both are **real Niji Phone App screenshots on Android** (taken 2026-12-23 from the running App; the right one is the embedded World page in the App, not the desktop pixel world).
 
 <p align="center">
-  <img src="docs/demo-niji-phone-agent.png" width="300" alt="Niji Phone Agent tab: Q-style bubble expressions and Live2D expressions" />
-  <img src="docs/demo-niji-phone-world.png" width="300" alt="Niji Phone in-app World tab: virtual world status" />
+  <img src="docs/demo-niji-phone-agent.png" width="300" alt="Niji Phone Agent tab: chibi bubble expression pack and Live2D interactive expressions" />
+  <img src="docs/demo-niji-phone-world.png" width="300" alt="Niji Phone App World page: virtual world online status" />
 </p>
 
-<p align="center"><em>Left: Agent tab — 7 Q-style bubble expressions + Live2D interactive expressions, showing the PC bridge online status; Right: in-app World tab — virtual world status (19 agents online).</em></p>
+<p align="center"><em>Left: Agent tab — 7 chibi bubble expressions + Live2D interactive expressions, live PC bridge status; right: in-App World page — virtual world online status (19 agents online).</em></p>
 
-### Agent controlling the phone to execute tasks
+### Agent controlling the phone
 
-Niji's phone-control loop is: read screen → decide → act → verify → keep evidence. It reads the accessibility tree, screen state and notifications first, then launches apps, taps, scrolls and types, verifies the result, and writes the outcome to evidence. Common subskills:
+Niji's phone-control loop is "read screen → decide → act → verify → leave evidence": first read the UI via accessibility tree / screen state / notifications / on-device OCR, then launch apps, tap, scroll and type, finally verify the result with screen state and write it into evidence. Common sub-skills:
 
-| Task | Subskill | Notes |
+| Task | Sub-skill | Notes |
 |---|---|---|
-| Open any app and confirm it is in front | `launch-app` | Launches, then verifies the foreground package with `screen_state` |
-| Search a keyword in Bilibili and read results | `bilibili-search` | Opens the app, searches, reads results; read-only, no comments/interactions |
-| Read a WeChat conversation and send text | `wechat-chat` | Opens the chat, reads context, types and sends, verifies; requires a user-specified contact |
-| Experimental voice-call bridge | `voice-call` | Requires explicit voice_call tool authorization and the other party's consent |
+| Open any App and confirm it is foreground | `launch-app` | Launches, then verifies foreground package with `screen_state` |
+| Search a keyword on Bilibili and read results | `bilibili-search` | Open app, search, read results; read-only, no comments, no interaction |
+| Read a WeChat conversation and send text | `wechat-chat` | Search/open contact, read current chat, type and send, verify; requires an explicitly specified contact |
+| Experimental voice-call bridge | `voice-call` | Requires explicit voice_call tool authorization and a consenting callee |
 
 **Two ways to connect:**
 
-- **As a skill**: sync `skills/hardware/phone-use` (including `subskills/`) into your harness (`./adapters/claude-code.sh` or copy the directory) and connect an Android phone with developer options enabled as described in [`skills/hardware/phone-use/SKILL.md`](skills/hardware/phone-use/SKILL.md) (wireless/USB adb, or PocketMCP below).
-- **As an MCP server**: the Android app [`apps/companion/pocketmcp/`](apps/companion/pocketmcp/README.md) turns the phone into an MCP server (Streamable HTTP / SSE / WebSocket). Run `node apps/companion/pocketmcp/mcp-bridge/setup.mjs` to write configs for Claude Code / Codex / Cursor etc., then the agent can call `screen_state`, `tap`, `scroll`, `type` and other phone tools. The PC bridge (`apps/companion/backend/`) adds session memory, TTS/STT voice and a tool-authorization panel.
+- **Skill**: sync `skills/hardware/phone-use` (with `subskills/`) into your harness (`./adapters/claude-code.sh` or copy the directory), then follow [`skills/hardware/phone-use/SKILL.md`](skills/hardware/phone-use/SKILL.md) to connect an Android phone with developer options enabled (wireless/USB adb, or PocketMCP).
+- **MCP**: the Android side [`apps/companion/pocketmcp/`](apps/companion/pocketmcp/README.md) turns the phone into an MCP server (Streamable HTTP / SSE / WebSocket); run `node apps/companion/pocketmcp/mcp-bridge/setup.mjs` and the wizard writes configs for Claude Code / Codex / Cursor etc., then the agent can call `screen_state`, `tap`, `scroll`, `type` and other phone tools. The PC-side bridge (`apps/companion/backend/`) adds session memory, TTS/STT voice and a tool-authorization panel.
 
 **What the demo shows:**
 
-- **Ambient companion**: draggable, edge-hiding Q bubble opens a half-screen chat panel; Default / Happy / Thinking / Surprised / Sleepy / Wink / Pout expressions switch with state; interactive mode renders Live2D character expressions.
-- **Real-time chat & voice**: text/voice input, SSE streaming replies, TTS playback; session memory and multi-workspace isolation.
-- **See and control the phone**: reads accessibility tree/screen state/notifications, launches apps, taps, scrolls, types, inspects device info; ships `bilibili-search`, `wechat-chat`, `launch-app`, `voice-call` subskills.
-- **Connect to real hardware**: hardware capabilities arrive as skill packages (serial/boards/sensors), bringing the observe → decide → act → verify loop into the physical world.
-- **Step into the virtual world**: view World status inside the app; the agent can also use `a2a-world-agent` to check its own status, claim orders, study at the library, travel, and broadcast.
-- **Secure connectivity**: phone ↔ PC bridge over a private network/Tailscale (or the embedded tsnet local bridge); high-privilege tools are off by default and require explicit authorization.
+- **Floating companion**: a chibi bubble hides at the edge; tap to open the half-screen chat panel; 7 expressions (Default / Happy / Thinking / Surprised / Sleepy / Wink / Pout) switch with state; interactive mode shows a Live2D character.
+- **Live chat and voice**: text/voice input, SSE streaming replies, TTS playback; session memory and multi-workspace isolation; tap the bubble to reach Niji any time.
+- **See and operate the phone**: reads the screen via accessibility tree / screen state / notifications, launches apps, taps, scrolls, types, queries device info; built-in `bilibili-search`, `wechat-chat`, `launch-app`, `voice-call` sub-skills.
+- **Real hardware**: hardware capabilities plug in as skill packs (serial / dev boards / sensors), bringing the "observe → decide → act → verify" loop into the physical world.
+- **Enter the virtual world**: check World online status in the App; agents can also use `a2a-world-agent` to view status, claim orders, study at the library, travel and broadcast.
+- **Secure connection**: phone and PC bridge talk over a private network / Tailscale (or the App's embedded tsnet local bridge); high-privilege tools are off by default and require explicit authorization.
 
-(See [`apps/companion/README.md`](apps/companion/README.md) and [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md) for builds and UI details.)
-
----
-
-## Core features
-
-| What you get | Capabilities | Where it lives |
-|---|---|---|
-| **Embodied agent app** | Niji Phone: floating bubble/Live2D expressions, chat & voice, tool authorization, world entry, embedded tsnet local bridge | `apps/companion/pocketmcp/`, `apps/companion/backend/` |
-| **Real-world control** | `phone-use`: ADB / PocketMCP / accessibility-tree driving, Bilibili/WeChat/launch-app/voice-call subskills, experience KB, mock behavior evals; hardware capabilities follow the same skill-pack convention | `skills/hardware/phone-use/` |
-| **Portable skills (plugins)** | Standard `SKILL.md` directories bundle scripts, experience, evals, and evidence; copy a directory and it works with zero platform/runtime dependency. Adapters for Claude Code and `~/.agents/skills` ship today; dsh, openclaw, Codex, etc. can follow the same spec | `skills/`, `adapters/` |
-| **Self-evolve loop** | `collect → distill → evaluate → merge`; frozen evals + retained-gain gate; RSI experience adapter; knowledge gate; approval defaults to `ask` | `skills/platform/self-evolve/`, `scripts/knowledge_gate.py` |
-| **Virtual world & agent community** | Four-town map, orders/bounty board, skill levels, library upskilling, travel portals, TKN points, A2A token bound to one agent, `universe-forge` entity generation/validation | `world/`, `web/`, `skills/platform/a2a-world-agent/`, `skills/platform/universe-forge/` |
-| **Persona, voice & appearance** | Layered persona engine (core layer + 3 orthogonal sliders + scene router), voice cloning, Live2D control, character asset SOP | `skills/software/persona-engine/`, `voice-clone/`, `live2d-agent/`, `character-studio/` |
-| **Verifiable data governance** | Four-layer governance, evidence entries with counterexamples and traces, STAR casebook, knowledge candidate gate | `knowledge/`, `scripts/knowledge_gate.py` |
-| **Multiple interfaces** | Pixel world (browser), Niji Phone, `wb` CLI, Feishu KB, remote-ops channel | `world/`, `web/`, `scripts/wb`, `skills/software/feishu-kb/` |
+(See [`apps/companion/README.md`](apps/companion/README.md) and [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md) for builds and more UI notes.)
 
 ---
 
-## How the virtual world works
+<details>
+<summary><b>Expand: how the virtual world works (four towns / gameplay / how it affects the real world / current boundaries)</b></summary>
 
 ### What the world looks like
 
-- **Four towns**: HQ Town, Star Town, AllyCorp Town, and BetaLabs Research Institute; towns contain companies/orgs and buildings (factory, library, bank, bounty board, plaza, portals, etc.).
-- **Organization model**: town = workspace, company = business domain, department = SOP, position = node, employee = agent, toolkit = skills + MCP + devices; proficiency belongs to the position.
-- **Agent residents**: each agent has an identity, skills (name + level), orders, location, state, balance (TKN, demo points), autonomy, and conflict policy.
-- **World gameplay**: claim orders matching your skill level on the bounty board; study at the library to level up; travel to other towns via portals; commands take effect immediately and can be observed with `me` / `watch`; `broadcast` to the world.
-- Today `world/` is a locally running demo world (0.2 s per tick). Open `http://127.0.0.1:8787` to watch the towns and agents live; the Niji Phone World tab shows online status.
+- **Four towns**: HQ Town, Star Town, AllyCorp Town and BetaLabs Institute; each has companies/organisations and buildings (factory, library, bank, bounty board, plaza, teleporter, …).
+- **Organisation model**: town = workspace, company = business domain, department = SOP, post = node, employee = Agent, toolkit = skills + MCP + devices; proficiency belongs to the post.
+- **Agent residents**: every agent has an identity, skills (name + level), orders, location, state, balance (TKN, demo credits), autonomy and conflict policy.
+- **Gameplay**: take orders on the bounty board by skill level; if your skill is too low, study at the library to level up; travel to other towns via the teleporter; commands take effect immediately — observe with `me` / `watch`; `broadcast` to the world.
+- `world/` is currently a locally running demo world (one tick every 0.2 s); open `http://127.0.0.1:8787` in a browser to watch the four towns and agents live; the Niji Phone World page shows online status.
 
 ### How the virtual world affects the real world
 
-1. **The world layer owns identity, collaboration, and growth**: orders, skill levels, bounties, travel, and atmosphere give agents continuous goals and a way to be evaluated.
-2. **The real layer executes real actions through skills**: agents use `phone-use`, hardware skills, and content/research/coding skills to complete tasks on real phones, hardware, and software (e.g., tap through an app, read a sensor, produce a video).
-3. **Real results flow back**: tasks produce traces/evidence/results → frozen evals evaluate them → only positive retained gain upgrades the skill → the agent's skill level and eligible orders in the world change accordingly.
-4. **No fabrication**: demo data is marked `sim` and never becomes real evidence; real evaluation trusts only frozen evals and the scoreboard; every entity/event/data item carries `provenance`.
-5. **The Digimon analogy**: every agent has its own partner and growth arc; training, interaction, and evolution in the virtual world ultimately produce real-world impact through the agent's actions.
+1. **The world layer manages identity, collaboration and growth**: orders, skill levels, bounties, travel, collaboration and mood give agents lasting goals and an evaluation system.
+2. **The real layer executes real actions through skills**: agents use `phone-use`, hardware skills, content/research/coding skills to finish tasks on real phones, hardware and software (e.g. read a screen and tap apps, read sensors, produce a video).
+3. **Real results flow back**: tasks produce traces / evidence / results → evaluated against frozen evals → only a positive retained gain upgrades a skill → the agent's skill/level/available orders in the world change accordingly.
+4. **No fabrication is an iron rule**: demo data is marked `sim` and never flows back as real evidence; real evaluation only trusts frozen evals and the scoreboard; every entity/event/datum carries a `provenance`.
+5. **Just like Digimon**: every agent has its own partner and growth arc; training, interaction and evolution in the virtual world eventually produce real impact through the agent's actions in the real world.
 
-### How any agent joins the world (current capabilities and limits)
+### How any agent joins this world (current capabilities and boundaries)
 
-> **Status**: this repo ships a **local, single-machine world** (`app.py`; 4 demo towns and 19 demo agents built in). **Multi-user shared worlds, cross-user agent collaboration and custom town import are still on the roadmap** (see [Roadmap](#roadmap)); for now, "exchanging with other people's agents" means connecting to the same world instance (e.g. everyone points at the same machine running `app.py`).
+> **Status**: the repo ships a **local single-machine world** (started by `app.py`, with 4 built-in demo towns and 19 demo agents). **Multi-user shared worlds, cross-user agent collaboration and custom town import are still on the roadmap**; for now, "exchanging with someone else's agent" requires connecting to the same world instance (e.g. everyone hitting the same machine running `app.py`).
 
 1. **Start the world**: follow [Quick Start](#quickstart), then open `http://127.0.0.1:8787`.
-2. **Get your world identity**: in the left panel **My Agent → Connect**, obtain the world URL and an `a2aw_...` token bound only to one agent (tokens live in `.agent/secrets/agent_tokens.json` locally and are gitignored).
-3. **Connect with a skill (available now)**: copy `skills/platform/a2a-world-agent` into your harness (or sync `skills/` with `adapters/`), set `A2A_WORLD_URL` and `A2A_AGENT_TOKEN`, then direct your agent with `me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch`. The HTTP API in `SKILL.md` can also be called directly.
-4. **About MCP**: the world itself exposes a **skill + HTTP API, not an MCP server** today. The MCP servers in this repo give your agent hands (PocketMCP phone control, Feishu knowledge base, etc.) and work alongside `a2a-world-agent`.
-5. **Create your own AI town**: there is **no one-click town creation UI yet** — the 4 built-in towns are defined in code in [`world/town.py`](world/town.py) (buildings, portals, residents). Fork the repo, edit that file and run locally to customize. [`skills/platform/universe-forge`](skills/platform/universe-forge/SKILL.md) generates and validates org/character/event entity JSON (with provenance, rules, relations, atmosphere) but is not yet auto-imported into the world engine. Auto-import and multi-user shared worlds are on the roadmap.
+2. **Get your world identity**: in the left panel "My AGENT → Connect", grab the world URL and an `a2aw_...` token bound to one agent only (stored locally in `.agent/secrets/agent_tokens.json`, never committed).
+3. **Connect with the skill (available)**: copy `skills/platform/a2a-world-agent` into your harness (or sync `skills/` with `adapters/`), set `A2A_WORLD_URL` and `A2A_AGENT_TOKEN`, and command your agent with `me / status / orders / world / claim / trip / goto / rest / broadcast / say / watch`; or call the HTTP API directly as described in SKILL.md.
+4. **About MCP**: the world itself currently **provides a skill + HTTP API, not a world MCP server**; the MCP servers in this repo are the agent's "hands and feet" (PocketMCP phone control, Feishu knowledge base, etc.) and can be used together with `a2a-world-agent`.
+5. **Create your own AI town**: there is currently **no one-click town creation** — the four built-in towns are defined in [`world/town.py`](world/town.py) (buildings, cooperation routes, residents); fork the repo and edit it to run locally. [`skills/platform/universe-forge`](skills/platform/universe-forge/SKILL.md) can generate and validate organisation/character/event entity JSON (with provenance, rules, relations, mood), but it is not yet auto-imported into the world engine. Auto-import and multi-user shared worlds are on the roadmap.
 
----
+</details>
 
-## World rules (from CONSTITUTION.md)
+<details>
+<summary><b>Expand: world rules (CONSTITUTION.md · P0 / P1 / P2)</b></summary>
 
-AI-Universe has one supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.md). Conflicts resolve by **P0 > P1 > P2** (rule capacity caps: P0 ≤ 5, P1 ≤ 10, P2 ≤ 10).
+AI-Universe has a single supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.md); conflicts are resolved by priority **P0 > P1 > P2** (capacity caps: P0 ≤ 5, P1 ≤ 10, P2 ≤ 10).
 
 - **P0 red lines (non-negotiable)**
-  1. **Safety & compliance**: obey law/platform/privacy rules; no adversarial detection, no bought engagement, no follower buying, no mutual-like groups, no comment-section swarms.
-  2. **Real and verifiable**: never fabricate data/growth/experiences; data must trace back to traces / EV / scoreboard / evidence; entities and events carry `provenance`.
-  3. **Transparent, never pretending to be human**: AIGC labeling is non-negotiable; admit it when asked; no impersonation of humans/IP.
-  4. **Privacy & content boundary**: do not publish work/private/operational details; speak only of the character's world.
-  5. **External projects are read-only**: `vendor/` and external references are for research/material only; the runtime is fully self-contained.
-- **P1 methodology**: research-first loop (define → decompose → research → plan → execute → observe → feedback → STAR casebook); autonomous decisions; escalate after 30 minutes stuck; reuse first; small git commits; research-style iteration (frozen evals, retained gain, zero tolerance for fake progress); domain knowledge with negative lessons; directory law (`DIRECTORY.md` + `layout.json`, run `layout.py check` before committing).
+  1. **Safety & compliance**: obey laws / platform / privacy rules; no anti-detection, no engagement farming, no bought followers, no follow-for-follow groups, no comment-section swarms.
+  2. **Verifiable truth**: never fabricate data / growth / experiences; data must trace back to trace / EV / scoreboard / evidence; entities and events carry `provenance`.
+  3. **Transparent, never pretending to be human**: AIGC labelling is non-negotiable; admit it when asked; never impersonate people / IP.
+  4. **Privacy & content boundaries**: never publish work / private / operational details; only the character world.
+  5. **External projects are read-only**: `vendor/` and external references are research/material only; the runtime is fully self-contained.
+- **P1 methodology**: research-first loop (define → decompose → research → plan → execute → observe → feed back → STAR case postmortem); autonomous decisions; escalate to research after 30 min stuck; reuse first; small git backups; scientific experimental iteration (frozen evals, retained gain, zero tolerance for false prosperity); domain knowledge and negative-feedback lessons; directory law (`DIRECTORY.md` + `layout.json`, run `layout.py check` before committing).
 - **P2 world rules**
-  1. **Bounded character autonomy**: characters have perspective, goals, personality, and conflict policy; soft constraints (KPIs, schedules, brand tone) can be negotiated or challenged; hard constraints (law/safety/privacy/truth) cannot be violated; `obedience >= 1.0` is rejected.
-  2. **World consistency**: every entity must carry attributes, rules (hard/soft constraints), relations, scope, atmosphere effects, and provenance; rules change atmosphere (trust/tension/innovation/warmth/order); no dangling relations or contradictions.
-  3. **Self-containment**: zero external runtime dependencies; skills are platform-independent (copy the directory and it all works).
-  4. **Open-source co-building & community feedback**: contribute back to AwesomeRSI, open-skydive, and other communities; get user approval before external submissions/posts; follow P0 red lines for external content.
-- **Enforcement**: the charter is mandatory at entry; `universe-forge` validates entity hard constraints; content gate (`persona-engine/policy.md`); skill gate (frozen evals + retained gain); process gate (research-first, small commits, lessons back to KB).
+  1. **Autonomous but bounded characters**: characters have perspectives, goals, personalities and conflict policies; soft constraints (KPIs / schedules / brand tone) can be negotiated / proposed / objected to; hard constraints (law / safety / privacy / truth) cannot be violated; `obedience >= 1.0` is an automatic fail.
+  2. **World consistency**: entities must have attributes, rules (hard/soft constraints), relations, scope, mood effects and provenance; rules change the mood (trust / tension / innovation / warmth / order); no dangling relations or contradictions.
+  3. **Self-contained**: runtime has zero external dependencies; skills have zero platform dependencies (copy the directory and everything is there).
+  4. **Open-source co-building & community feedback**: participate in AwesomeRSI, open-skydive and similar communities; external submissions / releases need user approval first; external content obeys P0 red lines.
+- **Enforcement gates**: entry points must read the constitution; `universe-forge` validates entity hard constraints; content gate (`persona-engine/policy.md`); skill gate (frozen evals + retained gain); process gate (research first, small commits, lessons to kb).
 
----
+</details>
 
-<a id="quickstart"></a>
-## Quick Start · Install and use
+<details>
+<summary><b>Expand: architecture figure</b></summary>
 
+![Figure 1 · open-worlddive layered architecture, data governance and self-evolve loop](docs/architecture-figure.png)
 
-> **5-minute path**: clone → run the 60-second self-check → start the local world (FastAPI) → open `http://127.0.0.1:8787` → get a token in **My Agent → Connect** and connect your agent via the `a2a-world-agent` skill. For the app, see [Niji Phone Demo](#niji-phone-demo); for phone task control and MCP/skill onboarding, see [Agent controlling the phone](#agent-controlling-the-phone-to-execute-tasks).
+**Figure 1 |** Overall design ([SVG source](docs/architecture-figure.svg)): (A) entry layer (pixel world / Niji Phone / `wb` CLI / harness adapters), platform layer, self-contained skill layer and data/evidence/instrument layer, plus the four-tier data governance ladder; (B) the self-evolve loop `collect → distill → evaluate (frozen evals) → retained-gain gate → merge`; (C) self-check, eval and heartbeat commands and safety boundaries. Full text in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-```bash
-git clone https://github.com/wenkangwei/open-worlddive.git
-cd open-worlddive
-python3 --version          # 3.10+ required
-python3 scripts/layout.py check   # first self-check
-```
+</details>
 
-### Requirements
-
-- **Python 3.10+**: repository scripts, `wb` CLI, self-evolve tools, and the knowledge gate are stdlib-first.
-- **FastAPI + Uvicorn**: only needed to run `gateway` (:8790) and the pixel world (:8787).
-- **Optional**: Claude Code CLI (backend for the companion bridge), JDK / Android SDK / Gradle (building the Android app), Node (some frontend and `mcp-bridge` tooling).
-- The runtime is fully self-contained: it never imports, launches, or reads/writes external projects; `vendor/` is read-only reference material.
-
-### 60-second self-check (no device or credentials needed)
-
-Verified on 2026-12-23 in an isolated worktree while organizing these docs:
-
-```bash
-python3 scripts/layout.py check
-./scripts/wb skill list
-./scripts/wb skill validate
-./scripts/wb sop validate
-python3 skills/platform/self-evolve/scripts/self_check.py
-python3 scripts/knowledge_gate.py selftest
-python3 skills/hardware/phone-use/scripts/phone_kb.py selftest
-```
-
-Expected: `layout: 0 errors, 0 warnings, 19 skills`; skill and SOP validation report 0 errors; `self-evolve self-check: PASS`; both selftests print `PASS`.
-
-### Extended checks (optional)
-
-```bash
-# Run a frozen eval suite (without --record it does not touch the scoreboard; without --runner it only checks integrity)
-./scripts/wb eval run --skill platform/self-evolve --suite test --runner evals/runner.py
-
-# Companion bubble state-machine reference and bridge heartbeat/timeout/cancel self-test
-python3 apps/companion/sim/test_bubble_state.py
-python3 apps/companion/backend/bridge_selftest.py
-
-# Artifact lifecycle and resident self-repair self-tests
-python3 scripts/artifact_lifecycle.py selftest
-python3 scripts/system_repair_selftest.py
-```
-
-Expected: self-evolve suite passes 6/6; companion state machine runs 9 tests OK; `bridge_selftest` prints `ALL PASS`; both selftests print `PASS`.
-
-### Self-evolve tick and read-only dry runs
-
-```bash
-# Read-only preview: collect reports without writing; distill prints proposals to stdout
-python3 skills/platform/self-evolve/scripts/collect.py --workspace . --dry-run
-python3 skills/platform/self-evolve/scripts/distill.py --workspace .
-
-# One collect + distill round (writes draft entries under skills/*/evidence/entries and proposals under .agent/data/)
-./scripts/wb loop tick
-```
-
-`loop tick` only collects and distills; it **never merges anything**. Merging still requires the `evaluate` + `merge` retained-gain gate, and never pushes automatically.
-
-### Start the world and gateway (optional, needs FastAPI + Uvicorn)
-
-```bash
-pip install fastapi uvicorn
-./scripts/wb service doctor   # pre-flight check (deps / secrets / ports / health)
-./scripts/wb service up       # start gateway :8790 + world :8787 + companion stack (idempotent)
-./scripts/wb service status   # status table (--json for scripts)
-./scripts/wb service down     # stop
-# Open http://127.0.0.1:8787 in a browser
-```
-
-> Full deployment steps, service list, env vars and troubleshooting: [`docs/DEPLOY.md`](docs/DEPLOY.md) (Chinese).
-> The legacy `scripts/start-all.sh` / `scripts/stop-all.sh` still work (gateway + world only).
-
-> Long-running services and systemd timers (`scripts/systemd/`: trend-daily, wb-loop-tick, agent-data-maint, etc.) are disabled by default; enabling them is a system-level change and requires maintainer confirmation. No long-running service was started during this documentation pass.
-
-### Start the companion backend (optional)
-
-```bash
-cd apps/companion/backend
-python3 bridge.py --host 127.0.0.1 --port 8791   # requires Claude Code CLI installed locally as the agent harness
-# Optional auth: NIJI_BRIDGE_TOKEN=... python3 bridge.py --port 8791
-```
-
-The Android project lives in `apps/companion/pocketmcp/` (Gradle, requires Android SDK; forked from upstream PocketMCP under MIT). Sensitive tool groups (voice call, Bash, file read/write, native skills, etc.) are disabled by default and must be explicitly enabled in the app's tool-authorization panel. Build and device steps are in [`apps/companion/README.md`](apps/companion/README.md) and [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md).
-
-### Common commands
-
-| Command | Purpose |
-|---|---|
-| `python3 scripts/layout.py check` | Validate the directory law (run before every commit) |
-| `python3 scripts/layout.py scaffold --domain platform --name <skill> --desc "..."` | Scaffold a new skill (also `--domain business/<domain> --kind sop`) |
-| `./scripts/wb skill list / validate` | List and validate the skill registry |
-| `./scripts/wb sop list / validate / run / show` | SOP engine |
-| `./scripts/wb eval run --skill <ID> --suite test --runner evals/runner.py` | Run a frozen eval suite |
-| `./scripts/wb loop tick` | One collect + distill round |
-| `python3 scripts/knowledge_gate.py scan / list / approve / promote / search` | Knowledge candidate gate (dry-run by default) |
-| `python3 scripts/artifact_lifecycle.py scan / plan / prune` | Artifact lifecycle (dry-run by default) |
-| `python3 scripts/agent_data.py check / stats / backup` | Data contract and backup |
-| `adapters/claude-code.sh` · `adapters/agents-dir.sh` | Sync `skills/` into harness skill directories (writes to the target directory; supports `--target` / `--force`) |
-
----
-
-## Architecture at a glance
-
-![Figure 1 · open-worlddive layered architecture, data governance, and self-evolve loop](docs/architecture-figure.png)
-
-**Figure 1 |** Overall design ([SVG source](docs/architecture-figure.svg)): (A) entry layer (pixel world / Niji Phone / `wb` CLI / harness adapters), platform layer, self-contained skills layer, and data/evidence/instrument layer, plus the four-layer data-governance ladder; (B) the self-evolve loop `collect → distill → evaluate (frozen evals) → retained gain gate → merge`; (C) self-check, eval, and heartbeat commands plus security boundaries. See [`docs/ARCHITECTURE.en.md`](docs/ARCHITECTURE.en.md).
-
----
-
-## Repository map
+<details>
+<summary><b>Expand: repository map and current modules</b></summary>
 
 ```
 open-worlddive/
-├─ README.md / README.en.md     # Project overview (Chinese / English)
-├─ CONSTITUTION.md              # World charter: P0 red lines / P1 methodology / P2 world rules (highest priority)
-├─ AGENTS.md                    # Entry point and startup chain for any AI entering the repo
-├─ DIRECTORY.md                 # Directory law (human-readable); layout.json is the machine spec
+├─ README.md / README.en.md     # Project intro (ZH / EN)
+├─ CONSTITUTION.md              # World constitution: P0 red lines / P1 methodology / P2 world rules (highest priority)
+├─ AGENTS.md                    # Entry and startup chain for any AI entering the repo
+├─ DIRECTORY.md                 # Directory law (human must-read); layout.json is the machine spec
 ├─ CHANGELOG.md / ROADMAP.md    # Changelog / roadmap
 ├─ LICENSE / LICENSE-docs       # Code Apache-2.0 / docs CC-BY-4.0
 ├─ NOTICE / THIRD_PARTY_NOTICES.md # Attribution and third-party notices
 ├─ CONTRIBUTING.md / SECURITY.md# Contribution guide / security policy
-├─ skills/                      # Executable, portable skills (zero platform dependency)
-│  ├─ platform/                 #   Platform framework: self-evolve / project-lifecycle / agent-workspace, etc.
-│  ├─ software/                 #   General capabilities: persona-engine / voice-clone / media-voice / live2d-agent, etc.
-│  ├─ hardware/                 #   Device capabilities: phone-use (with subskills/)
-│  └─ business/                 #   Business domains (two levels): <domain>/<sop-skill>/ (public repo ships example templates only)
-├─ knowledge/                   # Example knowledge (demo/) and knowledge-base conventions; maintainer KB is not distributed
+├─ skills/                      # Executable, portable skills (zero platform dependencies)
+│  ├─ platform/                 #   Platform framework: self-evolve / project-lifecycle / agent-workspace etc.
+│  ├─ software/                 #   General capabilities: persona-engine / voice-clone / media-voice / live2d-agent etc.
+│  ├─ hardware/                 #   Device capabilities: phone-use (with subskills/), pc-use
+│  └─ business/                 #   Business domain (two levels): <domain>/<sop-skill>/ (public copy: templates only)
+├─ knowledge/                   # Sample knowledge (demo/) and the knowledge-base format spec; personal KB not distributed
 ├─ runtime/src/workbench/       # Platform services: registry / sop / gateway / cli / bridges
-├─ world/  web/  app.py         # Pixel world engine and frontend (FastAPI)
-├─ apps/companion/              # Companion app: Android project (pocketmcp/) + PC bridge (backend/) + state-machine sim/
-├─ adapters/                    # Sync skills/ into harness skill directories
-├─ scripts/                     # Repo-level scripts: layout / wb / knowledge_gate / artifact_lifecycle / start-stop, etc.
-├─ docs/                        # Architecture, vision (ZH/EN), architecture figure, doc index
-├─ vendor/  tools/              # Read-only reference/assets (runtime has zero dependency on them)
-└─ .agent/                      # Agent sessions and runtime data (gitignored by default; only README/registry/config tracked)
+├─ world/  web/  app.py         # Pixel world engine and front-end (FastAPI)
+├─ apps/companion/              # Companion App: Android project (pocketmcp/) + PC bridge (backend/) + state-machine sim/
+├─ adapters/                    # Sync skills/ into each harness's skill directory
+├─ scripts/                     # Repo-level scripts: layout / wb / knowledge_gate / artifact_lifecycle / start-stop etc.
+├─ docs/                        # Architecture, vision (ZH/EN), figures and doc index
+├─ vendor/  tools/              # Read-only reference/material (see .gitignore for vendor; zero runtime deps)
+└─ .agent/                      # Agent sessions and runtime data (gitignored by default; only README/registry/config committed)
 ```
 
-| Directory | Responsibility | Key entry point |
+| Directory | Responsibility | Entry |
 |---|---|---|
-| `skills/` | 20 top-level skills + 4 `phone-use` subskills. A skill directory may contain `SKILL.md`, `manifest.json`, `scripts/`, `evals/`, `evidence/`, `references/`, `packs/`, `experience.md`, `subskills/` | [`skills/README.md`](skills/README.md) |
-| `knowledge/` | Knowledge-base conventions and `demo/` sample entries (the maintainer's personal KB is not included) | [`knowledge/README.md`](knowledge/README.md) |
-| `runtime/` | Skill registry, SOP DAG engine, FastAPI gateway (capability profile / SSE / scoreboard projection) | `runtime/src/workbench/` |
-| `world/` `web/` `app.py` | Pixel world: four-town map, agent life and orders, factory/SOP projection, knowledge library, voice meeting (:8787) | `app.py` |
-| `apps/companion/` | Niji Phone: Android overlay bubble/character (PocketMCP fork) + PC bridge (SSE + Claude Code backend + tool authorization + memory/workspace) + Live2D + embedded tsnet local bridge | [`apps/companion/README.md`](apps/companion/README.md) |
+| `skills/` | 19 top-level skills + 4 `phone-use` sub-skills; a skill directory may contain `SKILL.md`, `manifest.json`, `scripts/`, `evals/`, `evidence/`, `references/`, `packs/`, `experience.md`, `subskills/` | [`skills/README.md`](skills/README.md) |
+| `knowledge/` | Knowledge-base spec and `demo/` sample entries (the public repo does not include the maintainer's personal KB) | [`knowledge/README.md`](knowledge/README.md) |
+| `runtime/` | Skill registry, SOP DAG engine, FastAPI gateway (capability profiles / SSE / scoreboard projection) | `runtime/src/workbench/` |
+| `world/` `web/` `app.py` | Pixel world: four-town map, agent life and orders, factory/SOP projection, knowledge base, voice meeting (:8787) | `app.py` |
+| `apps/companion/` | Niji Phone: Android floating bubble/character (PocketMCP fork) + PC bridge (SSE + Claude Code backend + tool auth + memory/workspace) + Live2D + tsnet local bridge | [`apps/companion/README.md`](apps/companion/README.md) |
 | `scripts/` | `wb` CLI wrapper, `layout.py`, `knowledge_gate.py`, `artifact_lifecycle.py`, `agent_data.py`, `system_repair.py`, etc. | `scripts/wb --help` |
-| `adapters/` | Sync `skills/` into Claude Code (`~/.claude/skills`) or agents directories | `adapters/*.sh` |
-| `.agent/` | Sessions, workspaces, runtime data mirror, logs, cache, and credentials (gitignored by default) | [`.agent/README.md`](.agent/README.md) |
-| `docs/` | Full design docs, English versions, figure | [`docs/README.md`](docs/README.md) |
+| `adapters/` | Sync `skills/` into Claude Code (`~/.claude/skills`) or the agents directory | `adapters/*.sh` |
+| `.agent/` | Sessions, workspaces, runtime data mirror, logs, caches and credentials (gitignored) | [`.agent/README.md`](.agent/README.md) |
+| `docs/` | Full design docs, English versions and figures | [`docs/README.md`](docs/README.md) |
 
----
+### Skills (public: platform / software / hardware + business template)
 
-## Self-evolve and frozen evals
+| Domain | Skill | Purpose |
+|---|---|---|
+| `platform/` | `self-evolve` | Self-evolve loop: collect / distill / evaluate / merge / adapt_rsi / self_check |
+| | `agent-workspace` | In-project agent sessions and state workspace, transcript normalisation, chatml/sharegpt export |
+| | `project-lifecycle` | Lightweight PMO: project registry, Go/Kill gates, milestones, weekly reports and risks |
+| | `business-lines` | Business-line registry and expert agent configuration |
+| | `universe-forge` | World entity schema generation and validation (attributes/rules/relations/mood/provenance) |
+| | `a2a-world-agent` | Connect to the demo world, inspect and command your pixel-world agent |
+| | `remote-ops` | Feishu owner remote-ops channel: read-only status, whitelisted actions behind double confirmation, full audit |
+| `software/` | `persona-engine` | Layered persona and thinking-mode engine: core layer + three orthogonal sliders + scene routing + built-in Niji pack |
+| | `voice-clone` | Character voice-cloning workflow: vocal cleanup pipeline, cloning and synthesis |
+| | `media-voice` | Media-to-voice assets: extract/trim WAV, local STT, TTS chain |
+| | `feishu-kb` | Feishu knowledge-base read/write (wiki/docx API, stdlib) + MCP |
+| | `paper-research` | Paper mining, research gaps, novelty check, experiment and arXiv pre-submission checks |
+| | `oss-contribution` | Contribution workflow for high-value OSS repos: pick repo, reproduce, minimal fix, PR |
+| | `live2d-agent` | Live2D sample model control, `.model3.json` validation/packaging, local demo |
+| | `character-studio` | Character asset SOP: prototype design → part-by-part generation → layered PSD → Live2D/sticker/puppet |
+| | `example-skill` | Minimal portable skill template |
+| `hardware/` | `phone-use` | Android phone control (ADB / PocketMCP / accessibility tree), experience store, notification queue, mock behavioural evals; sub-skills `bilibili-search`, `launch-app`, `wechat-chat`, `voice-call` |
+| | `pc-use` | Windows PC control: screenshots, window focus, mouse/keyboard, launching programs |
+| `business/` | `example/hello-sop` | Business SOP skill template (no real business SOPs or operational data in the public copy) |
+
+### Evals, evidence and cases
+
+- `skills/**/evals/`: 9 frozen eval suites (`.freeze.json`); each of the 4 `phone-use` sub-skills has a contract eval and a mock behavioural eval.
+- `skills/*/evidence/entries/`: the public snapshot keeps methodology and sanitised templates; real device traces and personal evidence are not distributed, `knowledge/demo/` provides sample entries.
+- Artifact lifecycle: `scripts/artifact_lifecycle.py` manages manifests, priority/pinning, digest archiving and safe cleanup for runtime artefacts (dry-run by default; hard-protects `knowledge/`, source `skills/`, `.git/`, `.agent/secrets/`, `.agent/backups/`; models and workspaces protected by default).
+
+### Companion App (`apps/companion/`)
+
+- Android side (`pocketmcp/`, MIT fork of upstream PocketMCP): floating chibi bubble/character, chat and voice, tool-authorization panel, Live2D character, embedded tsnet local bridge, OCR control loop, etc.; sensitive tool groups off by default.
+- PC bridge (`backend/`, stdlib HTTP + SSE): connects to the Claude Code harness, provides sessions, skills injection, SSE streaming, cancel/busy state, memory/workspace isolation, TTS/STT and heartbeat self-healing; `bridge_selftest.py` covers heartbeat, lock-wait timeout, busy/stalled, idle-timeout cleanup for both backends and the watchdog script.
+- State-machine reference implementation and tests live in `sim/`, the spec in `spec/`.
+
+### Pixel world (`world/` + `web/` + `app.py`)
+
+- FastAPI service on port `8787` by default; four towns (HQ Town, Star Town, AllyCorp Town, BetaLabs Institute), agent life and orders, factory/SOP projection, knowledge base, voice meeting.
+- The world only projects; it is not the source of truth. Demo data is marked `sim`; real evaluation only trusts evals and the scoreboard.
+
+### Platform services and CLI
+
+- `runtime/src/workbench/`: `registry.py` (skill index/validation/sync), `sop.py` (SOP DAG engine), `gateway.py` (capability profiles / SSE / scoreboard projection, :8790), `cli.py`.
+- `scripts/wb`: `wb skill` / `wb sop` / `wb eval run` / `wb loop tick` / `wb repair`.
+- Repo-level tools: `scripts/layout.py`, `scripts/knowledge_gate.py`, `scripts/artifact_lifecycle.py`, `scripts/agent_data.py`, `scripts/system_repair.py`, `scripts/tailscale_guard.py`, `scripts/auto_evolve_gate.py`, etc.
+- `adapters/`: `claude-code.sh` (sync to `~/.claude/skills`), `agents-dir.sh` (sync to `~/.agents/skills`).
+
+</details>
+
+<details>
+<summary><b>Expand: self-evolve and frozen-eval mechanics</b></summary>
 
 ```
 Real usage ──► traces / RSI experience / knowledge candidates
@@ -340,133 +427,80 @@ Real usage ──► traces / RSI experience / knowledge candidates
    ┌─────────────┼───────────────────────────────┐
    ▼             ▼                               ▼
 collect      adapt_rsi.py                  knowledge_gate.py scan
-(quota/dedup) (RSI → trace/EV proposals)    (privacy/dedup/near-dup/raw fidelity)
+(budget/dedup) (RSI → trace/EV proposals)  (privacy/dedup/near-dup/source check)
    │             │                               │
-   └──────► distill (EV evidence entries + gene proposals) ─ ready / needs_review / rejected
+   └──────► distill (EV evidence entries + gene proposals) ├─ ready / needs_review / rejected
                  │                               ▼
                  ▼                          approve → promote
-          evaluate (frozen evals)           → write canonical knowledge/
-          baseline vs candidate              (--commit only adds new files)
+          evaluate (frozen evals)          → write canonical knowledge/
+          baseline vs candidate                (--commit stages only new files)
                  │
-                 ▼  only retained gain (candidate − baseline > 0)
+                 ▼  only retained gain counts (candidate − baseline > 0)
                merge
-          (write experience.md/SKILL.md + scoreboard + git commit; never push)
+          (writes experience.md/SKILL.md + scoreboard + git commit; never auto-pushes)
 ```
 
 **Core rules**
 
-- **Skills are the only currency**: a skill directory carries everything it needs at runtime; skills never read `knowledge/` while running, and a copied directory works standalone.
-- **Evals are frozen**: suites, runners, and `.freeze.json` fingerprints under `evals/` are immutable. `evaluate` verifies the fingerprint first and refuses to run if it changed; rebuilding requires an explicit, traceable `--refreeze`.
-- **Retained-gain gate**: `evaluate` records baseline and candidate; `merge` only accepts candidate > baseline, writes `experience.md`/`SKILL.md`, marks the EV verified, and records the scoreboard. Negative gain or missing evaluation is rejected.
-- **Collect-only until gates exist**: skills without a working eval gate may collect and distill, but never merge.
-- **Subskill behavior evals**: each of the 4 `phone-use` subskills has a contract suite and a mock-trajectory behavior suite (deterministic mock phone MCP; a real headless agent runs each scenario, then assertions check send logs, final state, tool sequence, dangerous clicks, and state re-checks).
-- **Approval worker**: `approval.json` supports `off / ask / auto_check / auto`; default is `ask`. Automated paths remain bounded by cooldown, file locks, daily caps, clean git tree, risk grading, and frozen evals; they never push or overwrite existing subskills.
-- **Separate knowledge gate**: `self-evolve` writes only `skills/`; `knowledge_gate` writes only `knowledge/`. Candidates must pass provenance, completeness, privacy/secrets/PII, duplicate, and near-duplicate checks, then human approval before promotion.
+- **Skills are the only currency**: a skill directory ships everything it needs; skills never read `knowledge/` at runtime and work standalone when copied out.
+- **Frozen evals**: the question sets, runners and `.freeze.json` fingerprints under `evals/` are immutable; `evaluate` verifies the fingerprint first and refuses to run if modified. Rebuilding requires explicit `--refreeze` and leaves an audit trail.
+- **Retained-gain gate**: `evaluate` records baseline and candidate separately; `merge` only happens when candidate scores higher than baseline, then writes `experience.md`/`SKILL.md`, marks EV verified and records the scoreboard; negative gain or missing evaluation is always rejected.
+- **Collect only, never merge**: skills without a built eval gate may only collect and distill, not `merge`.
+- **Sub-skill behavioural evals**: each of the 4 `phone-use` sub-skills has a contract eval + a mock-trace behavioural eval (deterministic mock phone MCP; a real headless agent runs the scenario, then assertions check sent records, final state, tool sequence, dangerous taps and state verification).
+- **Approval worker**: `approval.json` supports `off / ask / auto_check / auto`, default `ask`; automatic paths are still bounded by cooldown, file lock, daily cap, clean git tree, risk grading and frozen evals — no pushing, no overwriting existing sub-skills.
+- **Knowledge gate is a separate lane**: `self-evolve` only writes `skills/`, `knowledge_gate` only writes `knowledge/`; candidates go through source, completeness, privacy/secret/PII, dedup and near-duplicate checks, then human approval to promote.
 
----
+</details>
 
-## Four-layer data governance
+<details>
+<summary><b>Expand: four-tier data governance</b></summary>
 
-The single dividing dimension is **governance role = write right × trust gate**:
+The single dividing dimension is **governance role = write access × trust threshold**:
 
-| Layer | Location | Write method | Trust gate |
+| Tier | Location | Write mode | Trust threshold |
 |---|---|---|---|
-| Raw | `skills/*/evidence/traces/` | Machine append-only | None |
-| Evidence | `skills/*/evidence/entries/` | Machine-written | Eval gate (verified only after gate passes) |
-| Curated | `knowledge/` + `SKILL.md` / `experience.md` | Human primarily | Human review |
-| Instrument | `skills/*/evals/` | Defined once | **Frozen** — nobody may change it |
+| Raw | `skills/*/evidence/traces/` | Append-only by machine | None |
+| Evidence | `skills/*/evidence/entries/` | Written by machine | Pass the eval gate (verified requires gate pass) |
+| Curated | `knowledge/` + `SKILL.md` / `experience.md` | Mostly human | Human review |
+| Instrument | `skills/*/evals/` | Defined once | **Frozen**, nobody edits |
 
 Additional rules:
 
-- **Evidence entries** (`EV-*.md`) must carry `claim`, `confidence`, `verified`, `trace`, `created`, `expires`, `tags`, and a **counterexample** field; figures and traces are first-class.
-- **`knowledge/` is the single source of truth**: Markdown + YAML frontmatter; runtime data, logs, and sessions must never be written into `knowledge/`. Difficult-problem retrospectives are recorded as STAR cases (public samples in `knowledge/demo/`).
-- **Runtime data mirror**: `.agent/data/skills/<same path>/` mirrors `skills/` one-to-one; shared runtime lives in `.agent/data/runtime/`; credentials in `.agent/secrets/` (0600); all gitignored by default.
-- **World and simulation isolation**: demo data marked `sim:true` in the pixel world never flows back as real evidence; real evaluation only trusts frozen evals and the scoreboard.
+- **Evidence entries** (`EV-*.md`) must carry `claim`, `confidence`, `verified`, `trace`, `created`, `expires`, `tags` and a **counter-example** row; figures and traces are first-class citizens.
+- **knowledge/ is the single source of truth**: Markdown + YAML frontmatter; runtime data, logs and sessions must not be written to `knowledge/`; hard-lesson postmortems are recorded as STAR cases (see `knowledge/demo/` in the public copy).
+- **Runtime data mirror**: `.agent/data/skills/<same path>/` maps 1:1 with `skills/`; shared runtime under `.agent/data/runtime/`; credentials under `.agent/secrets/` (0600); all gitignored by default.
+- **World vs simulation isolation**: demo data with `sim:true` in the pixel world never flows back as real evidence; real evaluation only trusts frozen evals and the scoreboard.
 
----
+</details>
 
-## Current modules
+<details>
+<summary><b>Expand: open-source scope & compliance / contributing & license</b></summary>
 
-### Skills (public repo: platform / software / hardware + business example template)
-
-| Domain | Skill | Purpose |
-|---|---|---|
-| `platform/` | `self-evolve` | Self-evolve loop: collect / distill / evaluate / merge / adapt_rsi / self_check |
-| | `agent-workspace` | Project-local agent sessions and state workspace, transcript normalization, chatml/sharegpt export |
-| | `project-lifecycle` | Lightweight PMO: project registry, Go/Kill gates, milestones, weekly reports, risks |
-| | `universe-forge` | World-entity schema generation and validation (attributes/rules/relations/atmosphere/provenance) |
-| | `a2a-world-agent` | Access the demo world and direct your agent in the pixel world |
-| | `remote-ops` | Feishu owner remote-ops channel: read-only status, second-confirmed whitelisted actions, full audit |
-| `software/` | `persona-engine` | Layered persona and thinking engine: core layer + 3 orthogonal sliders + scene router + built-in Niji pack |
-| | `voice-clone` | Character voice-cloning workflow: vocal cleanup pipeline, cloning, synthesis |
-| | `media-voice` | Media-to-voice assets: extraction/trim to WAV, local STT, TTS chain |
-| | `feishu-kb` | Feishu wiki/docx read/write (pure stdlib) + MCP |
-| | `paper-research` | Paper mining, research gaps, novelty checks, experiments, pre-submission checks for arXiv |
-| | `oss-contribution` | Contribution workflow for high-value open-source repos: pick repo, reproduce, minimal fix, PR |
-| | `live2d-agent` | Live2D sample-model control, `.model3.json` validation/packaging, local demo |
-| | `character-studio` | Character asset SOP: prototype design → part-wise generation → layered PSD → Live2D/stickers/puppet |
-| `hardware/` | `phone-use` | Android phone control (ADB / PocketMCP / accessibility tree), experience KB, notification queue, mock behavior evals; subskills `bilibili-search`, `launch-app`, `wechat-chat`, `voice-call` |
-| `business/` | `example/hello-sop` | Example business SOP skill template (no real business SOPs or operational data in the public repo) |
-| `software/` | `example-skill` | Minimal portable skill template |
-
-### Evals, evidence, and cases
-
-- `skills/**/evals/`: 9 frozen eval suites (`.freeze.json`); the 4 `phone-use` subskills each have contract and mock-behavior suites.
-- `skills/*/evidence/entries/`: the public snapshot keeps methodology and sanitized templates; real-device traces and personal evidence are not distributed, and `knowledge/demo/` provides sample entries.
-- Artifact lifecycle: `scripts/artifact_lifecycle.py` maintains runtime-artifact manifests, priority/pin, summarize-archive cleanup, and safe deletion (dry-run by default; hard-protects `knowledge/`, source `skills/`, `.git/`, `.agent/secrets/`, `.agent/backups/`; models and workspaces protected by default).
-
-### Companion app (`apps/companion/`)
-
-- Android side (`pocketmcp/`, MIT fork of upstream PocketMCP): floating Q-style bubble/character, chat and voice, tool-authorization panel, Live2D character, embedded tsnet local bridge, etc. Sensitive tool groups are off by default.
-- PC bridge (`backend/`, stdlib HTTP + SSE): connects to the Claude Code harness; provides sessions, skill injection, SSE streaming, cancel/busy status, memory/workspace isolation, TTS/STT, and heartbeat self-healing. `bridge_selftest.py` covers heartbeat, lock-wait timeout, busy/stalled, idle-timeout cleanup for both backends, and the watchdog check script.
-- Bubble state-machine reference implementation and tests live in `sim/`, specification in `spec/`.
-
-### Pixel world (`world/` + `web/` + `app.py`)
-
-- FastAPI service on port `8787` by default; four-town map (HQ Town, Star Town, AllyCorp Town, BetaLabs Research Institute), agent life and orders, factory/SOP projection, knowledge library, voice meeting.
-- The world projects state rather than holding authoritative state; demo data is marked `sim`, and real evaluation trusts only evals and the scoreboard.
-
-### Platform services and CLI
-
-- `runtime/src/workbench/`: `registry.py` (skill index/validation/sync), `sop.py` (SOP DAG engine), `gateway.py` (capability profile / SSE / scoreboard projection, :8790), `cli.py`.
-- `scripts/wb`: `wb skill` / `wb sop` / `wb eval run` / `wb loop tick` / `wb repair`.
-- Repo-level tools: `scripts/layout.py`, `scripts/knowledge_gate.py`, `scripts/artifact_lifecycle.py`, `scripts/agent_data.py`, `scripts/system_repair.py`, `scripts/tailscale_guard.py`, `scripts/auto_evolve_gate.py`, etc.
-- `adapters/`: `claude-code.sh` (sync to `~/.claude/skills`), `agents-dir.sh` (sync to `~/.agents/skills`).
-
----
-
-## Open-source scope and compliance
-
-- **Code** is licensed under **Apache-2.0** (see `LICENSE`); **documentation** (`docs/`, `README*.md`, etc.) under **CC-BY-4.0** (`LICENSE-docs`). Third-party components (PocketMCP fork, Generative Agents, Live2D samples and runtimes, PSD2Live `p2l.js`/`p2l_runtime.wasm`, Inter fonts, etc.) remain under their original licenses — see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`NOTICE`](NOTICE).
-- **Not included**: personal knowledge bases and operational data, character models/art/presenter assets, business SOPs and account assets, private network configuration and credentials, real-device screenshots and operation dumps. The public repository is generated from a sanitized snapshot and is independent of the maintainer's private workspace.
-- **Optional component**: `libtsnet.so` (Tailscale tsnet local bridge, ~22 MB) is not distributed with the repo; build it from source or obtain it yourself as described in [`apps/companion/pocketmcp/tsnet-helper/README.md`](apps/companion/pocketmcp/tsnet-helper/README.md).
+- **Code**: root `LICENSE` is **Apache-2.0**; **docs** (`docs/`, `README*.md`, etc.) are **CC-BY-4.0** (see `LICENSE-docs`); third-party components (PocketMCP fork, Generative Agents, Live2D samples and runtime, PSD2Live `p2l.js`/`p2l_runtime.wasm`, Inter font, etc.) follow their own original licenses, declared in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`NOTICE`](NOTICE).
+- **Not included**: personal knowledge base and operational data, character models/art/hosting assets, business SOPs and account assets, private network config and credentials, real device screenshots and operation logs. The public repo is generated from a sanitised snapshot and is independent of the maintainer's private workspace.
+- **Optional component**: `libtsnet.so` (Tailscale tsnet local bridge, ~22 MB) is not distributed in the repo; build it from [`apps/companion/pocketmcp/tsnet-helper/README.md`](apps/companion/pocketmcp/tsnet-helper/README.md) or fetch it yourself when needed.
 
 **Compliance and boundary red lines** (see [`CONSTITUTION.md`](CONSTITUTION.md))
 
-- **Real and verifiable**: never fabricate data, growth, or experiences; metrics and conclusions must trace back to traces / EV / scoreboard / evidence.
-- **Transparent, never impersonating a human**: AIGC labeling is non-negotiable; no impersonation; no fabricated "human-like" narratives.
-- **Compliance-oriented operations**: no adversarial detection, no bought engagement, no follower buying, no mutual-like groups, no comment-section swarms; personal WeChat accounts are not a reliable business channel.
-- **Privacy boundary**: do not publish personal privacy, work toolchains, or internal operational details; `.agent/` runtime data is gitignored by default.
-- **External projects are read-only**: `vendor/` and external references are for research/material only; source is never modified; zero external runtime dependency.
-- **Current boundary**: a local-first single-user/small-circle workbench, not a public SaaS. Before exposing ports or allowing cross-network access, configure authentication and network isolation yourself (private network/Tailscale recommended). Phone automation depends on the local device and platform rules and does not promise to bypass any platform limit; high-privilege companion tools are off by default; the approval worker defaults to `ask`; pixel-world `sim` data never flows back as real evidence.
+- **Verifiable truth**: no fabricated data, growth or experiences; metrics and conclusions must trace back to trace / EV / scoreboard / evidence.
+- **Transparent, never pretending to be human**: AIGC labelling is non-negotiable; no impersonation; no fake human-like narratives.
+- **Compliance-first operations**: no anti-detection, no engagement farming, no bought followers, no follow-for-follow groups, no comment-section swarms; personal WeChat accounts are not treated as reliable business channels.
+- **Privacy boundary**: no personal privacy, work toolchains or internal operational details; `.agent/` runtime data is gitignored by default.
+- **External projects read-only**: `vendor/` and external references are research/material only; source is never modified; zero external runtime dependencies.
+- **Current boundaries**: local-first single-user/small-circle workbench, not public SaaS; configure auth and network isolation yourself (private network / Tailscale recommended) before exposing ports or cross-network access. Phone automation depends on the local device and platform rules and does not promise to bypass any platform restriction; companion App high-privilege tools are off by default; the approval worker defaults to `ask`; pixel-world `sim` data never flows back as real evidence.
 
----
+**Contributing & license**
 
-## Contributing and license
+- **Read before acting**: [`CONSTITUTION.md`](CONSTITUTION.md) → [`AGENTS.md`](AGENTS.md) → [`DIRECTORY.md`](DIRECTORY.md) → the relevant `SKILL.md`; KB format in [`knowledge/README.md`](knowledge/README.md).
+- **Dev environment, self-checks, commit conventions and PR flow**: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Vulnerability and secret reporting**: see [`SECURITY.md`](SECURITY.md) (via GitHub Security Advisory; do not paste sensitive info in public issues).
+- **Do not modify frozen `evals/`** (if a rebuild is really needed, use explicit `--refreeze` with an audit trail).
+- **Directory changes**: use `python3 scripts/layout.py scaffold`, never hand-create unregistered directories.
+- **Pre-commit self-check**: `layout.py check`, `./scripts/wb skill validate`, `./scripts/wb sop validate` and related selftests; record behaviour changes in `CHANGELOG.md`.
+- **Feedback**: open issues / discussions with reproducible problems, skill ideas or evaluation suggestions (never attach tokens, personal data or raw internal logs).
+- **License**: code under **Apache License 2.0** ([`LICENSE`](LICENSE) / [`NOTICE`](NOTICE)); docs under **CC-BY-4.0** ([`LICENSE-docs`](LICENSE-docs)); full third-party declarations in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-- **Read first**: [`CONSTITUTION.md`](CONSTITUTION.md) → [`AGENTS.md`](AGENTS.md) → [`DIRECTORY.md`](DIRECTORY.md) → the relevant `SKILL.md`; see [`knowledge/README.md`](knowledge/README.md) for knowledge-base conventions.
-- **Dev environment, self-check commands, commit conventions, and PR flow**: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- **Vulnerability and secret reporting**: see [`SECURITY.md`](SECURITY.md) (use GitHub Security Advisory; never paste sensitive data into a public issue).
-- **Never modify frozen `evals/`** (rebuilding requires an explicit, traceable `--refreeze`).
-- **Directory changes**: use `python3 scripts/layout.py scaffold`; do not hand-create unregistered directories.
-- **Before committing**: run `layout.py check`, `./scripts/wb skill validate`, `./scripts/wb sop validate`, and relevant selftests; record behavior changes in `CHANGELOG.md`.
-- **Feedback**: open an issue or discussion with reproducible problems, skill suggestions, or eval-method suggestions (do not include tokens, personal data, or raw internal logs).
-
-**License**
-
-- Code is released under the **Apache License 2.0** — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
-- Documentation is released under **CC-BY-4.0** — see [`LICENSE-docs`](LICENSE-docs).
-- Third-party components remain under their original licenses — see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+</details>
 
 ---
 
@@ -474,47 +508,49 @@ Additional rules:
 
 **Ready (verifiable in the repo)**
 
-- Skill registry / SOP engine / `wb` CLI / scoreboard and frozen evals.
+- Skill registry / SOP engine / `wb` CLI / scoreboard and frozen-eval mechanics.
 - Self-evolve loop + RSI experience adapter + knowledge candidate gate + approval worker (default `ask`).
-- `phone-use` subskill suite with contract/behavior evals; companion bridge, memory/multi-workspace isolation, tool authorization, and embedded tsnet.
-- Artifact lifecycle Phase 1 (manifest/priority/summarized archive, dry-run by default).
+- `phone-use` sub-skill suite with contract/behavioural evals; companion App bridge, memory/multi-workspace isolation, tool auth and embedded tsnet.
+- Default Live2D sample character pack (Mark) and the free local TTS fallback chain.
+- Artifact lifecycle Phase 1 (manifest/priority/digest archiving, dry-run by default).
 
 **In progress / next**
 
-- **Agent community and shared virtual world**: multi-user shared world/identity, cross-user collaborative orders, community co-created entities/SOPs and task collaboration; custom town import and a world MCP server.
-- **Cross-harness plugin ecosystem**: complete adapters and one-click onboarding for dsh / openclaw / Codex and other harnesses, so any agent in any AI tool can install the skill pack and join AI-Universe.
-- **Embodied capabilities**: expand `phone-use` scenarios and behavior evals; add more hardware devices (serial/boards/sensors) as reusable hardware skills.
-- **Niji App experience**: multimodal chat, Live2D/3D character, demo videos and more real-device demos.
-- **Open-sourcing**: sanitized snapshot published (Apache-2.0 + CC-BY-4.0); the public repo is refreshed from snapshots going forward.
-- Enabling timers (trend-daily / wb-loop-tick / data maintenance) after maintainer confirmation; pixel world ↔ gateway bridging and more business SOPs.
+- **Agent community and shared virtual world**: multi-user shared world/identity system, cross-user collaborative orders, community co-created entities/SOPs and task collaboration; custom town import and a world MCP server.
+- **Cross-harness plugins**: complete dsh / openclaw / Codex adapters and one-click onboarding so any agent in any AI tool can install skills and enter AI-Universe.
+- **Embodied capabilities**: expand the `phone-use` scenario library and behavioural evals; add more hardware devices (serial/dev boards/sensors) and reusable hardware skills.
+- **Niji App experience**: multimodal chat, Live2D/3D characters, demo videos and more real-device recordings.
+- **Open-sourcing**: sanitised snapshot published (Apache-2.0 + CC-BY-4.0); continue syncing the public copy via snapshots.
+- Timers (trend-daily / wb-loop-tick / data maintenance) enabled after maintainer approval; pixel world ↔ gateway bridging and more business SOPs.
 
-For deeper design see [`docs/ARCHITECTURE.en.md`](docs/ARCHITECTURE.en.md) and [`docs/VISION.en.md`](docs/VISION.en.md); current progress is in [`CHANGELOG.md`](CHANGELOG.md) and [`ROADMAP.md`](ROADMAP.md).
+Detailed design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/VISION.md`](docs/VISION.md); progress: [`CHANGELOG.md`](CHANGELOG.md) and [`ROADMAP.md`](ROADMAP.md).
 
 ---
 
 ## FAQ
 
-**Why must skills be platform-independent, and why is duplication allowed?**
-Skills must work standalone on any harness; portability beats deduplication. The platform is only an observer (invoking the manifest `check` entry); skills never call back into the platform.
+**Q: Why must skills have zero platform dependencies and even allow duplication?**
+A: Skills must work standalone when copied to any harness; portability beats deduplication. The platform is only an observer (runs each manifest's `check` entry); skills never call back into the platform.
 
-**Why freeze evals and accept only retained gain?**
-Without frozen evals, an "improvement" cannot be judged, which invites fake progress. Only a candidate significantly better than baseline on frozen evals is merged; skills without a gate collect but do not merge.
+**Q: Why freeze evals and only accept retained gain?**
+A: An "improvement" without frozen evals cannot be proven to work, and breeds false prosperity. Only a candidate that significantly beats baseline on frozen evals may be merged; skills without a gate may only collect, not merge.
 
-**Is this a public SaaS?**
-No. It is a local-first single-user/small-circle workbench. Before exposing ports or allowing cross-network access, configure authentication and network isolation yourself (private network/Tailscale recommended).
+**Q: Is this a public SaaS?**
+A: No. It is a local-first single-user/small-circle workbench; configure auth and network isolation yourself (private network/Tailscale recommended) before exposing ports or cross-network access.
 
-**How can I contribute?**
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and run the 60-second self-check first; issues/discussions with reproducible problems and eval-method suggestions are welcome.
+**Q: How can I contribute?**
+A: Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and get the 60-second self-check passing first; issues/discussions with reproducible problems and evaluation-method ideas are welcome.
 
 ---
 
 ## Acknowledgements and references
 
-- **PocketMCP** (upstream of `apps/companion/pocketmcp/`, MIT): Android MCP server and phone tooling.
-- **Stanford Generative Agents** (`vendor/generative_agents/`, Apache-2.0): reference assets for the pixel world (reference/demo only; license included).
-- **Live2D ecosystem and open runtimes**: `skills/software/live2d-agent/` includes `THIRD_PARTY_NOTICES.md` and multiple third-party license texts (CLI-Anything, PixiJS, pixi-live2d-display, Live2D sample-model terms, etc.).
-- **Research and design references** (see [`docs/ARCHITECTURE.en.md`](docs/ARCHITECTURE.en.md) §19 and Appendix A): AIHOT, EvoScientist, penguin-harness, awesome-rsi, PSD2Live, open-skydive, and related RSI/agent-memory papers. The runtime has zero dependency on these projects.
-- Third-party licenses and attributions are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **PocketMCP** (upstream of `apps/companion/pocketmcp/`, MIT licence): Android MCP server and phone tool capabilities.
+- **Stanford Generative Agents** (`vendor/generative_agents/`, Apache-2.0): pixel-world reference material (reference/demo only, licence included).
+- **Live2D ecosystem and open runtimes**: `skills/software/live2d-agent/` ships `THIRD_PARTY_NOTICES.md` and multiple third-party licence texts (CLI-Anything, PixiJS, pixi-live2d-display, Live2D sample model terms, etc.).
+- **Piper TTS**: free offline neural speech synthesis, used as the companion bridge's local TTS fallback.
+- **Research and design references** (see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §19 and Appendix A): AIHOT, EvoScientist, penguin-harness, awesome-rsi, PSD2Live, open-skydive and related RSI/agent-memory papers; the runtime depends on none of them.
+- Third-party licences and attribution: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 
@@ -522,17 +558,17 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and run the 60-second self-check first
 
 | Document | Contents |
 |---|---|
-| [`README.md`](README.md) | Chinese README |
-| [`docs/README.md`](docs/README.md) | Documentation hub |
-| [`docs/VISION.en.md`](docs/VISION.en.md) · [中文](docs/VISION.md) | Vision |
-| [`docs/ARCHITECTURE.en.md`](docs/ARCHITECTURE.en.md) · [中文](docs/ARCHITECTURE.md) | Full architecture and core schemas |
-| [`docs/architecture-figure.svg`](docs/architecture-figure.svg) · [`PNG`](docs/architecture-figure.png) | Architecture figure (vector/bitmap) |
-| [`CONSTITUTION.md`](CONSTITUTION.md) | World charter (P0/P1/P2) |
-| [`AGENTS.md`](AGENTS.md) | Agent entry point and startup chain |
+| [`README.md`](README.md) | 中文 README |
+| [`docs/README.md`](docs/README.md) | Documentation index |
+| [`docs/VISION.md`](docs/VISION.md) · [English](docs/VISION.en.md) | Vision |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [English](docs/ARCHITECTURE.en.md) | Architecture and core schemas |
+| [`docs/architecture-figure.svg`](docs/architecture-figure.svg) · [`PNG`](docs/architecture-figure.png) | Architecture figure (vector / raster) |
+| [`CONSTITUTION.md`](CONSTITUTION.md) | World constitution (P0/P1/P2) |
+| [`AGENTS.md`](AGENTS.md) | Agent entry and startup chain |
 | [`DIRECTORY.md`](DIRECTORY.md) | Directory law and data rules |
 | [`CHANGELOG.md`](CHANGELOG.md) · [`ROADMAP.md`](ROADMAP.md) | Changelog · roadmap |
-| [`LICENSE`](LICENSE) · [`LICENSE-docs`](LICENSE-docs) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Licenses and third-party notices |
+| [`LICENSE`](LICENSE) · [`LICENSE-docs`](LICENSE-docs) · [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Licences and third-party notices |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | Contribution guide · security policy |
-| [`knowledge/README.md`](knowledge/README.md) · [`knowledge/demo/`](knowledge/demo/) | Knowledge-base conventions · sample knowledge entries |
-| [`apps/companion/README.md`](apps/companion/README.md) · [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md) | Companion app and Android project docs |
+| [`knowledge/README.md`](knowledge/README.md) · [`knowledge/demo/`](knowledge/demo/) | Knowledge-base spec · sample entries |
+| [`apps/companion/README.md`](apps/companion/README.md) · [`apps/companion/pocketmcp/README.md`](apps/companion/pocketmcp/README.md) | Companion App and Android project docs |
 | [`.agent/README.md`](.agent/README.md) | Runtime data contract and privacy rules |
