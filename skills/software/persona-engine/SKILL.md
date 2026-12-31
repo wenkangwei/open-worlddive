@@ -82,8 +82,8 @@ Claude Code 等支持 skill 的环境：读本文件 + 按需执行上面的命�
 ## 公开仓库自带的角色资产
 
 - 角色知识库：`knowledge/persona/`（`persona.md` 角色卡、气泡/头像/立绘资产、设计参考）。
-- 五位角色的标准 Cubism 5 Live2D 包：`knowledge/persona/assets/character/live2d/<id>/`（`.moc3` + 贴图 + 7 表情 + 5 动作 + 物理），
-  浏览器打开 `knowledge/persona/assets/character/live2d/preview.html` 可预览；App 运行时的 `p2lrt` 模型不随公开仓分发。
+- 五位角色的标准 Cubism 5 Live2D 包：`knowledge/persona/assets/character/live2d/<id>/`（`.moc3` + 贴图 + 7 表情 + 5 动作 + 物理）；
+  App 运行时 `p2lrt` 模型与预览页依赖的 `p2l.js/p2l_runtime.wasm` 未随公开仓分发，开箱即用的 Live2D 演示用 `skills/software/live2d-agent/` 的 Mark 角色包。
 - 默认演示角色 Mark 的 Live2D 包见 `skills/software/live2d-agent/packs/mark-agent-demo/`。
 
 ## 验收
