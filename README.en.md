@@ -224,6 +224,11 @@ Click a poster to play the video in this repo:
   </tr>
 </table>
 
+<p align="center">
+  <img src="site/assets/demo-world-agent.gif" width="300" alt="World pixel town + Agent expressions (real phone recording GIF)" /><br/>
+  <sub><b>World pixel town + Agent expressions</b> — real phone recording: agent residents walk and chat in the pixel town, then switch bubble expressions and the Live2D expression pack on the Agent tab</sub>
+</p>
+
 Voice sample: [demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3) (cloned-voice synthesis sample)
 
 ### Real phone screenshots

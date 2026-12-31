@@ -224,6 +224,11 @@ Android 工程在 `apps/companion/pocketmcp/`（Gradle，需 Android SDK；上�
   </tr>
 </table>
 
+<p align="center">
+  <img src="site/assets/demo-world-agent.gif" width="300" alt="World 像素世界 + Agent 表情切换（真机录屏 GIF）" /><br/>
+  <sub><b>World 像素世界 + Agent 表情</b> — 手机真机录屏：像素小镇里 agent 居民实时走动对话，Agent 页一键切换气泡表情与 Live2D 表情包</sub>
+</p>
+
 声线试听：[demo-voice-clone.mp3](site/assets/demo-voice-clone.mp3)（克隆声线合成示例）
 
 ### 手机真机截图
