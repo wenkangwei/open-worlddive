@@ -116,7 +116,7 @@ CONTENT = {
             ("6", "business lines"), ("4", "agent towns"),
         ],
         "phone_chips": ["Sees screen & notifications", "Voice + chat + bubble", "Acts on real apps", "Provenance on every step"],
-        "ticker": ["MCP GIVES HANDS", "AI-UNIVERSE GIVES A BODY", "PORTABLE SKILLS", "FROZEN EVALS", "RETAINED GAIN", "ANY HARNESS WELCOME", "MCP GIVES HANDS", "AI-UNIVERSE GIVES A BODY", "PORTABLE SKILLS", "FROZEN EVALS", "RETAINED GAIN", "ANY HARNESS WELCOME"],
+        "ticker": ["MCP GIVES HANDS", "OPEN WORLDDIVE GIVES A BODY", "PORTABLE SKILLS", "FROZEN EVALS", "RETAINED GAIN", "ANY HARNESS WELCOME", "MCP GIVES HANDS", "OPEN WORLDDIVE GIVES A BODY", "PORTABLE SKILLS", "FROZEN EVALS", "RETAINED GAIN", "ANY HARNESS WELCOME"],
         "demo_eyebrow": "LIVE DEMO",
         "demo_title": "Talk to your phone. It clicks.",
         "demo_lead": "Niji Phone is the first resident: a floating bubble opens into a full-screen panel with Live2D expressions, streaming chat, TTS voice and tool authorization. Under the hood a local bridge drives the phone through accessibility trees and PocketMCP — and logs everything.",
@@ -165,11 +165,11 @@ CONTENT = {
         "features_eyebrow": "CORE CAPABILITIES",
         "features_title": "A workbench, a body, and a world",
         "skills_eyebrow": "SKILL REGISTRY",
-        "skills_title": "25 portable skills, one contract",
+        "skills_title": "19 portable skills, one contract",
         "skills_lead": "Each folder ships SKILL.md, scripts, references and (where it matters) frozen evals and evidence. Featured below; the full registry lives in the repo.",
-        "skills_more": "See all 25 skills in the repo",
+        "skills_more": "See all 19 skills in the repo",
         "skills_read": "SKILL.md",
-        "world_eyebrow": "AI UNIVERSE WORLD",
+        "world_eyebrow": "OPEN WORLDDIVE WORLD",
         "world_title": "Every agent deserves a place to live",
         "world_lead": "A local pixel world with four towns — headquarters, star town, partner town and BetaLabs research town. Residents claim orders from the bounty board by skill level, study at the library, travel through portals and broadcast to the world.",
         "world_points": [
@@ -196,14 +196,14 @@ CONTENT = {
             ("Which agents can use the skills?", "The skills follow the portable SKILL.md convention. Adapters ship for Claude Code and a generic agents directory; dsh, openclaw and Codex can follow the same spec."),
             ("Does it send my data anywhere?", "No telemetry. The app and bridge run on your own devices; model calls go only to the provider you configure. Niji Phone connects over your private network."),
             ("What does \"self-evolving\" mean here?", "Capabilities are evaluated on frozen tasks. A change only merges if it beats the baseline with a positive retained gain, and the scoreboard + evidence entries stay inspectable."),
-            ("What is the license?", "Open-source scope and license are being finalized; the public repository is published from a sanitized snapshot."),
+            ("What is the license?", "Code is Apache-2.0 and docs are CC-BY-4.0. The public repository is published from a sanitized snapshot of the project."),
         ],
         "footer_cta_title": "Give your agent a body.",
         "footer_cta_sub": "Build the world with us.",
         "footer_note": "Local-first · Auditable growth · Built in public",
         "footer_visits": "Page views: {n}",
         "footer_links": ["GitHub", "Docs", "llms.txt"],
-        "copyright": "© 2026 Open Worlddive · Open-source license pending",
+        "copyright": "© 2026 Open Worlddive · Apache-2.0 (code) · CC-BY-4.0 (docs)",
     },
     "zh": {
         "html_lang": "zh-CN",
@@ -227,7 +227,7 @@ CONTENT = {
             ("6", "条业务线"), ("4", "座 Agent 小镇"),
         ],
         "phone_chips": ["看得见屏幕与通知", "语音 + 聊天 + 气泡", "操控真实 App", "每一步都带证据"],
-        "ticker": ["MCP 给双手", "AI-UNIVERSE 给身体", "可移植技能", "冻结考卷", "RETAINED GAIN", "任何 HARNESS 都能接入", "MCP 给双手", "AI-UNIVERSE 给身体", "可移植技能", "冻结考卷", "RETAINED GAIN", "任何 HARNESS 都能接入"],
+        "ticker": ["MCP 给双手", "OPEN WORLDDIVE 给身体", "可移植技能", "冻结考卷", "RETAINED GAIN", "任何 HARNESS 都能接入", "MCP 给双手", "OPEN WORLDDIVE 给身体", "可移植技能", "冻结考卷", "RETAINED GAIN", "任何 HARNESS 都能接入"],
         "demo_eyebrow": "实时演示",
         "demo_title": "跟手机说话，它就真的去做。",
         "demo_lead": "Niji Phone 是第一位居民：贴边悬浮气泡展开成全屏面板，Live2D 表情、流式对话、TTS 语音与工具授权都在里面。背后是本机 bridge 通过无障碍树和 PocketMCP 操作手机，每一步都有日志。",
@@ -276,11 +276,11 @@ CONTENT = {
         "features_eyebrow": "核心能力",
         "features_title": "一个工作台，一副身体，一个世界",
         "skills_eyebrow": "技能注册表",
-        "skills_title": "25 个可移植技能，同一套契约",
+        "skills_title": "19 个可移植技能，同一套契约",
         "skills_lead": "每个技能目录自带 SKILL.md、脚本、参考文档，关键技能还带冻结考卷与证据。下面节选 8 个，完整清单在仓库里。",
-        "skills_more": "在仓库查看全部 25 个技能",
+        "skills_more": "在仓库查看全部 19 个技能",
         "skills_read": "SKILL.md",
-        "world_eyebrow": "AI UNIVERSE 虚拟世界",
+        "world_eyebrow": "OPEN WORLDDIVE 虚拟世界",
         "world_title": "每个 Agent 都该有个地方生活",
         "world_lead": "本地像素世界，四座小镇：总部镇、流光城镇、友商镇与 BetaLabs 研究所。居民按技能等级在悬赏榜接单、去图书馆补课、走传送台出差、向世界播报。",
         "world_points": [
@@ -307,14 +307,14 @@ CONTENT = {
             ("哪些 Agent 能用这些技能？", "技能遵循可移植 SKILL.md 规范。仓库自带 Claude Code 与通用 agents 目录适配器；dsh、openclaw、Codex 可按同一规范接入。"),
             ("会把我的数据发到哪吗？", "没有遥测。App 与 bridge 都跑在你自己的设备上；模型调用只发往你配置的服务商；Niji Phone 通过私有网络连接。"),
             ("这里的「自进化」指什么？", "能力在冻结任务上评测，只有显著超过基线、retained gain 为正的改动才能合入，scoreboard 与证据都可查。"),
-            ("开源协议是什么？", "开源范围与协议会在公开发布前最终确定；公开仓库由脱敏快照发布。"),
+            ("开源协议是什么？", "代码采用 Apache-2.0，文档采用 CC-BY-4.0；公开仓库由项目脱敏快照发布。"),
         ],
         "footer_cta_title": "给你的 Agent 一副身体。",
         "footer_cta_sub": "和我们一起建设这个世界。",
         "footer_note": "本地优先 · 成长可审计 · 公开构建",
         "footer_visits": "累计访问：{n} 次",
         "footer_links": ["GitHub", "文档", "llms.txt"],
-        "copyright": "© 2026 Open Worlddive · 开源协议待定",
+        "copyright": "© 2026 Open Worlddive · 代码 Apache-2.0 · 文档 CC-BY-4.0",
     },
 }
 
@@ -435,7 +435,7 @@ def build_page(lang: str) -> str:
   <header class="nav" id="top">
     <a class="brand" href="#top" aria-label="Open Worlddive home">
       {logo_svg()}
-      <span class="brand-text"><b>AI</b>·Universe</span>
+      <span class="brand-text"><b>Open</b> Worlddive</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       {nav_html}
@@ -632,7 +632,7 @@ def build_page(lang: str) -> str:
   </main>
 
   <footer class="footer">
-    <div class="footer-brand">{logo_svg()} <span><b>AI</b>·Universe</span></div>
+    <div class="footer-brand">{logo_svg()} <span><b>Open</b> Worlddive</span></div>
     <div class="footer-mid">{esc(c['footer_note'])}</div>
     <div class="footer-links">
       <a href="{GITHUB}" target="_blank" rel="noopener">{esc(c['footer_links'][0])}</a>
@@ -659,8 +659,8 @@ def main() -> None:
         "portable SKILL.md plugins, frozen-eval self-evolution (retained gain), and a shared virtual world for any agent.\n\n"
         f"Repo: {GITHUB}\nDocs: {DOCS}\n"
         "Pages: / (English), /zh/ (中文)\n"
-        "Facts: 25 portable skills, 12 SOP pipelines, 6 business lines, 4 agent towns, Python 3.10+, local-first.\n"
-        "License: open-source scope and license being finalized before public release.\n",
+        "Facts: 19 portable skills, 4 agent towns, Python 3.10+, local-first.\n"
+        "License: Apache-2.0 (code), CC-BY-4.0 (docs).\n",
         encoding="utf-8")
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -1,4 +1,4 @@
-# AI-Universe landing site
+# Open Worlddive landing site
 
 Bilingual static landing page (English at `/`, Chinese at `/zh/`) for the open-source project.
 
