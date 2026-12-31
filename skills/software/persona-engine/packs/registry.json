@@ -7,17 +7,17 @@
       "name": "霓霓Niji",
       "archetype": "元气见习生",
       "pack": "niji",
-      "model_status": "bundled_p2lrt_private",
+      "model_status": "cubism_package_public",
       "avatar_model": "models/niji.p2lrt",
       "voice_status": "pending",
-      "model_license": "project-original (niji H1 concept art; private repo)"
+      "model_license": "project-original (niji H1 concept art; code-generated Live2D rig)"
     },
     {
       "id": "yuzu",
       "name": "小柚",
       "archetype": "治愈系",
       "pack": "yuzu",
-      "model_status": "bundled_p2lrt_original",
+      "model_status": "cubism_package_public",
       "avatar_model": "models/yuzu.p2lrt",
       "voice_status": "pending",
       "model_license": "project-original (code-generated art; see references/model-licenses.md)"
@@ -27,7 +27,7 @@
       "name": "小葵",
       "archetype": "元气系",
       "pack": "aoi",
-      "model_status": "bundled_p2lrt_original",
+      "model_status": "cubism_package_public",
       "avatar_model": "models/aoi.p2lrt",
       "voice_status": "pending",
       "model_license": "project-original (code-generated art; see references/model-licenses.md)"
@@ -37,7 +37,7 @@
       "name": "澪",
       "archetype": "御姐系",
       "pack": "mio",
-      "model_status": "bundled_p2lrt_original",
+      "model_status": "cubism_package_public",
       "avatar_model": "models/mio.p2lrt",
       "voice_status": "pending",
       "model_license": "project-original (code-generated art; see references/model-licenses.md)"
@@ -47,7 +47,7 @@
       "name": "零",
       "archetype": "脸瘫系",
       "pack": "rei",
-      "model_status": "bundled_p2lrt_original",
+      "model_status": "cubism_package_public",
       "avatar_model": "models/rei.p2lrt",
       "voice_status": "pending",
       "model_license": "project-original (code-generated art; see references/model-licenses.md)"

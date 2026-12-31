@@ -21,22 +21,29 @@ def main() -> int:
     items = res.get("items") or []
     expect("list returns items", len(items) > 0, f"total={res.get('total')}")
     expect("list excludes inbox", all(not str(it.get("id", "")).startswith("knowledge/inbox/") for it in items))
-    expect("list includes curated categories", "调研笔记" in res.get("categories", {}), str(res.get("categories")))
-    expect("deep video ops note listed", any(
-        it.get("id") == "knowledge/blogger/research/video-channel-ops-deep-2026-12-23.md" for it in items))
+    expect("list includes curated categories",
+           "示例知识" in res.get("categories", {}) and "角色设定" in res.get("categories", {}),
+           str(res.get("categories")))
+    expect("demo lesson listed", any(
+        it.get("id") == "knowledge/demo/example-lesson.md" for it in items))
+    expect("persona card listed", any(
+        it.get("id") == "knowledge/persona/persona.md" for it in items))
 
-    detail = bridge.knowledge_item("knowledge/blogger/research/video-channel-ops-deep-2026-12-23.md")
+    detail = bridge.knowledge_item("knowledge/demo/example-lesson.md")
     expect("detail resolves", detail is not None)
     if detail:
         expect("detail strips frontmatter", not str(detail.get("body", "")).lstrip().startswith("---"))
-        expect("detail has title/tags/body", bool(detail.get("title")) and len(detail.get("body", "")) > 1000,
+        expect("detail has title/tags/body", bool(detail.get("title")) and len(detail.get("body", "")) > 100,
                f"chars={len(detail.get('body', ''))}")
 
-    sr = bridge.knowledge_list(q="视频号")
-    expect("search hits video ops notes", sr.get("total", 0) >= 2, f"total={sr.get('total')}")
-    cr = bridge.knowledge_list(category="难点案例")
-    expect("category filter works", cr.get("total", 0) >= 1 and all(
-        it.get("category") == "难点案例" for it in cr.get("items", [])), f"total={cr.get('total')}")
+    persona = bridge.knowledge_item("knowledge/persona/persona.md")
+    expect("persona card resolves", persona is not None and len(str(persona.get("body", ""))) > 500)
+
+    sr = bridge.knowledge_list(q="示例")
+    expect("search hits demo notes", sr.get("total", 0) >= 2, f"total={sr.get('total')}")
+    cr = bridge.knowledge_list(category="示例知识")
+    expect("category filter works", cr.get("total", 0) >= 2 and all(
+        it.get("category") == "示例知识" for it in cr.get("items", [])), f"total={cr.get('total')}")
 
     bad_paths = [
         "knowledge/inbox/raw/x.md",

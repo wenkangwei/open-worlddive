@@ -30,9 +30,9 @@
     "cubism_dir": "knowledge/persona/assets/character/live2d/niji",
     "fallback_dir": "apps/companion/pocketmcp/app/src/main/res/drawable-nodpi",
     "source_repo": "in-house: knowledge/persona/assets/character/live2d/scripts/make_niji_psd.py",
-    "source_license": "project-original (niji H1 concept art; private repo)",
+    "source_license": "project-original (niji H1 concept art; code-generated Live2D rig)",
     "attribution": "",
-    "status": "bundled_p2lrt_private"
+    "status": "cubism_package_public"
   },
   "voice": {
     "clone_name": "",

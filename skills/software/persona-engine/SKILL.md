@@ -79,6 +79,13 @@ Claude Code 等支持 skill 的环境：读本文件 + 按需执行上面的命�
 本 skill 运行时**完全自包含**：不 import、不启动、不读写任何外部项目（此前 aipet-social
 适配器已移除）。宿主想接入，读 `render.py` 的输出即可；不要在本 skill 里恢复外部依赖。
 
+## 公开仓库自带的角色资产
+
+- 角色知识库：`knowledge/persona/`（`persona.md` 角色卡、气泡/头像/立绘资产、设计参考）。
+- 五位角色的标准 Cubism 5 Live2D 包：`knowledge/persona/assets/character/live2d/<id>/`（`.moc3` + 贴图 + 7 表情 + 5 动作 + 物理），
+  浏览器打开 `knowledge/persona/assets/character/live2d/preview.html` 可预览；App 运行时的 `p2lrt` 模型不随公开仓分发。
+- 默认演示角色 Mark 的 Live2D 包见 `skills/software/live2d-agent/packs/mark-agent-demo/`。
+
 ## 验收
 
 - `scripts/self_check.py`：四个场景渲染非空且含核心层；路由 8 条用例全过。

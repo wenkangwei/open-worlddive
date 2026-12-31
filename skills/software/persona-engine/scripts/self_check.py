@@ -69,14 +69,16 @@ def validate_cast() -> dict:
             checks += 1
             if not lic or lic.upper() == "TBD":
                 errors.append(f"{cid}: avatar.source_license missing/TBD for ready avatar")
+            bundled = status.startswith("bundled")
             model_rel = str(av.get("model") or "")
-            checks += 1
-            if model_rel:
-                mp = REPO_ROOT / model_rel
-                if not mp.is_file() or mp.stat().st_size < 50_000:
-                    errors.append(f"{cid}: avatar model missing/too small: {model_rel}")
-            else:
-                errors.append(f"{cid}: avatar.model empty for ready avatar")
+            if bundled:
+                checks += 1
+                if model_rel:
+                    mp = REPO_ROOT / model_rel
+                    if not mp.is_file() or mp.stat().st_size < 50_000:
+                        errors.append(f"{cid}: avatar model missing/too small: {model_rel}")
+                else:
+                    errors.append(f"{cid}: avatar.model empty for ready avatar")
             cub = str(av.get("cubism_dir") or "")
             if cub:
                 checks += 1
@@ -92,9 +94,12 @@ def validate_cast() -> dict:
                 if not (REPO_ROOT / fb / f"{cid}_live2d_default.png").is_file():
                     errors.append(f"{cid}: fallback image missing in {fb}")
             reg_model = str(c.get("avatar_model") or "")
-            checks += 1
-            if reg_model and not (APP_ASSETS / "characters" / reg_model).is_file():
-                errors.append(f"{cid}: registry avatar_model missing in app assets: {reg_model}")
+            if bundled:
+                checks += 1
+                if reg_model and not (APP_ASSETS / "characters" / reg_model).is_file():
+                    errors.append(f"{cid}: registry avatar_model missing in app assets: {reg_model}")
+            elif reg_model and not (APP_ASSETS / "characters" / reg_model).is_file():
+                pass  # public snapshot ships Cubism packages only; p2lrt runtime models are optional
     # 共享播放器资产
     for f in ("player.html", "p2l.js", "p2l_runtime.wasm"):
         checks += 1

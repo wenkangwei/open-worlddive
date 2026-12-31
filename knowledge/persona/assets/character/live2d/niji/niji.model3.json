@@ -1,0 +1,90 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "niji.moc3",
+		"Textures": [
+			"niji.2048/texture_00.png",
+			"niji.2048/texture_01.png",
+			"niji.2048/texture_02.png",
+			"niji.2048/texture_03.png",
+			"niji.2048/texture_04.png",
+			"niji.2048/texture_05.png"
+		],
+		"Physics": "niji.physics3.json",
+		"DisplayInfo": "niji.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "Smile",
+				"File": "niji.smile.exp3.json"
+			},
+			{
+				"Name": "Sad",
+				"File": "niji.sad.exp3.json"
+			},
+			{
+				"Name": "Angry",
+				"File": "niji.angry.exp3.json"
+			},
+			{
+				"Name": "Surprised",
+				"File": "niji.surprised.exp3.json"
+			},
+			{
+				"Name": "Shy",
+				"File": "niji.shy.exp3.json"
+			},
+			{
+				"Name": "Sleepy",
+				"File": "niji.sleepy.exp3.json"
+			},
+			{
+				"Name": "Gloomy",
+				"File": "niji.gloom.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "niji.idle.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "niji.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "niji.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "niji.shake.motion3.json"
+				}
+			],
+			"Talk": [
+				{
+					"File": "niji.talk.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

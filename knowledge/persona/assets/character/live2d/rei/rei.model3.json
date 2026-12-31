@@ -1,0 +1,93 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "rei.moc3",
+		"Textures": [
+			"rei.4096/texture_00.png",
+			"rei.4096/texture_01.png",
+			"rei.4096/texture_02.png",
+			"rei.4096/texture_03.png",
+			"rei.4096/texture_04.png",
+			"rei.4096/texture_05.png",
+			"rei.4096/texture_06.png",
+			"rei.4096/texture_07.png",
+			"rei.4096/texture_08.png"
+		],
+		"Physics": "rei.physics3.json",
+		"DisplayInfo": "rei.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "Smile",
+				"File": "rei.smile.exp3.json"
+			},
+			{
+				"Name": "Sad",
+				"File": "rei.sad.exp3.json"
+			},
+			{
+				"Name": "Angry",
+				"File": "rei.angry.exp3.json"
+			},
+			{
+				"Name": "Surprised",
+				"File": "rei.surprised.exp3.json"
+			},
+			{
+				"Name": "Shy",
+				"File": "rei.shy.exp3.json"
+			},
+			{
+				"Name": "Sleepy",
+				"File": "rei.sleepy.exp3.json"
+			},
+			{
+				"Name": "Gloomy",
+				"File": "rei.gloom.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "rei.idle.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "rei.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "rei.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "rei.shake.motion3.json"
+				}
+			],
+			"Talk": [
+				{
+					"File": "rei.talk.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

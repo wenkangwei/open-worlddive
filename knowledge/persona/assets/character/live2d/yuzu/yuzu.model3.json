@@ -1,0 +1,90 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "yuzu.moc3",
+		"Textures": [
+			"yuzu.2048/texture_00.png",
+			"yuzu.2048/texture_01.png",
+			"yuzu.2048/texture_02.png",
+			"yuzu.2048/texture_03.png",
+			"yuzu.2048/texture_04.png",
+			"yuzu.2048/texture_05.png"
+		],
+		"Physics": "yuzu.physics3.json",
+		"DisplayInfo": "yuzu.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "Smile",
+				"File": "yuzu.smile.exp3.json"
+			},
+			{
+				"Name": "Sad",
+				"File": "yuzu.sad.exp3.json"
+			},
+			{
+				"Name": "Angry",
+				"File": "yuzu.angry.exp3.json"
+			},
+			{
+				"Name": "Surprised",
+				"File": "yuzu.surprised.exp3.json"
+			},
+			{
+				"Name": "Shy",
+				"File": "yuzu.shy.exp3.json"
+			},
+			{
+				"Name": "Sleepy",
+				"File": "yuzu.sleepy.exp3.json"
+			},
+			{
+				"Name": "Gloomy",
+				"File": "yuzu.gloom.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "yuzu.idle.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "yuzu.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "yuzu.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "yuzu.shake.motion3.json"
+				}
+			],
+			"Talk": [
+				{
+					"File": "yuzu.talk.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

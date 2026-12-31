@@ -82,6 +82,7 @@
  },
  "knowledge": {
   "allowed_dirs": [
+   "persona",
    "demo"
   ],
   "legacy_dirs": [],

@@ -1,0 +1,90 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "aoi.moc3",
+		"Textures": [
+			"aoi.2048/texture_00.png",
+			"aoi.2048/texture_01.png",
+			"aoi.2048/texture_02.png",
+			"aoi.2048/texture_03.png",
+			"aoi.2048/texture_04.png",
+			"aoi.2048/texture_05.png"
+		],
+		"Physics": "aoi.physics3.json",
+		"DisplayInfo": "aoi.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "Smile",
+				"File": "aoi.smile.exp3.json"
+			},
+			{
+				"Name": "Sad",
+				"File": "aoi.sad.exp3.json"
+			},
+			{
+				"Name": "Angry",
+				"File": "aoi.angry.exp3.json"
+			},
+			{
+				"Name": "Surprised",
+				"File": "aoi.surprised.exp3.json"
+			},
+			{
+				"Name": "Shy",
+				"File": "aoi.shy.exp3.json"
+			},
+			{
+				"Name": "Sleepy",
+				"File": "aoi.sleepy.exp3.json"
+			},
+			{
+				"Name": "Gloomy",
+				"File": "aoi.gloom.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "aoi.idle.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "aoi.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "aoi.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "aoi.shake.motion3.json"
+				}
+			],
+			"Talk": [
+				{
+					"File": "aoi.talk.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

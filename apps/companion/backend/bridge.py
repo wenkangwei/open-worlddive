@@ -715,6 +715,7 @@ def _norm_image(raw: object) -> str | None:
 # 与手机收藏（knowledge/inbox/）分开：只用白名单目录 + .md，禁止 path 穿越与隐藏目录。
 KNOWLEDGE_DIR = REPO / "knowledge"
 KNOWLEDGE_PUBLIC_ROOTS = (
+    "knowledge/demo",
     "knowledge/kb",
     "knowledge/blogger",
     "knowledge/marketing",
@@ -742,6 +743,7 @@ KNOWLEDGE_CATEGORY_LABELS = {
     "knowledge/pm": "项目管理",
     "knowledge/persona": "角色设定",
     "knowledge/orgs": "世界实体",
+    "knowledge/demo": "示例知识",
 }
 _KNOWLEDGE_IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 

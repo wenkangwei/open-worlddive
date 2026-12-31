@@ -1,0 +1,87 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "mio.moc3",
+		"Textures": [
+			"mio.4096/texture_00.png",
+			"mio.4096/texture_01.png",
+			"mio.4096/texture_02.png"
+		],
+		"Physics": "mio.physics3.json",
+		"DisplayInfo": "mio.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "Smile",
+				"File": "mio.smile.exp3.json"
+			},
+			{
+				"Name": "Sad",
+				"File": "mio.sad.exp3.json"
+			},
+			{
+				"Name": "Angry",
+				"File": "mio.angry.exp3.json"
+			},
+			{
+				"Name": "Surprised",
+				"File": "mio.surprised.exp3.json"
+			},
+			{
+				"Name": "Shy",
+				"File": "mio.shy.exp3.json"
+			},
+			{
+				"Name": "Sleepy",
+				"File": "mio.sleepy.exp3.json"
+			},
+			{
+				"Name": "Gloomy",
+				"File": "mio.gloom.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "mio.idle.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "mio.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "mio.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "mio.shake.motion3.json"
+				}
+			],
+			"Talk": [
+				{
+					"File": "mio.talk.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

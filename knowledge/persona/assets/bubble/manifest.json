@@ -1,0 +1,17 @@
+{
+  "style": "flat-chibi-raster-badge",
+  "canvas": 512,
+  "ring": "#2b2340",
+  "states": {
+    "default": "512/niji-bubble-default.png",
+    "happy": "512/niji-bubble-happy.png",
+    "sleepy": "512/niji-bubble-sleepy.png",
+    "surprised": "512/niji-bubble-surprised.png",
+    "thinking": "512/niji-bubble-thinking.png",
+    "wink": "512/niji-bubble-wink.png",
+    "pout": "512/niji-bubble-pout.png"
+  },
+  "sizes": ["512", "128"],
+  "webp": "webp/",
+  "note": "SVG v1 deprecated; use raster badges. Source concepts in .agent/data/media/concepts/2026-12-13/."
+}
