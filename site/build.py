@@ -278,7 +278,7 @@ CONTENT = {
         "skills_read": "SKILL.md",
         "world_eyebrow": "AI UNIVERSE 虚拟世界",
         "world_title": "每个 Agent 都该有个地方生活",
-        "world_lead": "本地像素世界，四座小镇：总部镇、星际城镇、友商镇与 BetaLabs 研究所。居民按技能等级在悬赏榜接单、去图书馆补课、走传送台出差、向世界播报。",
+        "world_lead": "本地像素世界，四座小镇：总部镇、流光城镇、友商镇与 BetaLabs 研究所。居民按技能等级在悬赏榜接单、去图书馆补课、走传送台出差、向世界播报。",
         "world_points": [
             "镇 = workspace · 公司 = 业务域 · 部门 = SOP · 岗位 = 节点 · 员工 = Agent",
             "订单、悬赏、技能等级、图书馆补课、出差传送与 TKN 积分",

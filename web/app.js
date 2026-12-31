@@ -1088,7 +1088,7 @@ function openRoadModal(aId, bId, label) {
       </div>
       <button class="mini">🎧 对话</button>
     </div>`;
-  }).join('') : `<div class="road-empty">这条路现在没有在途 agent。<br>去任意 agent 的会议窗口输入「去星际城镇出差」，就能看到有人上路。</div>`;
+  }).join('') : `<div class="road-empty">这条路现在没有在途 agent。<br>去任意 agent 的会议窗口输入「去流光城镇出差」，就能看到有人上路。</div>`;
   openModal(`🛣️ ${title}`, head + `<div class="road-list">${cards}</div>`);
   $$('#modalBody [data-meet]').forEach((el) => {
     el.onclick = () => { const id = el.dataset.meet; closeModal(); openMeet(id); };

@@ -683,7 +683,7 @@ def api_access_info(agent_id: str):
             "zip": "/skills/platform/a2a-world-agent.zip",
             "cli": "/skills/platform/a2a-world-agent/a2a_agent.py",
         },
-        "commands": ["状态", "接一单活", "去星际城镇出差", "去工厂看看", "休息一下", "原地待命",
+        "commands": ["状态", "接一单活", "去流光城镇出差", "去工厂看看", "休息一下", "原地待命",
                      "汇报一下最近进展", "播报：..."],
     }
 

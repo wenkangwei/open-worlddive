@@ -851,8 +851,8 @@ class Engine:
     def _district_from_text(self, text: str) -> str | None:
         low = text.lower()
         table = [
-            (("星际之外", "总部镇", "总部"), "hq_town"),
-            (("星际城镇", "跃动", "星际跃动"), "star_town"),
+            (("星港社", "总部镇", "总部"), "hq_town"),
+            (("流光城镇", "流光", "流光"), "star_town"),
             (("allycorp", "友商", "ally"), "ally_town"),
             (("betalabs", "beta", "研究所"), "beta_town"),
         ]
@@ -1123,7 +1123,7 @@ class Engine:
         self.event("📞", f"你与{agent.name}接通了会议", "call")
         return {
             "ok": True, "agent": agent.to_state(self), "greeting": greeting,
-            "quick": ["现在在忙什么？", "接一单活", "去工厂看看", "去星际城镇出差",
+            "quick": ["现在在忙什么？", "接一单活", "去工厂看看", "去流光城镇出差",
                       "汇报一下最近进展", "休息一下"],
         }
 

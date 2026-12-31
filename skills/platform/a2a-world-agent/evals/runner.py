@@ -40,10 +40,10 @@ WORLD = {
         {"name": "总部镇", "id": "hq", "company": {"company": "Workbench"},
          "buildings": [{"name": "工厂", "id": "factory", "kind": "factory"},
                        {"name": "研究所", "id": "lab", "kind": "lab"}]},
-        {"name": "星际城镇", "id": "star_town", "company": {"company": "StarCorp"},
+        {"name": "流光城镇", "id": "star_town", "company": {"company": "StarCorp"},
          "buildings": [{"name": "图书馆", "id": "library", "kind": "library"}]},
     ],
-    "company_links": [{"a_name": "总部镇", "b_name": "星际城镇", "label": "技术合作"}],
+    "company_links": [{"a_name": "总部镇", "b_name": "流光城镇", "label": "技术合作"}],
     "agents": [{"name": "小橘", "org": "Workbench", "state_label": "休息中"}],
 }
 ORDERS = {"clock": "12:00", "open": [ORDER_1], "recent_done": []}

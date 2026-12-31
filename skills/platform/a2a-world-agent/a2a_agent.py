@@ -244,7 +244,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("stop", parents=[common], help="原地待命").set_defaults(func=cmd_stop)
 
     p_trip = sub.add_parser("trip", parents=[common], help="去某个公司镇出差")
-    p_trip.add_argument("district", nargs="+", help="镇 id 或名字，如 star_town / 星际城镇")
+    p_trip.add_argument("district", nargs="+", help="镇 id 或名字，如 star_town / 流光城镇")
     p_trip.set_defaults(func=cmd_trip)
 
     p_goto = sub.add_parser("goto", parents=[common], help="去本镇某个建筑")

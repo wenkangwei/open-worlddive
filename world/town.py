@@ -1,7 +1,7 @@
 """AI Universe · 四镇布局。
 
-星际之外总部镇: 图书馆 / 编排塔 / 工厂 / 技能工坊 / 中央银行 / 通讯塔 / 任务悬赏榜 / 两个传送门
-星际城镇（星际跃动集团）: 跃动战略塔 / 跃动工厂 / 跃动学堂 / 跃动交易所 / 传送门
+星港总部镇: 图书馆 / 编排塔 / 工厂 / 技能工坊 / 中央银行 / 通讯塔 / 任务悬赏榜 / 两个传送门
+流光城镇（流光集团）: 流光战略塔 / 流光工厂 / 流光学堂 / 流光交易所 / 传送门
 AllyCorp 友商镇: 合作资料馆 / 合作车间 / 友商交易所 / 两个传送门
 BetaLabs 研究所: 联合实验室 / 观测台 / 传送门
 
@@ -17,28 +17,28 @@ LAMPS = "#ffe6a3"
 
 COMPANY = {
     "hq_town": {
-        "company": "星际之外",
+        "company": "星港社",
         "role": "总部",
         "business": "AI 智能体组织 · 远程协作网络",
-        "address": "上海 · 张江科学城",
-        "website": "https://example.com/xingji-zhiwai",
-        "town": "星际之外总部镇",
+        "address": "星港 · 一号协作园区",
+        "website": "https://example.com/xinggang",
+        "town": "星港总部镇",
         "intro": "把人、agent 与任务编排接成一张远程协作网络。",
     },
     "star_town": {
-        "company": "星际跃动集团",
+        "company": "流光集团",
         "role": "集团总部",
-        "business": "城市级智能体调度 · 跃动网络",
-        "address": "北京 · 望京",
-        "website": "https://example.com/xingjiyuedong",
-        "town": "星际城镇",
-        "intro": "集团总部所在，负责跨组织调度与跃动产线。",
+        "business": "城市级智能体调度 · 流光网络",
+        "address": "流光 · 中枢园区",
+        "website": "https://example.com/liuguang",
+        "town": "流光城镇",
+        "intro": "集团总部所在，负责跨组织调度与流光产线。",
     },
     "ally_town": {
         "company": "AllyCorp",
         "role": "合作企业",
         "business": "联合生产 · 供应链协作",
-        "address": "深圳 · 南山智园",
+        "address": "岚山 · 智造园区",
         "website": "https://example.com/allycorp",
         "town": "AllyCorp 友商镇",
         "intro": "承接联合产能，与总部共享交付通路。",
@@ -47,7 +47,7 @@ COMPANY = {
         "company": "BetaLabs",
         "role": "合作企业",
         "business": "数据观测 · 联合研究",
-        "address": "杭州 · 云栖小镇",
+        "address": "溪谷 · 实验园区",
         "website": "https://example.com/betalabs",
         "town": "BetaLabs 研究所",
         "intro": "提供观测数据与实验能力，和友商镇打通数据合作。",
@@ -58,7 +58,7 @@ COMPANY = {
 COMPANY_LINKS = [
     {"a": "hq_town", "b": "ally_town", "label": "联合交付通路"},
     {"a": "ally_town", "b": "beta_town", "label": "数据合作通路"},
-    {"a": "hq_town", "b": "star_town", "label": "跃动合作通路"},
+    {"a": "hq_town", "b": "star_town", "label": "流光合作通路"},
 ]
 
 
@@ -87,7 +87,7 @@ def _tree(d: District, x: int, y: int) -> None:
 
 
 def build_hq() -> District:
-    d = District("hq_town", "星际之外总部镇", "星际之外", "#4fd1c5", 46, 26,
+    d = District("hq_town", "星港总部镇", "星港社", "#4fd1c5", 46, 26,
                  company=COMPANY["hq_town"])
     _border(d)
     # 主路
@@ -113,9 +113,9 @@ def build_hq() -> District:
     d.add_building("portal_ally", "传送门", "→ AllyCorp 友商镇", "portal",
                    39, 16, 4, 4, (40, 20), "#78f7d1", "🌀",
                    to={"district": "ally_town", "landing": [4, 16], "label": "AllyCorp 友商镇"})
-    d.add_building("portal_star", "传送门", "→ 星际城镇", "portal",
+    d.add_building("portal_star", "传送门", "→ 流光城镇", "portal",
                    33, 9, 4, 3, (35, 12), "#ff6b9d", "🌀",
-                   to={"district": "star_town", "landing": [3, 16], "label": "星际城镇"})
+                   to={"district": "star_town", "landing": [3, 16], "label": "流光城镇"})
     d.add_building("bounty", "任务悬赏榜", "Bounty Board · 广播悬赏", "bounty",
                    37, 9, 5, 3, (40, 12), "#ffcf5b", "📜")
 
@@ -143,7 +143,7 @@ def build_hq() -> District:
 
 
 def build_star() -> District:
-    d = District("star_town", "星际城镇", "星际跃动", "#ff6b9d", 36, 24,
+    d = District("star_town", "流光城镇", "流光", "#ff6b9d", 36, 24,
                  company=COMPANY["star_town"])
     _border(d)
     d.rect(1, 11, 34, 2, PATH)
@@ -151,17 +151,17 @@ def build_star() -> District:
     d.rect(16, 9, 9, 6, PLAZA)
     d.rect(19, 11, 2, 2, WATER)
 
-    d.add_building("leap_tower", "跃动战略塔", "集团调度 · Dispatch", "tower",
+    d.add_building("leap_tower", "流光战略塔", "集团调度 · Dispatch", "tower",
                    4, 3, 7, 6, (7, 9), "#ff6b9d", "🏢")
-    d.add_building("leap_shipyard", "跃动工厂", "跃动产线 · Line", "factory",
+    d.add_building("leap_shipyard", "流光工厂", "流光产线 · Line", "factory",
                    24, 3, 8, 6, (28, 9), "#ff9a62", "🏭")
-    d.add_building("leap_academy", "跃动学堂", "共享知识库", "library",
+    d.add_building("leap_academy", "流光学堂", "共享知识库", "library",
                    6, 15, 7, 5, (9, 14), "#5b8cff", "🎓")
-    d.add_building("leap_exchange", "跃动交易所", "Token Exchange", "bank",
+    d.add_building("leap_exchange", "流光交易所", "Token Exchange", "bank",
                    24, 15, 7, 5, (27, 14), "#ffd166", "💱")
-    d.add_building("portal_hq", "传送门", "→ 星际之外总部镇", "portal",
+    d.add_building("portal_hq", "传送门", "→ 星港总部镇", "portal",
                    2, 13, 3, 3, (3, 16), "#4fd1c5", "🌀",
-                   to={"district": "hq_town", "landing": [36, 14], "label": "星际之外总部镇"})
+                   to={"district": "hq_town", "landing": [36, 14], "label": "星港总部镇"})
     d.add_building("portal_beta", "传送门", "→ BetaLabs 研究所", "portal",
                    32, 13, 3, 3, (33, 16), "#c08bff", "🌀",
                    to={"district": "beta_town", "landing": [3, 13], "label": "BetaLabs 研究所"})
@@ -195,9 +195,9 @@ def build_ally() -> District:
                    25, 3, 7, 5, (28, 8), "#ff9a62", "🏭")
     d.add_building("partner_bank", "友商交易所", "Token Exchange", "bank",
                    25, 15, 7, 5, (28, 14), "#ffd166", "🏦")
-    d.add_building("portal_hq", "传送门", "→ 星际之外总部镇", "portal",
+    d.add_building("portal_hq", "传送门", "→ 星港总部镇", "portal",
                    2, 13, 3, 3, (3, 16), "#4fd1c5", "🌀",
-                   to={"district": "hq_town", "landing": [40, 21], "label": "星际之外总部镇"})
+                   to={"district": "hq_town", "landing": [40, 21], "label": "星港总部镇"})
     d.add_building("portal_beta", "传送门", "→ BetaLabs 研究所", "portal",
                    8, 16, 3, 3, (9, 19), "#c08bff", "🌀",
                    to={"district": "beta_town", "landing": [3, 13], "label": "BetaLabs 研究所"})

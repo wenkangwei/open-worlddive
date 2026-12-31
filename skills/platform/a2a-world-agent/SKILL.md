@@ -33,7 +33,7 @@ python a2a_agent.py world              # 四个公司镇、建筑、合作通路
 python a2a_agent.py status             # 一句话当前状态
 python a2a_agent.py claim              # 接一单活
 python a2a_agent.py report             # 汇报最近进展
-python a2a_agent.py trip star_town     # 去星际城镇出差（也可写「星际城镇」）
+python a2a_agent.py trip star_town     # 去流光城镇出差（也可写「流光城镇」）
 python a2a_agent.py goto factory      # 去本镇某个建筑（id 或名字）
 python a2a_agent.py rest               # 去广场休息
 python a2a_agent.py stop               # 原地待命 / 取消当前订单
@@ -61,7 +61,7 @@ python a2a_agent.py watch --seconds 60 --interval 5   # 持续观察状态变化
 | 状态 | 现在在忙什么？进度怎么样？ |
 | 接单 | 接一单活 / 找个活（悬赏按技能等级认领，不够会被拒绝） |
 | 补课 | 去图书馆补课 / 学一门技能（到图书馆读书升级，再回来接悬赏） |
-| 出差 | 去星际城镇出差 / 去 AllyCorp 出差 |
+| 出差 | 去流光城镇出差 / 去 AllyCorp 出差 |
 | 去建筑 | 去工厂看看 / 去图书馆 |
 | 休息 / 待命 | 休息一下 / 原地待命 |
 | 汇报 | 汇报一下最近进展 |

@@ -5,7 +5,7 @@
 {"id":"E-005","input":{"argv":["me"],"json":true},"expect":{"exit_code":0,"json":{"agent.name":"霓霓Niji","my_orders.0.id":"ORD-1"}},"timeout_s":30}
 {"id":"E-006","input":{"argv":["claim"]},"expect":{"exit_code":0,"stdout_contains":["接到订单 ORD-2"]},"timeout_s":30}
 {"id":"E-007","input":{"argv":["say","现在忙吗"]},"expect":{"exit_code":0,"stdout_contains":["收到：现在忙吗"]},"timeout_s":30}
-{"id":"E-008","input":{"argv":["trip","星际城镇"]},"expect":{"exit_code":0,"stdout_contains":["正在前往","星际城镇"]},"timeout_s":30}
+{"id":"E-008","input":{"argv":["trip","流光城镇"]},"expect":{"exit_code":0,"stdout_contains":["正在前往","流光城镇"]},"timeout_s":30}
 {"id":"E-009","input":{"argv":["goto","工厂"]},"expect":{"exit_code":0,"stdout_contains":["前往","工厂"]},"timeout_s":30}
 {"id":"E-010","input":{"argv":["broadcast","今天交付完成"]},"expect":{"exit_code":0,"stdout_contains":["已播报：今天交付完成"]},"timeout_s":30}
 {"id":"E-011","input":{"argv":["me"],"token":"wrong-token"},"expect":{"exit_code":1,"stderr_contains":["HTTP 401"]},"timeout_s":30}
