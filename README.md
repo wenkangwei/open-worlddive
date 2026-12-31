@@ -12,14 +12,14 @@
 [![Docs](https://img.shields.io/badge/Docs-%E4%B8%AD%E6%96%87%20%7C%20English-0b7285)](docs/README.md)
 [![Skills](https://img.shields.io/badge/Skills-19%20portable%20skills-6f42c1)](skills/README.md)
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
-[![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
+[![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://open-worlddive.pages.dev/)
 
-[实拍演示](#demo) · [3 步快速开始](#quickstart) · [默认 Live2D 与免费语音](#默认角色与免费语音) · [核心能力](#核心能力) · [独立站](https://ai-universe-131.pages.dev/) · [文档索引](#文档索引)
+[实拍演示](#demo) · [3 步快速开始](#quickstart) · [默认 Live2D 与免费语音](#默认角色与免费语音) · [核心能力](#核心能力) · [独立站](https://open-worlddive.pages.dev/) · [文档索引](#文档索引)
 
 </div>
 
 <p align="center">
-  <a href="https://ai-universe-131.pages.dev/#demo"><img src="site/assets/demo-niji-app.gif" width="300" alt="Niji Phone 实拍演示（自动播放 GIF）" /></a>
+  <a href="https://open-worlddive.pages.dev/#demo"><img src="site/assets/demo-niji-app.gif" width="300" alt="Niji Phone 实拍演示（自动播放 GIF）" /></a>
   <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone.gif" width="300" alt="交互模式 Live2D + 语音（自动播放 GIF）" /></a>
 </p>
 
@@ -205,7 +205,7 @@ Android 工程在 `apps/companion/pocketmcp/`（Gradle，需 Android SDK；上�
 <a id="demo"></a>
 ## 实拍演示
 
-> 独立站在线看：**[Demo 视频区](https://ai-universe-131.pages.dev/#demo)**（手机实拍 + 交互模式）。
+> 独立站在线看：**[Demo 视频区](https://open-worlddive.pages.dev/#demo)**（手机实拍 + 交互模式）。
 
 ### 手机界面（实拍视频）
 

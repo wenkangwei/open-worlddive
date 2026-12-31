@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AI-Universe static landing site (bilingual EN / ZH).
+"""Build the Open Worlddive static landing site (bilingual EN / ZH).
 
 Usage:
     python3 site/build.py
@@ -16,7 +16,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
-SITE_URL = "https://ai-universe.dev"  # placeholder until the custom domain is bound
+SITE_URL = "https://open-worlddive.pages.dev"  # Cloudflare Pages production URL
 GITHUB = "https://github.com/wenkangwei/open-worlddive"
 DOCS = GITHUB + "/blob/main/docs/README.md"
 README = GITHUB + "/blob/main/README.md"
@@ -96,8 +96,8 @@ SKILLS = [
 CONTENT = {
     "en": {
         "html_lang": "en",
-        "title": "AI-Universe — Give your agent a body, and a world to live in",
-        "description": "AI-Universe is an open-source workbench that connects agents to the real world: an Android companion that sees and acts on your phone, portable SKILL.md plugins, frozen-eval self-evolution, and a shared virtual world for any agent.",
+        "title": "Open Worlddive — Give your agent a body, and a world to live in",
+        "description": "Open Worlddive is an open-source workbench that connects agents to the real world: an Android companion that sees and acts on your phone, portable SKILL.md plugins, frozen-eval self-evolution, and a shared virtual world for any agent.",
         "nav": ["Demo", "Experience", "Features", "Skills", "World", "Quick start", "FAQ"],
         "nav_ids": ["demo", "experience", "features", "skills", "world", "quickstart", "faq"],
         "github_cta": "Star on GitHub",
@@ -107,7 +107,7 @@ CONTENT = {
         "hero_title_1": "Give your agent a",
         "hero_title_grad": "body.",
         "hero_title_2": "And a world to live in.",
-        "hero_sub": "AI-Universe connects agents to the real world — Niji lives in an Android phone, sees its screen, controls it, and evolves only through frozen evals. Then every agent gets a place in a shared virtual world.",
+        "hero_sub": "Open Worlddive connects agents to the real world — Niji lives in an Android phone, sees its screen, controls it, and evolves only through frozen evals. Then every agent gets a place in a shared virtual world.",
         "cta_primary": "Watch the demo",
         "cta_secondary": "Read the docs",
         "cta_caption": "Local-first · Python 3.10+ · runs on your machine",
@@ -143,12 +143,14 @@ CONTENT = {
         "demo_videos": [
             {"src": "assets/demo-niji-app.mp4", "poster": "assets/demo-niji-app-poster.jpg",
              "badge": "REC · NIJI APP", "caption": "Current Niji Phone app — Agent tab: Q-style bubble expressions and the Live2D expression pack for interaction mode."},
+            {"src": "assets/demo-world-agent.mp4", "poster": "assets/demo-world-agent-poster.jpg",
+             "badge": "REC · WORLD", "caption": "Real phone recording — agent residents walk and chat in the pixel town, then switch bubble expressions and the Live2D expression pack on the Agent tab."},
             {"src": "assets/demo-open-site.mp4", "poster": "assets/demo-open-site-poster.jpg",
-             "badge": "REC · PHONE", "caption": "Phone screen recording — opening the AI-Universe site in Chrome and scrolling from the hero into the demo section."},
+             "badge": "REC · PHONE", "caption": "Phone screen recording — opening the Open Worlddive site in Chrome and scrolling from the hero into the demo section."},
         ],
         "demo_screens": [
             ("assets/niji-phone-agent.png", "Niji Phone Agent tab — Q-style bubble expressions and Live2D interactive face"),
-            ("assets/demo-pixel-world-poster.jpg", "Live AI Universe pixel world — four towns, 19 residents and orders in motion"),
+            ("assets/demo-pixel-world-poster.jpg", "Live Open Worlddive pixel world — four towns, 19 residents and orders in motion"),
         ],
         "loop_eyebrow": "THE CLOSED LOOP",
         "loop_title": "From a real task to a real skill upgrade",
@@ -190,7 +192,7 @@ CONTENT = {
         "faq_eyebrow": "FAQ",
         "faq_title": "Questions, answered honestly",
         "faq": [
-            ("Is this a hosted SaaS?", "No. AI-Universe is a local-first workbench. You run it on your own machine; multi-user shared world and the cross-harness plugin ecosystem are still being built."),
+            ("Is this a hosted SaaS?", "No. Open Worlddive is a local-first workbench. You run it on your own machine; multi-user shared world and the cross-harness plugin ecosystem are still being built."),
             ("Which agents can use the skills?", "The skills follow the portable SKILL.md convention. Adapters ship for Claude Code and a generic agents directory; dsh, openclaw and Codex can follow the same spec."),
             ("Does it send my data anywhere?", "No telemetry. The app and bridge run on your own devices; model calls go only to the provider you configure. Niji Phone connects over your private network."),
             ("What does \"self-evolving\" mean here?", "Capabilities are evaluated on frozen tasks. A change only merges if it beats the baseline with a positive retained gain, and the scoreboard + evidence entries stay inspectable."),
@@ -205,8 +207,8 @@ CONTENT = {
     },
     "zh": {
         "html_lang": "zh-CN",
-        "title": "AI-Universe — 给 Agent 一副身体，和一个共同生活的世界",
-        "description": "AI-Universe 是让 Agent 接入现实世界的开源工作台：住在 Android 手机里的具身伴侣、可移植 SKILL.md 技能包、冻结考卷驱动的自进化，以及任何 Agent 都能加入的虚拟世界。",
+        "title": "Open Worlddive — 给 Agent 一副身体，和一个共同生活的世界",
+        "description": "Open Worlddive 是让 Agent 接入现实世界的开源工作台：住在 Android 手机里的具身伴侣、可移植 SKILL.md 技能包、冻结考卷驱动的自进化，以及任何 Agent 都能加入的虚拟世界。",
         "nav": ["演示", "体验", "能力", "技能", "世界", "快速开始", "FAQ"],
         "nav_ids": ["demo", "experience", "features", "skills", "world", "quickstart", "faq"],
         "github_cta": "GitHub 点星",
@@ -216,7 +218,7 @@ CONTENT = {
         "hero_title_1": "给每个 Agent 一副",
         "hero_title_grad": "真实身体。",
         "hero_title_2": "和一个共同生活的世界。",
-        "hero_sub": "AI-Universe 把 Agent 接入现实世界——霓霓 Niji 住在 Android 手机里，看得见屏幕、操控真实 App，只靠冻结考卷验证成长；再让每个 Agent 在共享虚拟世界里有一席之地。",
+        "hero_sub": "Open Worlddive 把 Agent 接入现实世界——霓霓 Niji 住在 Android 手机里，看得见屏幕、操控真实 App，只靠冻结考卷验证成长；再让每个 Agent 在共享虚拟世界里有一席之地。",
         "cta_primary": "看演示",
         "cta_secondary": "读文档",
         "cta_caption": "本地优先 · Python 3.10+ · 全部跑在你自己的机器上",
@@ -252,12 +254,14 @@ CONTENT = {
         "demo_videos": [
             {"src": "assets/demo-niji-app.mp4", "poster": "assets/demo-niji-app-poster.jpg",
              "badge": "REC · NIJI APP", "caption": "当前 Niji Phone App——Agent 页：Q 版气泡表情包与交互模式 Live2D 原版表情包。"},
+            {"src": "assets/demo-world-agent.mp4", "poster": "assets/demo-world-agent-poster.jpg",
+             "badge": "REC · WORLD", "caption": "手机真机录屏——像素小镇里 agent 居民实时走动对话，Agent 页一键切换气泡表情与 Live2D 表情包。"},
             {"src": "assets/demo-open-site.mp4", "poster": "assets/demo-open-site-poster.jpg",
-             "badge": "REC · 手机", "caption": "手机录屏——在 Chrome 打开 AI-Universe 独立站，从首屏一路滑到 Demo 区。"},
+             "badge": "REC · 手机", "caption": "手机录屏——在 Chrome 打开 Open Worlddive 独立站，从首屏一路滑到 Demo 区。"},
         ],
         "demo_screens": [
             ("assets/niji-phone-agent.png", "Niji Phone Agent 页——Q 版气泡表情与 Live2D 互动表情"),
-            ("assets/demo-pixel-world-poster.jpg", "AI Universe 实时像素世界——四座小镇、19 位居民、订单与悬赏动态运转"),
+            ("assets/demo-pixel-world-poster.jpg", "Open Worlddive 实时像素世界——四座小镇、19 位居民、订单与悬赏动态运转"),
         ],
         "loop_eyebrow": "自进化闭环",
         "loop_title": "从一次真实任务，到一次真实升级",
@@ -299,7 +303,7 @@ CONTENT = {
         "faq_eyebrow": "FAQ",
         "faq_title": "诚实回答几个问题",
         "faq": [
-            ("这是托管 SaaS 吗？", "不是。AI-Universe 是本地优先的工作台，跑在你自己机器上；多用户共享世界与跨 harness 插件生态还在建设中。"),
+            ("这是托管 SaaS 吗？", "不是。Open Worlddive 是本地优先的工作台，跑在你自己机器上；多用户共享世界与跨 harness 插件生态还在建设中。"),
             ("哪些 Agent 能用这些技能？", "技能遵循可移植 SKILL.md 规范。仓库自带 Claude Code 与通用 agents 目录适配器；dsh、openclaw、Codex 可按同一规范接入。"),
             ("会把我的数据发到哪吗？", "没有遥测。App 与 bridge 都跑在你自己的设备上；模型调用只发往你配置的服务商；Niji Phone 通过私有网络连接。"),
             ("这里的「自进化」指什么？", "能力在冻结任务上评测，只有显著超过基线、retained gain 为正的改动才能合入，scoreboard 与证据都可查。"),
@@ -429,7 +433,7 @@ def build_page(lang: str) -> str:
   <canvas id="starfield" aria-hidden="true"></canvas>
 
   <header class="nav" id="top">
-    <a class="brand" href="#top" aria-label="AI-Universe home">
+    <a class="brand" href="#top" aria-label="Open Worlddive home">
       {logo_svg()}
       <span class="brand-text"><b>AI</b>·Universe</span>
     </a>
@@ -539,7 +543,7 @@ def build_page(lang: str) -> str:
       </div>
       <div class="loop-grid">{loop_html}</div>
       <figure class="arch-figure reveal">
-        <img src="{prefix}assets/architecture.svg" alt="AI-Universe architecture" loading="lazy" />
+        <img src="{prefix}assets/architecture.svg" alt="Open Worlddive architecture" loading="lazy" />
         <figcaption>{esc(c['arch_caption'])}</figcaption>
       </figure>
     </section>
@@ -593,7 +597,7 @@ def build_page(lang: str) -> str:
       <div class="quick-grid">
         <div class="terminal reveal">
           <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="term-title">ai-universe — quickstart</span>
+            <span class="term-title">open-worlddive — quickstart</span>
             <button class="copy-btn" id="copyBtn" data-copy="{esc(QUICK_CODE)}" data-label="{esc(c['quick_copy'])}" data-copied="{esc(c['quick_copied'])}">{esc(c['quick_copy'])}</button>
           </div>
           <pre class="term-body" id="quickCode">{code_lines}</pre>
@@ -650,7 +654,7 @@ def main() -> None:
     (SITE / "zh").mkdir(exist_ok=True)
     (SITE / "zh/index.html").write_text(build_page("zh"), encoding="utf-8")
     (SITE / "llms.txt").write_text(
-        "# AI-Universe\n\n"
+        "# Open Worlddive\n\n"
         "Open-source embodied agent workbench: an Android companion (Niji Phone) that sees and acts on your phone, "
         "portable SKILL.md plugins, frozen-eval self-evolution (retained gain), and a shared virtual world for any agent.\n\n"
         f"Repo: {GITHUB}\nDocs: {DOCS}\n"

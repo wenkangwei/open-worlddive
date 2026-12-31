@@ -27,14 +27,14 @@ Or through the Niji update server preview route: `http://<host>:8795/site/` (en)
 
 ## Deploy (Cloudflare Pages)
 
-The site is published as a direct-upload Pages project named `ai-universe`
+The site is published as a direct-upload Pages project named `open-worlddive`
 (config in repo-root `wrangler.toml`, output dir `site/`):
 
 ```bash
-wrangler pages deploy site --project-name=ai-universe --branch=main
+wrangler pages deploy site --project-name=open-worlddive --branch=main
 ```
 
-Current URL: `https://ai-universe-131.pages.dev` (custom domain not bound yet).
+Current URL: `https://open-worlddive.pages.dev` (custom domain not bound yet).
 
 ## Visit counter
 

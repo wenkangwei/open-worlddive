@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img"
      aria-labelledby="fig-title fig-desc">
-  <title id="fig-title">图 1 · open-worlddive 分层架构、数据治理与自进化闭环</title>
+  <title id="fig-title">图 1 · Open Worlddive 分层架构、数据治理与自进化闭环</title>
   <desc id="fig-desc">三层架构（入口/平台/技能与数据层）、四层数据治理、self-evolve 评估闭环、快速上手命令与安全边界。</desc>
   <defs>
     <style>
@@ -41,8 +41,8 @@
   <rect class="bg" x="0" y="0" width="1600" height="1040"/>
 
   <!-- Figure header (paper-style) -->
-  <text class="title" x="48" y="48">图 1 · open-worlddive：自进化 Agent 工作台的分层架构、数据治理与评估闭环</text>
-  <text class="subtitle" x="48" y="76">Figure 1. open-worlddive — layered architecture, four-tier data governance, and the self-evolve evaluation loop (design v0.6, 2026-12)</text>
+  <text class="title" x="48" y="48">图 1 · Open Worlddive：自进化 Agent 工作台的分层架构、数据治理与评估闭环</text>
+  <text class="subtitle" x="48" y="76">Figure 1. Open Worlddive — layered architecture, four-tier data governance, and the self-evolve evaluation loop (design v0.6, 2026-12)</text>
 
   <!-- ================= Panel A ================= -->
   <rect class="panel" x="40" y="100" width="980" height="760" rx="10"/>

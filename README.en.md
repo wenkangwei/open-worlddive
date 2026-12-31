@@ -12,14 +12,14 @@
 [![Docs](https://img.shields.io/badge/Docs-English%20%7C%20%E4%B8%AD%E6%96%87-0b7285)](docs/README.md)
 [![Skills](https://img.shields.io/badge/Skills-19%20portable%20skills-6f42c1)](skills/README.md)
 [![Agent](https://img.shields.io/badge/Agent-Niji%20Phone-ff69b4)](apps/companion/README.md)
-[![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://ai-universe-131.pages.dev/)
+[![Website](https://img.shields.io/badge/Website-Live%20Demo-4fd1c5)](https://open-worlddive.pages.dev/)
 
-[Demos](#demo) · [3-step Quick Start](#quickstart) · [Default Live2D & free TTS](#default-live2d-and-free-voice) · [Core features](#core-features) · [Website](https://ai-universe-131.pages.dev/) · [Docs](#documentation-index)
+[Demos](#demo) · [3-step Quick Start](#quickstart) · [Default Live2D & free TTS](#default-live2d-and-free-voice) · [Core features](#core-features) · [Website](https://open-worlddive.pages.dev/) · [Docs](#documentation-index)
 
 </div>
 
 <p align="center">
-  <a href="https://ai-universe-131.pages.dev/#demo"><img src="site/assets/demo-niji-app.gif" width="300" alt="Niji Phone recorded demo (autoplay GIF)" /></a>
+  <a href="https://open-worlddive.pages.dev/#demo"><img src="site/assets/demo-niji-app.gif" width="300" alt="Niji Phone recorded demo (autoplay GIF)" /></a>
   <a href="site/assets/demo-interactive-phone.mp4"><img src="site/assets/demo-interactive-phone.gif" width="300" alt="Interactive mode Live2D + voice (autoplay GIF)" /></a>
 </p>
 
@@ -205,7 +205,7 @@ Don't want to build a character or pay for TTS? The repo ships a **zero-cost end
 <a id="demo"></a>
 ## Demos
 
-> Watch online on the standalone site: **[Demo videos](https://ai-universe-131.pages.dev/#demo)** (phone recordings + interactive mode).
+> Watch online on the standalone site: **[Demo videos](https://open-worlddive.pages.dev/#demo)** (phone recordings + interactive mode).
 
 ### Phone UI (recorded demos)
 

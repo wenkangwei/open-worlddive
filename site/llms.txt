@@ -1,4 +1,4 @@
-# AI-Universe
+# Open Worlddive
 
 Open-source embodied agent workbench: an Android companion (Niji Phone) that sees and acts on your phone, portable SKILL.md plugins, frozen-eval self-evolution (retained gain), and a shared virtual world for any agent.
 
