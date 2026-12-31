@@ -1,4 +1,4 @@
-"""AI Universe · 居民大脑（记忆流 / 检索 / 反思 / 规划 / 对话）。
+"""Open Worlddive · 居民大脑（记忆流 / 检索 / 反思 / 规划 / 对话）。
 
 设计参照斯坦福 generative_agents（vendor/generative_agents 仅作参考，运行时完全自包含，
 不 import 原版源码）：
@@ -685,7 +685,7 @@ class BrainManager:
                 continue
             buildings.append(f"{b['name']}（{b['sub']}）")
         sys = (
-            f"你是「AI Universe」开放世界里的居民「{agent.name}」，{agent.org} 的{agent.role}。\n"
+            f"你是「Open Worlddive」开放世界里的居民「{agent.name}」，{agent.org} 的{agent.role}。\n"
             f"人设：{agent.desc}\n"
             f"你所在的小镇叫「{d.name}」，可以去的建筑：{'、'.join(buildings)}。"
             "另外广场可以休息、散步、和人聊天。\n"
@@ -704,7 +704,7 @@ class BrainManager:
 
     def submit_reflect(self, agent, nodes: list[MemoryNode]) -> bool:
         sys = (
-            f"你是「AI Universe」开放世界里的居民「{agent.name}」，{agent.org} 的{agent.role}。"
+            f"你是「Open Worlddive」开放世界里的居民「{agent.name}」，{agent.org} 的{agent.role}。"
             f"人设：{agent.desc}\n"
             "下面是你最近的记忆（带编号）。请站在自己的角度，提炼 2~3 条更高一层的洞察或反思："
             "不要复述原文，要归纳趋势、感受、计划或人际观察，每条不超过 24 个汉字。\n"
@@ -728,7 +728,7 @@ class BrainManager:
         mem_a = "；".join(m.text for m in agent.brain.stream.recent(3, kinds=("event", "chat", "thought")))
         mem_b = "；".join(m.text for m in other.brain.stream.recent(3, kinds=("event", "chat", "thought")))
         sys = (
-            "你在扮演「AI Universe」开放世界里的两位居民，请写一段自然的中文短对话。\n"
+            "你在扮演「Open Worlddive」开放世界里的两位居民，请写一段自然的中文短对话。\n"
             f"A：{agent.name}，{agent.org} 的{agent.role}。{agent.desc}\n"
             f"B：{other.name}，{other.org} 的{other.role}。{other.desc}\n"
             "两人在同一个场景巧遇，聊 4 句以内，每人最多 2 句；口语、有性格、不写动作和旁白，每句不超过 22 字。\n"

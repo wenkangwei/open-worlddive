@@ -1,4 +1,4 @@
-# Agent Workbench：自进化 Agent 工作台 · 方案与架构
+# Open Worlddive：自进化 Agent 工作台 · 方案与架构
 
 > 语言：**中文** · [English](ARCHITECTURE.en.md)
 
@@ -8,7 +8,7 @@
 
 ## 1. 目标与一句话定位
 
-跨 harness（Claude Code / dsh / openclaw / Codex / …）即插即用的标准技能集合 + 知识库 + 数据闭环，让 agent 越用越强；**AI-Universe 像素世界是它的脸面**（可视化管理面 + 多 agent 协作界面）。
+跨 harness（Claude Code / dsh / openclaw / Codex / …）即插即用的标准技能集合 + 知识库 + 数据闭环，让 agent 越用越强；**Open Worlddive 像素世界是它的脸面**（可视化管理面 + 多 agent 协作界面）。
 
 **一句话：runtime 管"变强"，世界管"看见与协作"，技能（SKILL.md）是贯穿一切的通用货币。**
 
@@ -98,7 +98,7 @@ agent-workbench/
 │  └─ taxonomy/vocab.yaml          #   受控词表（§11）
 ├─ adapters/                       #   claude-code/ · agents-dir/ · dsh/ · codex/
 ├─ apps/
-│  └─ world/                       #   AI-Universe（git submodule）
+│  └─ world/                       #   Open Worlddive（git submodule）
 ├─ data/                           #   scoreboard.sqlite · ledger.sqlite · tokens（0600）
 └─ docs/
 ```
@@ -273,7 +273,7 @@ judge: scripts/judge.py#completion  # 可执行判分器引用
 
 ## 17. 实施路线
 
-- **阶段 0**：monorepo init；合并两份 AI-Universe 检出；submodule 挂载。
+- **阶段 0**：monorepo init；合并两份 Open Worlddive 检出；submodule 挂载。
 - **阶段 1**：registry + adapters(claude-code/agents-dir) + self-evolve；切片 trend-research 全链（先 GitHub trending + awesome diff）。
 - **阶段 2**：gateway + 工坊/图书馆/工厂/设备厂桥接（单用户单镇）；phone-use 并行。
 - **阶段 3**：分镇注册、真鉴权、能力目录、审批、TKN 结算真实化、增量推送；TCS 双向；四公司镇演示数据迁移为 domains.yaml 首个真实负载。

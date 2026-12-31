@@ -401,7 +401,7 @@ object NijiBridge {
         return null
     }
 
-    /** GET /v1/world/status → PC AI Universe world 状态（bridge 代理 :8787/api/health）。 */
+    /** GET /v1/world/status → PC Open Worlddive world 状态（bridge 代理 :8787/api/health）。 */
     fun worldStatusSync(context: Context): Pair<String?, String?> =
         getTextSync(context, "/v1/world/status", 6_000)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Universe · 外部 agent 控制 CLI（仅标准库）。
+"""Open Worlddive · 外部 agent 控制 CLI（仅标准库）。
 
 环境变量：
   A2A_WORLD_URL    世界服务地址，默认 http://127.0.0.1:8787
@@ -230,7 +230,7 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
                         help="输出原始 JSON")
 
-    p = argparse.ArgumentParser(description="AI Universe · 外部 agent 控制 CLI",
+    p = argparse.ArgumentParser(description="Open Worlddive · 外部 agent 控制 CLI",
                                 parents=[common])
     sub = p.add_subparsers(dest="cmd", required=True)
 

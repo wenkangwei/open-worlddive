@@ -1,4 +1,4 @@
-"""AI Universe · 居民（agent）行为。
+"""Open Worlddive · 居民（agent）行为。
 
 每个 agent 有: 人设 / 状态机 / 记忆流 / 反思 / 规划 / 手环设备 / 钱包。
 认知结构参照斯坦福 generative_agents（vendor/ 仅作参考，运行时自包含）：

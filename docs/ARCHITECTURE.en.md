@@ -1,4 +1,4 @@
-# Agent Workbench: Self-Evolving Agent Workbench — Design and Architecture
+# Open Worlddive: Self-Evolving Agent Workbench — Design and Architecture
 
 > Language: [中文](ARCHITECTURE.md) · **English**
 
@@ -8,7 +8,7 @@ Version v0.6 (draft) · 2026-12-06 · Authors: wwk and Claude Code (joint resear
 
 ## 1. Goals and one-line positioning
 
-A cross-harness (Claude Code / dsh / openclaw / Codex / …) plug-and-play collection of standard skills + a knowledge base + a data loop, so agents get stronger the more they are used. **The AI-Universe pixel world is its face** (visual management plane + multi-agent collaboration interface).
+A cross-harness (Claude Code / dsh / openclaw / Codex / …) plug-and-play collection of standard skills + a knowledge base + a data loop, so agents get stronger the more they are used. **The Open Worlddive pixel world is its face** (visual management plane + multi-agent collaboration interface).
 
 **In one sentence: runtime manages "getting stronger", the world manages "seeing and collaborating", and skills (`SKILL.md`) are the universal currency running through everything.**
 
@@ -99,7 +99,7 @@ agent-workbench/
 │  └─ taxonomy/vocab.yaml          #   Controlled vocabulary (§11)
 ├─ adapters/                       #   claude-code/ · agents-dir/ · dsh/ · codex/
 ├─ apps/
-│  └─ world/                       #   AI-Universe (git submodule)
+│  └─ world/                       #   Open Worlddive (git submodule)
 ├─ data/                           #   scoreboard.sqlite · ledger.sqlite · tokens (0600)
 └─ docs/
 ```
@@ -274,7 +274,7 @@ Zero platform dependency for skills (highest) | runtime is the single authority,
 
 ## 17. Implementation roadmap
 
-- **Phase 0**: monorepo init; merge two AI-Universe checkouts; mount submodule.
+- **Phase 0**: monorepo init; merge two Open Worlddive checkouts; mount submodule.
 - **Phase 1**: registry + adapters (claude-code/agents-dir) + self-evolve; slice the full trend-research chain (GitHub trending + awesome diff first).
 - **Phase 2**: gateway + workshop/library/factory/device-factory bridging (single user, single town); `phone-use` in parallel.
 - **Phase 3**: multi-town registration, real auth, capability catalog, approvals, real TKN settlement, incremental push; TCS bidirectional; migrate four-company-town demo data as the first real load of `domains.yaml`.

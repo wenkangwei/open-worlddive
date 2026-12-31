@@ -1,4 +1,4 @@
-"""AI Universe · 模拟引擎。
+"""Open Worlddive · 模拟引擎。
 
 时间：1 游戏分钟 = 1 模拟秒（speed=1 时），世界从 09:00 开始。
 真实事件（TCS 节点完成 / 飞书推送）只读接入或手动触发，不写回 TCS。
@@ -222,7 +222,7 @@ class Engine:
     def world_broadcast(self, agent: Agent, text: str) -> None:
         self.stats["broadcasts"] += 1
         self.event("📡", f"{agent.name}：{text}", "broadcast")
-        self.feishu.push_async(f"[AI Universe {self.clock()}] 📡 {agent.name}：{text}")
+        self.feishu.push_async(f"[Open Worlddive {self.clock()}] 📡 {agent.name}：{text}")
         if self.brain.enabled:
             for a in self.agents:
                 if a is not agent and a.district == agent.district and a.state != "traveling":
@@ -333,7 +333,7 @@ class Engine:
         msg = (f"广播悬赏：{order['title']} · 需「{order['skill']}」Lv{order['level']} · "
                f"赏金 {order['reward']:.0f} TKN（{order['building_name']}）")
         self.event("📜", msg, "bounty")
-        self.feishu.push_async(f"[AI Universe {self.clock()}] 📜 {msg}")
+        self.feishu.push_async(f"[Open Worlddive {self.clock()}] 📜 {msg}")
         return order
 
     def claim_bounty(self, order_id: str) -> dict:
@@ -500,12 +500,12 @@ class Engine:
             self.event("🏅", f"{agent.name} 完成悬赏「{order['title']}」"
                              f"（{order['skill']} Lv{order['level']}），金库结算 {reward:.0f} TKN", "money")
             self.feishu.push_async(
-                f"[AI Universe {self.clock()}] 🏅 {agent.name} 完成悬赏「{order['title']}」，"
+                f"[Open Worlddive {self.clock()}] 🏅 {agent.name} 完成悬赏「{order['title']}」，"
                 f"结算 {reward:.0f} TKN")
         else:
             self.event("✅", f"{agent.name} 完成「{order['title']}」，金库结算 {reward:.0f} TKN", "money")
             self.feishu.push_async(
-                f"[AI Universe {self.clock()}] ✅ {agent.name} 完成订单「{order['title']}」，结算 {reward:.0f} TKN")
+                f"[Open Worlddive {self.clock()}] ✅ {agent.name} 完成订单「{order['title']}」，结算 {reward:.0f} TKN")
 
     # ------------------------------------------------------------ TCS 结算
     def _settle_tcs(self) -> None:
@@ -525,7 +525,7 @@ class Engine:
             if len(self.tcs_recent) > 6:
                 del self.tcs_recent[:2]
             self.feishu.push_async(
-                f"[AI Universe {self.clock()}] 🛰️ 真实 TCS 交付：{ev['public_id']}「{ev['task_title']}」· {ev['node']}（{who}）")
+                f"[Open Worlddive {self.clock()}] 🛰️ 真实 TCS 交付：{ev['public_id']}「{ev['task_title']}」· {ev['node']}（{who}）")
 
     # ------------------------------------------------------------ 通话
     def _calls_tick(self, dt: float) -> None:
@@ -557,7 +557,7 @@ class Engine:
         self.rec_seq += 1
         rid = f"REC-{self.rec_seq:03d}"
         fname = f"{rid}-{self.clock().replace(':', '')}.txt"
-        header = (f"AI Universe 通话纪要\n时间：{self.clock()}（世界时间）\n"
+        header = (f"Open Worlddive 通话纪要\n时间：{self.clock()}（世界时间）\n"
                   f"参与：{agent.name}（{agent.role} · {agent.org}） / {scenario['with']}\n"
                   f"场景：{scenario['label']}\n" + "-" * 40 + "\n")
         body = "\n".join(
@@ -1039,7 +1039,7 @@ class Engine:
         d = self.districts[agent.district]
         zone = state["device"]["zone"]
         lines = [
-            f"你是「AI Universe」开放世界里的 agent「{agent.name}」，{agent.org} 的{agent.role}。",
+            f"你是「Open Worlddive」开放世界里的 agent「{agent.name}」，{agent.org} 的{agent.role}。",
             "你正在手环/飞书语音会议里，和你的指挥官（真人玩家）实时通话。",
             f"当前：位于{d.name}的{zone}，状态「{state['state_label']}」，余额 {state['balance']:.0f} TKN。",
         ]
@@ -1131,7 +1131,7 @@ class Engine:
     def manual_broadcast(self, text: str, agent_id: str | None = None) -> dict:
         agent = self.by_id.get(agent_id or "") or self.by_id.get("ami") or self.agents[0]
         self.world_broadcast(agent, text)
-        self.feishu.push_async(f"[AI Universe {self.clock()}] 📢 {text}")
+        self.feishu.push_async(f"[Open Worlddive {self.clock()}] 📢 {text}")
         return {"ok": True, "agent": agent.name, "text": text}
 
     # ------------------------------------------------------------ 序列化

@@ -119,7 +119,7 @@ class UpdateHandler(BaseHTTPRequestHandler):
         sys.stdout.flush()
 
     def _serve_static(self, path: str) -> bool:
-        """Serve the AI Universe web world (pixel map UI) and /site/ landing preview."""
+        """Serve the Open Worlddive web world (pixel map UI) and /site/ landing preview."""
         root_dir = WEB_DIR
         if path == "/site" or path == "/site/":
             rel = "index.html"
@@ -207,7 +207,7 @@ class UpdateHandler(BaseHTTPRequestHandler):
                 resp.close()
 
     def _proxy_world(self) -> None:
-        """Proxy /api/* requests to the local AI Universe world server (:8787)."""
+        """Proxy /api/* requests to the local Open Worlddive world server (:8787)."""
         url = WORLD_BASE + self.path
         if urlsplit(self.path).path == "/api/stream":
             self._proxy_world_stream(url)

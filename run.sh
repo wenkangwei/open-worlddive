@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI Universe · 启动脚本
+# Open Worlddive · 启动脚本
 # 用法: ./run.sh            (默认 8787 端口)
 #       A2A_PORT=9000 ./run.sh
 set -euo pipefail
@@ -11,5 +11,5 @@ if [ ! -x "$PY" ]; then
 fi
 
 PORT="${A2A_PORT:-8787}"
-echo "AI Universe → http://127.0.0.1:${PORT}"
+echo "Open Worlddive → http://127.0.0.1:${PORT}"
 exec "$PY" -m uvicorn app:app --host 0.0.0.0 --port "$PORT"

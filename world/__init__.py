@@ -1,1 +1,1 @@
-"""AI Universe · 世界模拟包。"""
+"""Open Worlddive · 世界模拟包。"""

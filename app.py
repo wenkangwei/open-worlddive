@@ -1,4 +1,4 @@
-"""AI Universe · FastAPI 服务。
+"""Open Worlddive · FastAPI 服务。
 
 - 静态前端: web/
 - 世界状态: GET /api/state（全量快照/轮询兜底）、GET /api/stream（SSE 全量+增量推送）
@@ -133,7 +133,7 @@ async def lifespan(_app: FastAPI):
             await t
 
 
-app = FastAPI(title="AI Universe", lifespan=lifespan)
+app = FastAPI(title="Open Worlddive", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -317,7 +317,7 @@ def api_feishu(body: FeishuIn):
         raise HTTPException(400, "请先填写飞书群机器人 webhook")
     engine.feishu.configure(body.url, body.enabled)
     if engine.feishu.enabled:
-        engine.feishu.push_async(f"[AI Universe {engine.clock()}] ✅ 飞书通道已接通，世界事件将同步到本群")
+        engine.feishu.push_async(f"[Open Worlddive {engine.clock()}] ✅ 飞书通道已接通，世界事件将同步到本群")
         engine.event("💬", "飞书通道已开启：世界事件将推送到配置的群机器人", "feishu")
     return engine.feishu.status()
 
@@ -646,7 +646,7 @@ def _access_agent(authorization: str | None, x_a2a_token: str | None):
             token = parts[0]
     agent_id = engine.access.agent_for_token(token)
     if not agent_id:
-        raise HTTPException(401, "无效的 AI Universe agent token（Authorization: Bearer <token>）")
+        raise HTTPException(401, "无效的 Open Worlddive agent token（Authorization: Bearer <token>）")
     return engine.by_id[agent_id]
 
 

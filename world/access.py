@@ -1,4 +1,4 @@
-"""AI Universe · 外部 agent 接入凭证。
+"""Open Worlddive · 外部 agent 接入凭证。
 
 每个世界里的 agent 各有一枚只属于自己的接入 token（演示级软隔离）：
 外部 harness（Claude Code / DeepSeek / 任意能执行 shell 的 agent）装上

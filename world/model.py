@@ -1,4 +1,4 @@
-"""AI Universe · 地图模型与寻路。
+"""Open Worlddive · 地图模型与寻路。
 
 瓦片语义（与前端约定一致）:
   0 GRASS 草地  1 PATH 石路  2 PLAZA 广场  3 WATER 水面  4 TREE 树

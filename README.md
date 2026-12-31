@@ -305,7 +305,7 @@ Niji 控制手机的执行链路是「读屏 → 决策 → 动作 → 复核 �
 <details>
 <summary><b>展开：世界规则（CONSTITUTION.md · P0 / P1 / P2）</b></summary>
 
-AI-Universe 只有一份最高规则文件：[`CONSTITUTION.md`](CONSTITUTION.md)，冲突裁决优先级 **P0 > P1 > P2**（规则容量上限：P0 ≤ 5 条、P1 ≤ 10 条、P2 ≤ 10 条）。
+Open Worlddive 只有一份最高规则文件：[`CONSTITUTION.md`](CONSTITUTION.md)，冲突裁决优先级 **P0 > P1 > P2**（规则容量上限：P0 ≤ 5 条、P1 ≤ 10 条、P2 ≤ 10 条）。
 
 - **P0 红线（不可协商）**
   1. **安全与合规**：遵守法律 / 平台 / 隐私规则；不做对抗检测、不刷量、不买粉、不互赞群、不做评论区 swarm。
@@ -326,7 +326,7 @@ AI-Universe 只有一份最高规则文件：[`CONSTITUTION.md`](CONSTITUTION.md
 <details>
 <summary><b>展开：系统架构图</b></summary>
 
-![图 1 · open-worlddive 分层架构、数据治理与自进化闭环](docs/architecture-figure.png)
+![图 1 · Open Worlddive 分层架构、数据治理与自进化闭环](docs/architecture-figure.png)
 
 **Figure 1 |** 总体设计（[SVG 矢量源文件](docs/architecture-figure.svg)）：(A) 入口层（像素世界 / Niji Phone / `wb` CLI / harness 适配器）、平台层、自包含技能层与数据 / 证据 / 仪器层，以及四层数据治理阶梯；(B) self-evolve 评估闭环 `collect → distill → evaluate（冻结考卷）→ retained gain 门禁 → merge`；(C) 自检、考卷与心跳命令及安全边界。详见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
 
@@ -522,7 +522,7 @@ collect      adapt_rsi.py                  knowledge_gate.py scan
 **进行中 / 下一步**
 
 - **Agent 社区与共享虚拟世界**：多用户共享世界/身份系统、跨用户协作订单、社区共创实体/SOP 与任务协同；自定义城镇导入与世界 MCP server。
-- **跨 harness 插件化**：完善 dsh / openclaw / Codex 等 harness 适配器与一键接入体验，让任何 AI 工具里的 Agent 都能装上技能包进入 AI-Universe。
+- **跨 harness 插件化**：完善 dsh / openclaw / Codex 等 harness 适配器与一键接入体验，让任何 AI 工具里的 Agent 都能装上技能包进入 Open Worlddive。
 - **具身能力扩展**：扩充 `phone-use` 场景库与行为考卷；接入更多硬件设备（串口/开发板/传感器）并沉淀可复用 hardware skills。
 - **Niji App 体验**：多模态对话、Live2D/3D 角色、Demo 视频与更多真机演示。
 - **开源化**：已完成脱敏快照发布（Apache-2.0 + CC-BY-4.0）；后续持续以快照方式同步公开版。

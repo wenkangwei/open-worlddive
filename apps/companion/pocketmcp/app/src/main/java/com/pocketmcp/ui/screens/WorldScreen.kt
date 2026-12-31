@@ -62,7 +62,7 @@ import java.net.URI
 import java.net.URL
 
 /**
- * World tab — AI Universe 世界。
+ * World tab — Open Worlddive 世界。
  * 默认展示 PC 世界服务的像素地图页面（WebView 加载，经 update_server :8795 代理
  * world web + /api，手机端通过 tsnet 本地代理 127.0.0.1:18795 访问，不依赖 VPN App）；
  * 右上角可切到「列表」视图看居民状态 / 今日计划 / 反思 / 记忆流。
@@ -87,7 +87,7 @@ fun WorldScreen(modifier: Modifier = Modifier) {
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "AI Universe · 虚拟世界",
+                    text = "Open Worlddive · 虚拟世界",
                     fontSize = 12.sp,
                     color = colors.secondaryLabel
                 )

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the AI Universe world server (:8787).
+# Start the Open Worlddive world server (:8787).
 # Usage: scripts/start-world.sh              # background + health check
 #        scripts/start-world.sh --foreground # systemd / direct exec
 set -euo pipefail

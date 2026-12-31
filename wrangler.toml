@@ -1,5 +1,5 @@
 # Cloudflare Pages project config for the standalone landing site.
-name = "ai-universe"
+name = "open-worlddive"
 compatibility_date = "2026-12-30"
 pages_build_output_dir = "site"
 

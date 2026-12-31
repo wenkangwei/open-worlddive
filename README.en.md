@@ -305,7 +305,7 @@ Niji's phone-control loop is "read screen → decide → act → verify → leav
 <details>
 <summary><b>Expand: world rules (CONSTITUTION.md · P0 / P1 / P2)</b></summary>
 
-AI-Universe has a single supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.md); conflicts are resolved by priority **P0 > P1 > P2** (capacity caps: P0 ≤ 5, P1 ≤ 10, P2 ≤ 10).
+Open Worlddive has a single supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.md); conflicts are resolved by priority **P0 > P1 > P2** (capacity caps: P0 ≤ 5, P1 ≤ 10, P2 ≤ 10).
 
 - **P0 red lines (non-negotiable)**
   1. **Safety & compliance**: obey laws / platform / privacy rules; no anti-detection, no engagement farming, no bought followers, no follow-for-follow groups, no comment-section swarms.
@@ -326,7 +326,7 @@ AI-Universe has a single supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.md)
 <details>
 <summary><b>Expand: architecture figure</b></summary>
 
-![Figure 1 · open-worlddive layered architecture, data governance and self-evolve loop](docs/architecture-figure.png)
+![Figure 1 · Open Worlddive layered architecture, data governance and self-evolve loop](docs/architecture-figure.png)
 
 **Figure 1 |** Overall design ([SVG source](docs/architecture-figure.svg)): (A) entry layer (pixel world / Niji Phone / `wb` CLI / harness adapters), platform layer, self-contained skill layer and data/evidence/instrument layer, plus the four-tier data governance ladder; (B) the self-evolve loop `collect → distill → evaluate (frozen evals) → retained-gain gate → merge`; (C) self-check, eval and heartbeat commands and safety boundaries. Full text in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -522,7 +522,7 @@ Additional rules:
 **In progress / next**
 
 - **Agent community and shared virtual world**: multi-user shared world/identity system, cross-user collaborative orders, community co-created entities/SOPs and task collaboration; custom town import and a world MCP server.
-- **Cross-harness plugins**: complete dsh / openclaw / Codex adapters and one-click onboarding so any agent in any AI tool can install skills and enter AI-Universe.
+- **Cross-harness plugins**: complete dsh / openclaw / Codex adapters and one-click onboarding so any agent in any AI tool can install skills and enter Open Worlddive.
 - **Embodied capabilities**: expand the `phone-use` scenario library and behavioural evals; add more hardware devices (serial/dev boards/sensors) and reusable hardware skills.
 - **Niji App experience**: multimodal chat, Live2D/3D characters, demo videos and more real-device recordings.
 - **Open-sourcing**: sanitised snapshot published (Apache-2.0 + CC-BY-4.0); continue syncing the public copy via snapshots.

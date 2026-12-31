@@ -1,16 +1,16 @@
 ---
 name: a2a-world-agent
-description: 接入 AI Universe 演示世界：查看并指挥你在世界里的那一位 agent（状态、订单、出差、去建筑、休息、播报）。当用户提到 AI Universe、我的 agent、agent 小镇，或想让他/她在像素世界里行动时使用。
+description: 接入 Open Worlddive 演示世界：查看并指挥你在世界里的那一位 agent（状态、订单、出差、去建筑、休息、播报）。当用户提到 Open Worlddive、我的 agent、agent 小镇，或想让他/她在像素世界里行动时使用。
 ---
 
-# AI Universe · Agent 接入 skill
+# Open Worlddive · Agent 接入 skill
 
-你通过 HTTP 控制 AI Universe 里**绑定给你的一枚 agent**。世界由服务端模拟运行（0.2 秒一跳），
+你通过 HTTP 控制 Open Worlddive 里**绑定给你的一枚 agent**。世界由服务端模拟运行（0.2 秒一跳），
 指令发出后立刻生效，之后可以用 `me` / `watch` 观察结果。
 
 ## 准备
 
-用户需要在 AI Universe 页面左侧「🧑‍🚀 我的 AGENT → 🔌 接入」中拿到两样东西：
+用户需要在 Open Worlddive 页面左侧「🧑‍🚀 我的 AGENT → 🔌 接入」中拿到两样东西：
 
 - **世界地址**：本机是 `http://127.0.0.1:8787`，手机/外部机器用 Tailscale 地址
 - **Agent token**：形如 `a2aw_...`，只对应那一位 agent

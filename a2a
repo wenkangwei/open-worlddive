@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI Universe · 服务控制
+# Open Worlddive · 服务控制
 # 用法:
 #   ./a2a start      后台启动（日志 .agent/data/logs/server.log）
 #   ./a2a stop       停止

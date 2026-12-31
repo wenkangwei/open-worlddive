@@ -3014,7 +3014,7 @@ function meetBrief() {
     .filter(Boolean)
     .slice(-14);
   return [
-    '# AI Universe · 会议会话摘要',
+    '# Open Worlddive · 会议会话摘要',
     `- agent：${a.name}（${a.role} · ${a.org}）`,
     `- 地点：${where}`,
     `- 状态：${a.state_label}`,
@@ -3137,7 +3137,7 @@ function facScene(stations) {
   return `<div class="fac-scene">
     <span class="fac-floor"></span>
     <span class="fac-wall"></span>
-    <span class="fac-sign">AI UNIVERSE · 流水线 DAG</span>
+    <span class="fac-sign">OPEN WORLDDIVE · 流水线 DAG</span>
     <span class="fac-decor">
       <span class="fc left"><i></i><i></i><i></i></span>
       <span class="fc right"><i></i><i></i></span>

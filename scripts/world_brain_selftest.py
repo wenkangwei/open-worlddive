@@ -67,7 +67,7 @@ class FakeLlm:
 
 def check_memory():
     st = MemoryStream("t")
-    st.add("event", "在图书馆查阅《AI Universe 世界协议》，付了 3 TKN", 0, 4)
+    st.add("event", "在图书馆查阅《Open Worlddive 世界协议》，付了 3 TKN", 0, 4)
     st.add("event", "完成订单 整理本周市场数据口径，结算 20 TKN", 10, 6)
     st.add("event", "在广场休息了一会儿", 100, 1.5)
     top = st.retrieve("订单 数据 结算", 110, 1)[0]
@@ -139,7 +139,7 @@ def check_llm_brain():
         f"计划行动未开始: {alice.state}/{alice.intent}"
 
     # 3) 反思：累计重要性触发 → 后台 LLM → thought 节点写入
-    alice.remember(eng, "在图书馆查阅《AI Universe 世界协议》", importance=4.0)
+    alice.remember(eng, "在图书馆查阅《Open Worlddive 世界协议》", importance=4.0)
     alice.remember(eng, "完成悬赏 整理本周市场数据口径，结算 20 TKN", importance=6.0)
     alice.state = "idle"
     alice.idle_timer = 0

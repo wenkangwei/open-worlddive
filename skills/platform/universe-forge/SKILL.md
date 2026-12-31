@@ -1,6 +1,6 @@
 ---
 name: universe-forge
-description: AI-Universe 世界实体生成与校验（可移植、stdlib）：按统一 schema 生成公司/组织、AI 角色，并校验属性/规则/关系/氛围/出处是否符合 CONSTITUTION.md（P0 红线、P1 方法论、P2 世界规则）。当需要创建世界/小镇/公司/组织、生成 AI 角色、设计业务线/SOP/skill 组合、或做世界一致性检查时使用。
+description: Open Worlddive 世界实体生成与校验（可移植、stdlib）：按统一 schema 生成公司/组织、AI 角色，并校验属性/规则/关系/氛围/出处是否符合 CONSTITUTION.md（P0 红线、P1 方法论、P2 世界规则）。当需要创建世界/小镇/公司/组织、生成 AI 角色、设计业务线/SOP/skill 组合、或做世界一致性检查时使用。
 ---
 
 # universe-forge · 世界实体生成与校验

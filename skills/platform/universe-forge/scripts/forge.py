@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""universe-forge — generate and validate AI-Universe entities.
+"""universe-forge — generate and validate Open Worlddive entities.
 
 Pure standard library. Top-level rules: <repo>/CONSTITUTION.md.
 

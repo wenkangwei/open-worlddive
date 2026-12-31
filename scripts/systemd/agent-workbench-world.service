@@ -1,5 +1,5 @@
 [Unit]
-Description=AI Universe world server (:8787)
+Description=Open Worlddive world server (:8787)
 After=network.target
 
 [Service]
