@@ -326,7 +326,7 @@ Open Worlddive has a single supreme rule file: [`CONSTITUTION.md`](CONSTITUTION.
 <details>
 <summary><b>Expand: architecture figure</b></summary>
 
-![Figure 1 · Open Worlddive layered architecture, data governance and self-evolve loop](docs/architecture-figure.png)
+![Figure 1 · Open Worlddive layered architecture, data governance and self-evolve loop](docs/architecture-figure.png?v=20261231)
 
 **Figure 1 |** Overall design ([SVG source](docs/architecture-figure.svg)): (A) entry layer (pixel world / Niji Phone / `wb` CLI / harness adapters), platform layer, self-contained skill layer and data/evidence/instrument layer, plus the four-tier data governance ladder; (B) the self-evolve loop `collect → distill → evaluate (frozen evals) → retained-gain gate → merge`; (C) self-check, eval and heartbeat commands and safety boundaries. Full text in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -567,7 +567,7 @@ A: Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and get the 60-second self-check pa
 | [`docs/README.md`](docs/README.md) | Documentation index |
 | [`docs/VISION.md`](docs/VISION.md) · [English](docs/VISION.en.md) | Vision |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [English](docs/ARCHITECTURE.en.md) | Architecture and core schemas |
-| [`docs/architecture-figure.svg`](docs/architecture-figure.svg) · [`PNG`](docs/architecture-figure.png) | Architecture figure (vector / raster) |
+| [`docs/architecture-figure.svg`](docs/architecture-figure.svg) · [`PNG`](docs/architecture-figure.png?v=20261231) | Architecture figure (vector / raster) |
 | [`CONSTITUTION.md`](CONSTITUTION.md) | World constitution (P0/P1/P2) |
 | [`AGENTS.md`](AGENTS.md) | Agent entry and startup chain |
 | [`DIRECTORY.md`](DIRECTORY.md) | Directory law and data rules |

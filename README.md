@@ -326,7 +326,7 @@ Open Worlddive 只有一份最高规则文件：[`CONSTITUTION.md`](CONSTITUTION
 <details>
 <summary><b>展开：系统架构图</b></summary>
 
-![图 1 · Open Worlddive 分层架构、数据治理与自进化闭环](docs/architecture-figure.png)
+![图 1 · Open Worlddive 分层架构、数据治理与自进化闭环](docs/architecture-figure.png?v=20261231)
 
 **Figure 1 |** 总体设计（[SVG 矢量源文件](docs/architecture-figure.svg)）：(A) 入口层（像素世界 / Niji Phone / `wb` CLI / harness 适配器）、平台层、自包含技能层与数据 / 证据 / 仪器层，以及四层数据治理阶梯；(B) self-evolve 评估闭环 `collect → distill → evaluate（冻结考卷）→ retained gain 门禁 → merge`；(C) 自检、考卷与心跳命令及安全边界。详见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
 
@@ -567,7 +567,7 @@ A：阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)，先跑通 60 秒自检；欢�
 | [`docs/README.md`](docs/README.md) | 文档导航总索引 |
 | [`docs/VISION.md`](docs/VISION.md) · [English](docs/VISION.en.md) | 愿景 |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [English](docs/ARCHITECTURE.en.md) | 架构与核心 schema 全文 |
-| [`docs/architecture-figure.svg`](docs/architecture-figure.svg) · [`PNG`](docs/architecture-figure.png) | 架构图矢量/位图 |
+| [`docs/architecture-figure.svg`](docs/architecture-figure.svg) · [`PNG`](docs/architecture-figure.png?v=20261231) | 架构图矢量/位图 |
 | [`CONSTITUTION.md`](CONSTITUTION.md) | 世界宪章（P0/P1/P2） |
 | [`AGENTS.md`](AGENTS.md) | agent 入口与启动链 |
 | [`DIRECTORY.md`](DIRECTORY.md) | 目录法与数据规则 |
